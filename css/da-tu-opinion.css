@@ -113,5 +113,98 @@ body{
 
 .boton:hover{
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgb(5, 5, 5);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Sección de opiniones (la llena el servidor en Java) ---------- */
+.opiniones{
+    margin-top: 30px;
+    padding: 25px;
+}
+
+.opiniones h2{
+    color: #2e7d32;
+    margin: 10px 0;
+}
+
+.opiniones .ayuda{
+    color: #666;
+}
+
+.opiniones .formulario{
+    max-width: none;
+}
+
+.opiniones .formulario .boton{
+    width: 100%;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 15px 0 25px;
+}
+
+/* Estrellas hechas solo con HTML y CSS: al pasar el mouse o marcar una,
+   se pintan ella y las anteriores (por eso van al revés con row-reverse). */
+.calificacion{
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.formulario .calificacion input{
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.formulario .calificacion label{
+    font-size: 34px;
+    color: #cfcfcf;
+    cursor: pointer;
+    margin: 0;
+    transition: color 0.2s;
+}
+
+.formulario .calificacion input:checked ~ label,
+.formulario .calificacion label:hover,
+.formulario .calificacion label:hover ~ label{
+    color: #f5b301;
+}
+
+.formulario .calificacion input:focus-visible + label{
+    outline: 2px solid #22ac5b;
+    border-radius: 4px;
+}
+
+.estrellas{
+    color: #f5b301;
+    letter-spacing: 2px;
+}
+
+.promedio{
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.opinion{
+    border-top: 1px solid #e0e0e0;
+    padding: 12px 0;
+}
+
+.opinion-cabecera{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.opinion p{
+    margin: 6px 0;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+.opinion small{
+    color: #888;
 }

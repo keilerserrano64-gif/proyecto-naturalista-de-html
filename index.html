@@ -15,13 +15,12 @@
     <nav class="navbar">
       <div class="logo">Naturalnet</div>
       <div class="menu-links">
-          <a href="index.html">Inicio</a>
-          <a href="views/productos.html">productos</a>
-          <a href="views/sobre-nosotros.html">Autor</a>
-          <a href="views/contacto.html">Soporte</a>
-          <a href="views/da-tu-oponion.html">tu perfil</a>
+        <a href="index.html" class="activo">Inicio</a>
+        <a href="views/productos.html">Productos</a>
+        <a href="views/sobre-nosotros.html">Autor</a>
+        <a href="views/contacto.html">Soporte</a>
+        <a href="views/da-tu-opinion.html">Tu perfil</a>
       </div>
-  </nav>
     </nav>
 
     <div class="hero">
@@ -31,6 +30,12 @@
         la belleza del planeta, productos ecológicos y un estilo
         de vida saludable rodeado de naturaleza.
       </p>
+
+      <!-- El servidor en Java recibe esta búsqueda y filtra el catálogo -->
+      <form class="buscador buscador-inicio" action="views/productos.html" method="get">
+        <input type="search" name="buscar" placeholder="Busca un producto: miel, té verde, vitamina C..." aria-label="Buscar producto">
+        <button type="submit">Buscar</button>
+      </form>
     </div>
   </header>
 
@@ -64,7 +69,7 @@
       <div class="card">
         <img src="img/iconos/cuarta.jpeg" alt="Cuidado Ambiental">
         <div class="titulo">
-          <h3>Cuidado Ambiental</h3>
+          <h2>Cuidado Ambiental</h2>
           <p>
             Aprende sobre sostenibilidad y cómo proteger
             la biodiversidad del planeta.
@@ -72,6 +77,16 @@
         </div>
       </div>
 
+    </section>
+
+    <section class="galeria">
+      <h2>Galería natural</h2>
+      <div class="galeria-fotos">
+        <img src="img/iconos/imagen1_selva.png" alt="Cascada en medio de la selva">
+        <img src="img/iconos/imagen2_selva.png" alt="Paisaje de selva">
+        <img src="img/iconos/imagen3.png" alt="Naturaleza salvaje">
+        <img src="img/iconos/imagen4.png" alt="Jaguar caminando sobre un tronco">
+      </div>
     </section>
   </main>
 

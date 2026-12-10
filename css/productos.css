@@ -5,10 +5,11 @@ body{
     display: flex;
     overflow-x: auto;
     gap: 15px;
-    padding: 10px 0;        
+    padding: 15px 5px;
 }
 
 .producto {
+    background-color: #ffffff;
     min-width: 200px;
     max-width: 200px;
     border: 1px solid #ccc;
@@ -23,7 +24,7 @@ body{
 
 .producto:hover{
     transform: translateY(-10px) scale(1.03);
-    box-shadow: 5px 10px 30px rgb(0, 0, 0);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 .producto img {
@@ -37,4 +38,38 @@ body{
 
 .producto:hover img {
     transform: scale(1.09);
+}
+h1 {
+    color: #2e3d34;
+}
+
+h2 {
+    margin: 15px 0 5px;
+    color: #2e3d34;
+}
+
+.contador {
+    font-size: 16px;
+    color: #666;
+    font-weight: normal;
+}
+
+.resumen {
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.resumen a {
+    color: #22ac5b;
+    font-weight: 600;
+}
+
+.sin-resultados {
+    padding: 30px;
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+    background-color: #ffffff;
+    border-radius: 12px;
+    margin: 20px 0;
 }

@@ -31,3 +31,126 @@
     background-color: #2e3d34;
     color: #ffffff;
 }
+/* Página en la que estás ahora */
+.menu-links a.activo {
+    background-color: #2e3d34;
+    color: #ffffff;
+}
+
+/* ---------- Buscador de productos (inicio y catálogo) ---------- */
+.buscador {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.buscador input,
+.buscador select {
+    flex: 1 1 200px;
+    padding: 10px 14px;
+    border: 2px solid #4a5c50;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #ffffff;
+}
+
+.buscador button,
+.formulario button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2e3d34;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.buscador button:hover,
+.formulario button:hover {
+    background-color: #22ac5b;
+}
+
+/* ---------- Formularios (soporte y opiniones) ---------- */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 480px;
+}
+
+.formulario label,
+.formulario .etiqueta {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.formulario input,
+.formulario textarea {
+    padding: 10px;
+    border: 1px solid #9aa89f;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.formulario small {
+    color: #666;
+}
+
+.formulario button {
+    margin-top: 15px;
+    align-self: flex-start;
+}
+
+/* ---------- Avisos que genera el servidor en Java ---------- */
+.aviso {
+    max-width: 480px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.aviso ul {
+    margin: 6px 0 0 20px;
+}
+
+.aviso.exito {
+    background-color: #e3f6e8;
+    border: 1px solid #22ac5b;
+    color: #1b5e20;
+}
+
+.aviso.error {
+    background-color: #fdecea;
+    border: 1px solid #d93025;
+    color: #8a1c13;
+}
+
+.pie {
+    text-align: center;
+    padding: 20px;
+    color: #555;
+}
+
+/* ---------- Celulares y pantallas pequeñas ---------- */
+@media (max-width: 800px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .menu-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .menu-links a {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,61 @@
+# categoria|nombre|imagen|descripcion  (una linea por producto)
+vitaminas|Vitamina A|1.jpg|Esencial para mantener una visión saludable y fortalecer el sistema inmunológico.
+vitaminas|Vitamina B1|2.jpg|Ayuda a las células del organismo a transformar los carbohidratos en energía.
+vitaminas|Vitamina B2|3.jpg|Importante para el crecimiento corporal y la producción de glóbulos rojos.
+vitaminas|Vitamina B6|4.jpg|Clave para el desarrollo cerebral normal y para mantener saludable el sistema nervioso.
+vitaminas|Vitamina B12|5.jpg|Nutriente que ayuda a mantener sanas las neuronas y los glóbulos sanguíneos.
+vitaminas|Vitamina C|6.jpg|Poderoso antioxidante que repara tejidos y refuerza las defensas naturales.
+vitaminas|Vitamina D|7.jpg|Ayuda al cuerpo a absorber el calcio para mantener huesos fuertes y sanos.
+vitaminas|Vitamina E|8.jpg|Antioxidante que protege las células contra los daños de los radicales libres.
+vitaminas|Vitamina K|9.png|Elemento fundamental para la correcta coagulación de la sangre y salud ósea.
+vitaminas|Multivitamínico|10.png|Fórmula completa que aporta todas las vitaminas esenciales para el día a día.
+vitaminas|Calcio|11.png|Mineral indispensable para la rigidez y resistencia de la estructura ósea.
+vitaminas|Magnesio|12.png|Ayuda a regular la función de los músculos, el sistema nervioso y los niveles de energía.
+vitaminas|Zinc|13.png|Favorece el sistema inmunitario, la cicatrización de heridas y el metabolismo.
+vitaminas|Hierro|14.png|Mineral necesario para el crecimiento, desarrollo corporal y prevención de la anemia.
+vitaminas|Omega 3|15.png|Ácidos grasos esenciales que protegen el corazón y mejoran la función cerebral.
+vitaminas|Colágeno|16.png|Proteína que aporta elasticidad a la piel y fortalece articulaciones, uñas y cabello.
+vitaminas|Biotina|17.png|Vitamina B7, excelente estimulante para el crecimiento saludable del cabello y las uñas.
+vitaminas|Ácido Fólico|18.png|Vital para la producción de células nuevas; altamente recomendado en etapas de gestación.
+vitaminas|Selenio|19.png|Mineral con propiedades antioxidantes que protege el correcto funcionamiento tiroideo.
+vitaminas|Potasio|20.png|Ayuda a la contracción muscular, la función nerviosa y a mantener un ritmo cardíaco constante.
+tes|Té de Manzanilla|21.png|Infusión relajante ideal para calmar los dolores estomacales y conciliar el sueño.
+tes|Té Verde|22.png|Bebida rica en antioxidantes que acelera el metabolismo y aporta energía limpia.
+tes|Té Negro|23.png|Infusión estimulante con un sabor intenso, perfecta para mejorar el estado de alerta.
+tes|Té de Canela|24.png|Deliciosa infusión aromática que ayuda a regular los niveles de azúcar en la sangre.
+tes|Té de Jengibre|25.png|Bebida con propiedades antiinflamatorias y excelente aliada contra las náuseas.
+tes|Té de Menta|26.png|Infusión refrescante que favorece una digestión ligera después de comidas pesadas.
+tes|Té de Hierbabuena|27.png|Alivia los gases digestivos y brinda una sensación refrescante al instante.
+tes|Té de Limón|28.png|Bebida cítrica depurativa, excelente para desintoxicar el cuerpo por las mañanas.
+tes|Té de Romero|29.png|Infusión herbal que mejora la memoria, la circulación y la digestión.
+tes|Té de Toronjil|30.png|Conocido también como melisa, es ideal para aliviar el estrés y la ansiedad.
+tes|Té de Eucalipto|31.png|Aliado tradicional para despejar las vías respiratorias durante resfriados.
+tes|Té de Valeriana|32.png|Infusión con potentes propiedades sedantes naturales para combatir el insomnio crónico.
+tes|Té de Lavanda|33.png|Bebida con un aroma calmante que reduce la tensión nerviosa y relaja el cuerpo.
+tes|Té de Anís|34.png|Infusión dulce que alivia cólicos estomacales y reduce la hinchazón abdominal.
+tes|Té de Cola de Caballo|35.png|Excelente diurético natural que ayuda a eliminar la retención de líquidos.
+tes|Té de Hibisco|36.jpeg|Té de flor de Jamaica, rico en vitamina C y excelente para controlar la presión arterial.
+tes|Té de Ortiga|37.png|Infusión purificante que ayuda a desintoxicar los riñones y aporta hierro.
+tes|Té de Diente de León|38.png|Tónico amargo natural que favorece la salud del hígado y estimula la digestión.
+tes|Té de Sauco|39.png|Infusión tradicional empleada para disminuir la fiebre y tratar síntomas gripales.
+tes|Té de Frutos Rojos|40.png|Una mezcla frutal y deliciosa, cargada de antioxidantes y de sabor vibrante.
+mieles|Miel de Abeja|41.png|Miel 100% natural, ideal para endulzar de forma saludable y calmar la garganta.
+mieles|Miel de Flores|42.png|Recolectada de diversos campos florales, ofrece un sabor suave, dulce y aromático.
+mieles|Miel de Eucalipto|43.png|Miel de color oscuro y matices balsámicos, ideal para las vías respiratorias.
+mieles|Miel de Romero|44.png|Textura cristalina y propiedades digestivas y estimulantes para la mente.
+mieles|Miel de Azahar|45.png|Proveniente de las flores del naranjo, posee un exquisito aroma y efectos relajantes.
+mieles|Panela en Polvo|46.png|Jugo de caña deshidratado puro y fácil de disolver en cualquier bebida.
+mieles|Panela Granulada|47.png|Endulzante tradicional sin refinar que conserva sus minerales naturales esenciales.
+mieles|Stevia Natural|48.png|Hojas trituradas de stevia pura, con cero calorías y libre de químicos.
+mieles|Stevia Líquida|49.png|Extracto concentrado de stevia en gotas, práctico para endulzar postres y cafés.
+mieles|Miel de Caña|50.png|Sirope denso extraído de la caña de azúcar, rico en hierro y potasio.
+mieles|Jarabe de Agave|51.png|Endulzante orgánico de bajo índice glucémico extraído del agave mexicano.
+mieles|Jarabe de Arce|52.png|Sirope puro de arce canadiense, perfecto para tus desayunos y hot cakes.
+mieles|Azúcar de Coco|53.jpeg|Extraído de la flor de la palma de coco, aporta un suave y delicioso toque a caramelo.
+mieles|Melaza|54.jpeg|Subproducto de la caña con alta concentración de nutrientes y sabor robusto.
+mieles|Miel Orgánica|55.jpeg|Producida en entornos libres de pesticidas, respetando el ciclo natural de las abejas.
+mieles|Miel Multifloral|56.png|Combina notas de diferentes especies florales logrando un perfil único.
+mieles|Miel Pura|57.png|Miel cruda sin procesos de filtrado ni calentamientos extremos, intacta de fábrica.
+mieles|Miel Artesanal|58.png|Cosechada a pequeña escala por apicultores locales con técnicas tradicionales.
+mieles|Miel con Propóleo|59.png|Poderoso antibiótico natural que reconforta la garganta irritada y sube defensas.
+mieles|Miel con Jengibre|60.png|Fusión picante y dulce, excelente para activar la digestión y el calor corporal.

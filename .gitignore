@@ -1,0 +1,11 @@
+# Clases compiladas de Java
+out/
+*.class
+
+# Datos que se generan al usar la página (mensajes y opiniones de prueba)
+data/mensajes.txt
+data/opiniones.txt
+
+# Configuración de IntelliJ
+.idea/
+*.iml

@@ -1,17 +1,28 @@
 body {
-    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-family: Georgia, 'Times New Roman', Times, serif;
     margin: 20px;
     background-color: rgba(128, 187, 123, 0.274);
 }
-h1 {
+
+/* Reemplaza a la etiqueta <center> que se usaba antes (ya no existe en HTML5) */
+.soporte {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 12px;
+}
+
+.soporte h1 {
     color: green;
+    margin-bottom: 10px;
 }
 
-input,
-textarea {
-    margin-top: 5px;
+.soporte h2 {
+    margin: 20px 0 8px;
+    color: #2e3d34;
 }
 
-button {
-    margin-top: 10px;
+.soporte p {
+    margin: 4px 0;
 }
