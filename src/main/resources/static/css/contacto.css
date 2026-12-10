@@ -1,0 +1,48 @@
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin: 20px;
+    background-color: var(--fondo, rgba(128, 187, 123, 0.274));
+}
+
+/* Reemplaza a la etiqueta <center> que se usaba antes (ya no existe en HTML5) */
+.soporte {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: var(--fondo, #fff);
+    color: var(--texto, #2e3d34);
+    border-radius: 12px;
+}
+
+.soporte h1 {
+    color: var(--verde, green);
+    margin-bottom: 10px;
+}
+
+.soporte h2 {
+    margin: 20px 0 8px;
+    color: inherit;
+}
+
+.soporte p {
+    margin: 4px 0;
+}
+
+.soporte .formulario .error {
+    display: block;
+    margin: 0 0 0.5rem;
+}
+
+.soporte .formulario .error:empty {
+    display: none;
+}
+
+#contador-mensaje {
+    display: block;
+    text-align: right;
+}
+
+.soporte button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}

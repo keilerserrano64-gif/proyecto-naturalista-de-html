@@ -5,20 +5,21 @@ import com.sun.net.httpserver.HttpHandler;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * Página de soporte. Con GET muestra el formulario; con POST lo valida y,
- * si está bien, lo guarda en data/mensajes.txt.
+ * si está bien, lo guarda en la base de datos.
  */
 final class ContactoHandler implements HttpHandler {
 
     private final Path plantilla;
-    private final ArchivoDatos mensajes;
+    private final BaseMySql mensajes;
 
-    ContactoHandler(Path raiz, ArchivoDatos mensajes) {
+    ContactoHandler(Path raiz, BaseMySql mensajes) {
         this.plantilla = raiz.resolve("views/contacto.html");
         this.mensajes = mensajes;
     }
@@ -52,8 +53,14 @@ final class ContactoHandler implements HttpHandler {
             return;
         }
 
-        mensajes.agregarLinea(mensaje.comoLinea());
-        System.out.println("Nuevo mensaje de soporte de " + mensaje.getNombre());
+        try {
+            mensajes.guardar(mensaje);
+        } catch (SQLException e) {
+            System.err.println("No se pudo guardar el mensaje de soporte en MySQL: " + e.getSQLState());
+            responder(intercambio, 503,
+                    "<div class=\"aviso error\">No pudimos recibir tu mensaje. Inténtalo más tarde.</div>", mensaje);
+            return;
+        }
         Web.redirigir(intercambio, "contacto.html?enviado=1");
     }
 
@@ -61,6 +68,7 @@ final class ContactoHandler implements HttpHandler {
             throws IOException {
         Map<String, String> valores = new HashMap<>();
         valores.put("AVISO", aviso);
+        valores.put("FORMULARIO", "<form class=\"formulario\" action=\"contacto.html\" method=\"post\">");
         valores.put("NOMBRE", Web.atributoValue(datos.getNombre()));
         valores.put("CORREO", Web.atributoValue(datos.getCorreo()));
         valores.put("MENSAJE", Web.escapar(datos.getMensaje()));

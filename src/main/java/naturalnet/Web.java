@@ -84,14 +84,6 @@ final class Web {
         return sb.toString();
     }
 
-    /** Quita saltos de línea y el separador | para poder guardar el texto en una sola línea. */
-    static String paraGuardar(String texto) {
-        if (texto == null) {
-            return "";
-        }
-        return texto.replace('|', '/').replaceAll("[\\r\\n\\t]+", " ").trim();
-    }
-
     /** "Té de Menta" -> "te de menta". Sirve para buscar sin importar tildes ni mayúsculas. */
     static String normalizar(String texto) {
         if (texto == null) {

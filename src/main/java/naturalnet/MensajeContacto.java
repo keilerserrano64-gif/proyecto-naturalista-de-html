@@ -1,7 +1,5 @@
 package naturalnet;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -11,7 +9,6 @@ final class MensajeContacto {
 
     private static final Pattern CORREO_VALIDO =
             Pattern.compile("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)*\\.[A-Za-z]{2,}$");
-    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private final String nombre;
     private final String correo;
@@ -54,9 +51,4 @@ final class MensajeContacto {
         return errores;
     }
 
-    /** Línea que se guarda en data/mensajes.txt:  fecha|nombre|correo|mensaje */
-    String comoLinea() {
-        return LocalDateTime.now().format(FORMATO_FECHA) + "|" + Web.paraGuardar(nombre) + "|"
-                + Web.paraGuardar(correo) + "|" + Web.paraGuardar(mensaje);
-    }
 }

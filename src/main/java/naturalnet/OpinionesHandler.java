@@ -5,8 +5,6 @@ import com.sun.net.httpserver.HttpHandler;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -19,11 +17,11 @@ import java.util.Map;
 final class OpinionesHandler implements HttpHandler {
 
     private final Path plantilla;
-    private final ArchivoDatos opiniones;
+    private final BaseDatos baseDatos;
 
-    OpinionesHandler(Path raiz, ArchivoDatos opiniones) {
+    OpinionesHandler(Path raiz, BaseDatos baseDatos) {
         this.plantilla = raiz.resolve("views/da-tu-opinion.html");
-        this.opiniones = opiniones;
+        this.baseDatos = baseDatos;
     }
 
     @Override
@@ -52,12 +50,12 @@ final class OpinionesHandler implements HttpHandler {
             return;
         }
 
-        opiniones.agregarLinea(opinion.comoLinea());
+        baseDatos.guardarOpinion(opinion);
         Web.redirigir(intercambio, "da-tu-opinion.html?gracias=1#opiniones");
     }
 
     private void responder(HttpExchange intercambio, int codigo, String aviso, Opinion borrador) throws IOException {
-        List<Opinion> lista = cargarOpiniones();
+        List<Opinion> lista = baseDatos.cargarOpiniones();
 
         Map<String, String> valores = new HashMap<>();
         valores.put("AVISO", aviso);
@@ -70,19 +68,6 @@ final class OpinionesHandler implements HttpHandler {
         valores.put("LISTA_OPINIONES", listaHtml(lista));
 
         Web.enviarHtml(intercambio, codigo, Web.plantilla(plantilla, valores));
-    }
-
-    /** Lee el archivo y devuelve las opiniones de la más nueva a la más vieja. */
-    private List<Opinion> cargarOpiniones() throws IOException {
-        List<Opinion> lista = new ArrayList<>();
-        for (String linea : opiniones.leerLineas()) {
-            Opinion opinion = Opinion.desdeLinea(linea);
-            if (opinion != null) {
-                lista.add(opinion);
-            }
-        }
-        Collections.reverse(lista);
-        return lista;
     }
 
     private static String resumen(List<Opinion> lista) {

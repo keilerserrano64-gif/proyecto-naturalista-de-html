@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Naturalnet</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="/js/admin-panel.js" defer></script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+        <div class="menu-links">
+            <a href="/">Inicio</a>
+            <a href="/views/productos.html">Productos</a>
+            <a href="/views/sobre-nosotros.html">Autor</a>
+            <a href="/views/contacto.html">Soporte</a>
+            <a href="/views/da-tu-opinion.html">Tu perfil</a>
+            <a href="/admin" class="activo" aria-current="page">Admin</a>
+        </div>
+    </nav>
+    <main class="administracion">
+        <div class="admin-encabezado">
+            <h1>Admin</h1>
+            <form action="/admin/salir" method="post">
+                <input type="hidden" name="token" data-java="TOKEN">
+                <button class="admin-salir" type="submit">Cerrar sesión</button>
+            </form>
+        </div>
+        <!--{{AVISO}}--><!--{{/AVISO}}-->
+
+        <section id="resumen" aria-labelledby="titulo-resumen">
+            <div class="dashboard-encabezado">
+                <h2 id="titulo-resumen">Resumen del negocio</h2>
+                <p class="dashboard-reloj">
+                    <span>Hora de Colombia</span>
+                    <time id="reloj-admin"><!--{{RELOJ}}--><!--{{/RELOJ}}--></time>
+                </p>
+            </div>
+            <dl class="dashboard-indicadores">
+                <div><dt>Ventas registradas</dt><dd><!--{{VENTAS}}--><!--{{/VENTAS}}--></dd></div>
+                <div><dt>Unidades vendidas</dt><dd><!--{{UNIDADES_VENDIDAS}}--><!--{{/UNIDADES_VENDIDAS}}--></dd></div>
+                <div><dt>Unidades en stock</dt><dd><!--{{STOCK}}--><!--{{/STOCK}}--></dd></div>
+                <div><dt>Productos sin stock</dt><dd><!--{{AGOTADOS}}--><!--{{/AGOTADOS}}--></dd></div>
+            </dl>
+        </section>
+
+        <div class="admin-opciones" role="group" aria-label="Opciones de administración">
+            <details id="inventario" name="secciones-admin">
+                <summary>Inventario</summary>
+                <div class="admin-contenido">
+                    <h2>Registrar inventario o venta</h2>
+                    <p>Registra una entrada para sumar existencias o una venta para descontarlas.</p>
+                    <form class="formulario inventario-formulario" action="/admin/inventario" method="post">
+                        <input type="hidden" name="token" data-java="TOKEN">
+                        <input type="hidden" name="operacion" data-java="OPERACION">
+                        <div>
+                            <label for="producto-inventario">Producto</label>
+                            <select id="producto-inventario" name="producto" required>
+                                <option value="">Selecciona un producto</option>
+                                <!--{{PRODUCTOS_INVENTARIO}}--><!--{{/PRODUCTOS_INVENTARIO}}-->
+                            </select>
+                        </div>
+                        <div>
+                            <label for="tipo-inventario">Movimiento</label>
+                            <select id="tipo-inventario" name="tipo" required>
+                                <option value="entrada">Entrada de stock</option>
+                                <option value="venta">Venta</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="cantidad-inventario">Unidades</label>
+                            <input id="cantidad-inventario" name="cantidad" type="number" min="1" max="1000000" required>
+                        </div>
+                        <button type="submit">Registrar movimiento</button>
+                    </form>
+                </div>
+            </details>
+
+            <details id="agregar" name="secciones-admin">
+                <summary>Agregar producto</summary>
+                <div class="admin-contenido">
+                    <form class="formulario" action="/admin/productos" method="post">
+                        <input type="hidden" name="token" data-java="TOKEN">
+                        <label for="nombre">Nombre</label>
+                        <input id="nombre" name="nombre" maxlength="100" required data-java="NOMBRE">
+                        <label for="categoria">Categoría</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecciona una categoría</option>
+                            <!--{{CATEGORIAS}}--><!--{{/CATEGORIAS}}-->
+                        </select>
+                        <label for="imagen">Imagen del catálogo</label>
+                        <select id="imagen" name="imagen" required>
+                            <option value="">Selecciona un archivo</option>
+                            <!--{{IMAGENES}}--><!--{{/IMAGENES}}-->
+                        </select>
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion" name="descripcion" rows="3" maxlength="500" required data-java="DESCRIPCION"></textarea>
+                        <button type="submit">Guardar producto</button>
+                    </form>
+                </div>
+            </details>
+
+            <details id="productos" name="secciones-admin">
+                <summary>Productos</summary>
+                <div class="admin-contenido">
+                    <p><!--{{ORIGEN_CATALOGO}}--><!--{{/ORIGEN_CATALOGO}}--></p>
+                    <div class="admin-tabla">
+                        <table aria-label="Productos registrados">
+                            <thead><tr><th>Nombre</th><th>Categoría</th><th>Imagen</th><th>Descripción</th><th>Stock</th></tr></thead>
+                            <tbody><!--{{PRODUCTOS}}--><!--{{/PRODUCTOS}}--></tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+
+            <details id="mensajes" name="secciones-admin">
+                <summary>Mensajes de soporte</summary>
+                <div class="admin-contenido">
+                    <div class="admin-tabla">
+                        <table aria-label="Mensajes de soporte">
+                            <thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>Mensaje</th><th>Estado</th></tr></thead>
+                            <tbody><!--{{MENSAJES}}--><!--{{/MENSAJES}}--></tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+
+            <details id="opiniones" name="secciones-admin">
+                <summary>Opiniones</summary>
+                <div class="admin-contenido">
+                    <div class="admin-tabla">
+                        <table aria-label="Opiniones registradas">
+                            <thead><tr><th>Fecha</th><th>Nombre</th><th>Calificación</th><th>Comentario</th></tr></thead>
+                            <tbody><!--{{OPINIONES}}--><!--{{/OPINIONES}}--></tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </main>
+</body>
+</html>

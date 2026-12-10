@@ -18,14 +18,21 @@ if not defined JAVA_BIN (
 )
 if "%JAVA_BIN%"==" " set "JAVA_BIN="
 
+where mvn.cmd >nul 2>nul
+if errorlevel 1 (
+    echo Instala Maven y agrega su carpeta bin al PATH.
+    pause
+    exit /b 1
+)
+if defined JAVA_BIN for %%D in ("%JAVA_BIN%..") do set "JAVA_HOME=%%~fD"
+
 echo Compilando...
-"%JAVA_BIN%javac" -encoding UTF-8 -d out src\naturalnet\*.java
+call mvn.cmd -q package
 if errorlevel 1 (
     echo Hubo un error al compilar.
     pause
     exit /b 1
 )
 
-start "" http://localhost:8080
-"%JAVA_BIN%java" -cp out naturalnet.Main
+"%JAVA_BIN%java" -jar target\naturalnet.jar --abrir
 pause

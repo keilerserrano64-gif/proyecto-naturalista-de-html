@@ -5,6 +5,7 @@ import com.sun.net.httpserver.HttpHandler;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,11 +17,13 @@ import java.util.Map;
 final class ProductosHandler implements HttpHandler {
 
     private final Path plantilla;
-    private final Catalogo catalogo;
+    private final BaseDatos baseDatos;
+    private final BaseMySql mysql;
 
-    ProductosHandler(Path raiz, Catalogo catalogo) {
+    ProductosHandler(Path raiz, BaseDatos baseDatos, BaseMySql mysql) {
         this.plantilla = raiz.resolve("views/productos.html");
-        this.catalogo = catalogo;
+        this.baseDatos = baseDatos;
+        this.mysql = mysql;
     }
 
     @Override
@@ -35,6 +38,12 @@ final class ProductosHandler implements HttpHandler {
         String buscar = consulta.getOrDefault("buscar", "").trim();
         Categoria categoria = Categoria.desdeClave(consulta.getOrDefault("categoria", ""));
 
+        Catalogo catalogo;
+        try {
+            catalogo = new Catalogo(mysql.usaCatalogo() ? mysql.cargarProductos() : baseDatos.cargarProductos());
+        } catch (SQLException e) {
+            throw new IOException("No se pudieron consultar los productos en MySQL.", e);
+        }
         List<Producto> encontrados = catalogo.buscar(buscar, categoria);
 
         Map<String, String> valores = new HashMap<>();
@@ -57,9 +66,9 @@ final class ProductosHandler implements HttpHandler {
         return html.toString();
     }
 
-    private String resumen(int cantidad, String buscar, Categoria categoria) {
+    private static String resumen(int cantidad, String buscar, Categoria categoria) {
         if (buscar.isEmpty() && categoria == null) {
-            return "Mostrando los " + catalogo.cantidad() + " productos de la tienda.";
+            return "Mostrando los " + cantidad + " productos de la tienda.";
         }
         String texto = cantidad == 1 ? "Se encontró 1 producto" : "Se encontraron " + cantidad + " productos";
         if (!buscar.isEmpty()) {

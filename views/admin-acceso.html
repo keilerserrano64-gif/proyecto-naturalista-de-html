@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso a Admin | Naturalnet</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <main class="administracion admin-acceso">
+        <section>
+            <h1>Acceso a Admin</h1>
+            <!--{{AVISO}}--><!--{{/AVISO}}-->
+            <form class="formulario" action="/admin/entrar" method="post">
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" name="correo" type="email" autocomplete="username" required autofocus>
+                <label for="clave">Clave de Admin</label>
+                <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+                <button type="submit">Entrar</button>
+            </form>
+            <p><a href="/">Volver a Naturalnet</a></p>
+        </section>
+    </main>
+</body>
+</html>

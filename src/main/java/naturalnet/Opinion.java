@@ -47,8 +47,8 @@ final class Opinion {
         }
     }
 
-    String comoLinea() {
-        return fecha + "|" + Web.paraGuardar(nombre) + "|" + estrellas + "|" + Web.paraGuardar(comentario);
+    LocalDate getFecha() {
+        return fecha;
     }
 
     List<String> validar() {

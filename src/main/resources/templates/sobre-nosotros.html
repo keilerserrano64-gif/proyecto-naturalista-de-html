@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOGRAFIA DEL CREADOR DE NATURALNET</title>
+    <link rel="stylesheet" href="/css/sobre-nosotros.css" th:href="@{/css/sobre-nosotros.css}">
+    <link rel="stylesheet" href="/css/main.css" th:href="@{/css/main.css}">
+    <link rel="stylesheet" href="/css/layout.css" th:href="@{/css/layout.css}">
+    <script defer src="/js/comun.js" th:src="@{/js/comun.js}"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Naturalnet</div>
+        <div class="menu-links">
+            <a href="/" th:href="@{/}">Inicio</a>
+            <a href="/productos" th:href="@{/productos}">Productos</a>
+            <a href="/sobre-nosotros" th:href="@{/sobre-nosotros}">Autor</a>
+            <a href="/contacto" th:href="@{/contacto}">Soporte</a>
+            <a href="/opiniones" th:href="@{/opiniones}">Tu perfil</a>
+        </div>
+    </nav>
+    <article class="bio-container">
+
+
+        <header>
+
+            <img src="/img/sobre-nosotros/primera.jpeg" th:src="@{/img/sobre-nosotros/primera.jpeg}" alt="Foto de keiler serrano" class="profile-img">
+            <h1>keiler serrano</h1>
+            <p class="subtitle">Biólogo y fundador de "Naturalnet"</p>
+        </header>
+
+
+        <section id="sobre-mi">
+            <h2>Sobre Mí</h2>
+            <p>
+                Nací en una pequeña localidad rodeada de bosques, lo que despertó mi fascinación por el mundo natural
+                desde que tengo memoria. Tras graduarme en Ciencias Biológicas, decidí que la investigación no debía
+                quedarse solo en los laboratorios y artículos científicos, sino llegar a la comunidad.
+            </p>
+            <p>
+                Con esa visión en mente, en 2026 fundé <strong>Naturalnet</strong>, una plataforma digital dedicada a la
+                divulgación de la biodiversidad, la fotografía de conservación y la educación ambiental interactiva.
+            </p>
+        </section>
+
+
+        <section id="trayectoria">
+            <h2>Trayectoria y Logros</h2>
+            <ul>
+                <li><strong>2024:</strong> Graduado con honores en Biología, especializado en ecología de ecosistemas
+                    terrestres.</li>
+                <li><strong>2026:</strong> Lanzamiento oficial de la plataforma web <em>Naturalnet</em>, que hoy cuenta
+                    con más de 50,000 usuarios mensuales.</li>
+                <li><strong>Presente:</strong> Coordino expediciones de ciencia ciudadana para mapear especies en
+                    peligro de extinción.</li>
+            </ul>
+        </section>
+
+
+        <section id="mision">
+            <h2>Mi Filosofía</h2>
+            <blockquote>
+                <p><em>"No podemos proteger aquello que no conocemos. La tecnología y la web son las mejores
+                        herramientas que tenemos hoy para conectar a las personas con la tierra, recordándoles que somos
+                        parte del mismo ecosistema."</em></p>
+            </blockquote>
+        </section>
+
+        <footer>
+            <p>NATURALNET | TODOS ESTAMOS CONTIGO</p>
+        </footer>
+
+    </article>
+
+</body>
+
+</html>

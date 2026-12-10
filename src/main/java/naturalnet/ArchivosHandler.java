@@ -24,7 +24,8 @@ final class ArchivosHandler implements HttpHandler {
             "gif", "image/gif",
             "svg", "image/svg+xml",
             "ico", "image/x-icon",
-            "webp", "image/webp");
+            "webp", "image/webp",
+            "js", "text/javascript; charset=utf-8");
 
     private final Path raiz;
 
@@ -46,6 +47,11 @@ final class ArchivosHandler implements HttpHandler {
         }
 
         Path archivo = raiz.resolve(ruta.substring(1)).normalize();
+        if (archivo.equals(raiz.resolve("views/admin.html"))
+                || archivo.equals(raiz.resolve("views/admin-acceso.html"))) {
+            Web.redirigir(intercambio, "/admin");
+            return;
+        }
         String extension = extension(archivo);
         boolean dentroDelProyecto = archivo.startsWith(raiz)
                 && !archivo.startsWith(raiz.resolve("src"))

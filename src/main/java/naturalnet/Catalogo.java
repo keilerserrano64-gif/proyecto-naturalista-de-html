@@ -1,34 +1,15 @@
 package naturalnet;
 
-import java.io.IOException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Todos los productos de la tienda. Se cargan desde data/productos.txt,
- * donde cada línea es:  categoria|nombre|imagen|descripcion
- */
+/** Catálogo de productos cargados desde la base de datos. */
 final class Catalogo {
 
-    private final List<Producto> productos = new ArrayList<>();
+    private final List<Producto> productos;
 
-    Catalogo(Path archivo) throws IOException {
-        int numeroLinea = 0;
-        for (String linea : new ArchivoDatos(archivo).leerLineas()) {
-            numeroLinea++;
-            String[] partes = linea.split("\\|", 4);
-            Categoria categoria = partes.length == 4 ? Categoria.desdeClave(partes[0].trim()) : null;
-            if (categoria == null) {
-                System.err.println("Producto ignorado (línea de datos " + numeroLinea + "): " + linea);
-                continue;
-            }
-            productos.add(new Producto(categoria, partes[1].trim(), partes[2].trim(), partes[3].trim()));
-        }
-    }
-
-    int cantidad() {
-        return productos.size();
+    Catalogo(List<Producto> productos) {
+        this.productos = List.copyOf(productos);
     }
 
     /**

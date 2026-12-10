@@ -9,3 +9,11 @@ data/opiniones.txt
 # Configuración de IntelliJ
 .idea/
 *.iml
+
+# Compilación con Maven y base de datos local de H2
+target/
+data/naturalnet.mv.db
+data/naturalnet.trace.db
+local.properties
+data/admin.clave
+data/admin.firma

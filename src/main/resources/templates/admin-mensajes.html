@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajes de soporte | Naturalnet</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-mensajes.css}">
+    <script defer th:src="@{/js/comun.js}"></script>
+    <script defer th:src="@{/js/admin.js}"></script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+        <div class="menu-links">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/sobre-nosotros}">Autor</a>
+            <a th:href="@{/contacto}">Soporte</a>
+            <a th:href="@{/opiniones}">Tu perfil</a>
+        </div>
+    </nav>
+
+    <main class="admin-mensajes">
+        <h1>Mensajes de soporte</h1>
+        <p th:if="${#lists.isEmpty(mensajes)}">Aún no hay mensajes de soporte.</p>
+        <div class="mensajes-tabla" th:unless="${#lists.isEmpty(mensajes)}">
+            <table aria-label="Mensajes recibidos">
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Mensaje</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="m : ${mensajes}" th:classappend="${!m.leido} ? 'mensaje-nuevo' : ''">
+                        <td th:text="${#temporals.format(m.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${m.nombre}"></td>
+                        <td th:text="${m.correo}"></td>
+                        <td class="mensaje-texto" th:text="${m.mensaje}"></td>
+                        <td th:text="${m.leido} ? 'Leído' : 'Nuevo'"></td>
+                        <td class="mensaje-acciones">
+                            <form th:unless="${m.leido}" th:action="@{/admin/mensajes/{id}/leido(id=${m.id})}" method="post">
+                                <button type="submit">Marcar como leído</button>
+                            </form>
+                            <form th:action="@{/admin/mensajes/{id}/borrar(id=${m.id})}" method="post">
+                                <button type="submit" data-confirm="¿Seguro que quieres borrar?">Borrar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

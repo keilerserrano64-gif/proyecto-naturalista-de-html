@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte</title>
+    <link rel="stylesheet" href="/css/main.css" th:href="@{/css/main.css}">
+    <link rel="stylesheet" href="/css/contacto.css" th:href="@{/css/contacto.css}">
+    <link rel="stylesheet" href="/css/layout.css" th:href="@{/css/layout.css}">
+    <script defer src="/js/comun.js" th:src="@{/js/comun.js}"></script>
+    <script defer src="/js/contacto.js" th:src="@{/js/contacto.js}"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Naturalnet</div>
+        <div class="menu-links">
+            <a href="/" th:href="@{/}">Inicio</a>
+            <a href="/productos" th:href="@{/productos}">Productos</a>
+            <a href="/sobre-nosotros" th:href="@{/sobre-nosotros}">Autor</a>
+            <a href="/contacto" th:href="@{/contacto}">Soporte</a>
+            <a href="/opiniones" th:href="@{/opiniones}">Tu perfil</a>
+        </div>
+    </nav>
+
+    <main class="soporte">
+        <h1>Centro de Soporte</h1>
+
+        <p>Si tienes alguna duda o problema, contáctanos.</p>
+
+        <h2>Información de contacto</h2>
+
+        <p>Correo: keilerserrano64@gmail.com</p>
+        <p>Horario: Lunes a Viernes de 7:00 AM a 8:00 PM</p>
+
+        <h2>Formulario de contacto</h2>
+
+        <p class="aviso exito" role="status" th:if="${aviso}" th:text="${aviso}"></p>
+
+        <form class="formulario" action="/contacto" th:action="@{/contacto}"
+              th:object="${mensaje}" method="post" novalidate>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" th:field="*{nombre}"
+                   autocomplete="name" minlength="3" maxlength="80" required aria-describedby="error-nombre">
+            <span class="error" id="error-nombre" aria-live="polite"><span th:errors="*{nombre}"></span></span>
+
+            <label for="correo">Correo:</label>
+            <input type="email" id="correo" name="correo" th:field="*{correo}"
+                   autocomplete="email" maxlength="120" required aria-describedby="error-correo">
+            <span class="error" id="error-correo" aria-live="polite"><span th:errors="*{correo}"></span></span>
+
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="mensaje" rows="5" th:field="*{mensaje}"
+                      minlength="10" maxlength="500" required aria-describedby="error-mensaje contador-mensaje"></textarea>
+            <span class="error" id="error-mensaje" aria-live="polite"><span th:errors="*{mensaje}"></span></span>
+            <small>Entre 10 y 500 caracteres.</small>
+            <small id="contador-mensaje">0 / 500</small>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </main>
+
+    <hr>
+
+    <footer class="pie">
+        <p>&copy; 2026 NATURALNET | TODOS ESTAMOS CONTIGO</p>
+    </footer>
+</body>
+
+</html>

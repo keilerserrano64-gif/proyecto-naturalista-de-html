@@ -1,0 +1,41 @@
+.admin-mensajes {
+    max-width: 72rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.mensajes-tabla {
+    overflow-x: auto;
+}
+
+.mensajes-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.mensajes-tabla th,
+.mensajes-tabla td {
+    padding: 0.65rem;
+    border-bottom: 1px solid currentColor;
+    text-align: left;
+    vertical-align: top;
+}
+
+.mensajes-tabla .mensaje-nuevo {
+    font-weight: 600;
+    background-color: color-mix(in srgb, var(--verde, #278241) 12%, transparent);
+}
+
+.mensaje-texto {
+    min-width: 12rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.mensaje-acciones form + form {
+    margin-top: 0.5rem;
+}
+
+.mensaje-acciones button {
+    white-space: nowrap;
+}

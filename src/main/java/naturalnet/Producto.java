@@ -3,16 +3,26 @@ package naturalnet;
 /** Un producto de la tienda naturista. */
 final class Producto {
 
+    private final long id;
     private final Categoria categoria;
     private final String nombre;
     private final String imagen;
     private final String descripcion;
 
     Producto(Categoria categoria, String nombre, String imagen, String descripcion) {
+        this(0, categoria, nombre, imagen, descripcion);
+    }
+
+    Producto(long id, Categoria categoria, String nombre, String imagen, String descripcion) {
+        this.id = id;
         this.categoria = categoria;
         this.nombre = nombre;
         this.imagen = imagen;
         this.descripcion = descripcion;
+    }
+
+    long getId() {
+        return id;
     }
 
     Categoria getCategoria() {

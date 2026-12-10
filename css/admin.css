@@ -1,0 +1,198 @@
+body {
+    margin: 0;
+    background: #e0eddf;
+    color: #2e3d34;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.administracion {
+    width: min(72rem, calc(100% - 2rem));
+    margin: 2rem auto;
+}
+
+.administracion h1,
+.administracion h2 {
+    color: #23623e;
+}
+
+.admin-opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    align-items: start;
+    gap: 0.75rem;
+}
+
+.admin-opciones details {
+    min-width: 0;
+    border: 1px solid #c4d6c7;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.admin-opciones details[open] {
+    grid-column: 1 / -1;
+}
+
+.admin-opciones summary {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    color: #23623e;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.admin-opciones summary:hover,
+.admin-opciones summary:focus-visible,
+.admin-opciones details[open] > summary {
+    background: #eef6ee;
+}
+
+.admin-contenido {
+    padding: 1rem;
+}
+
+.admin-contenido > :first-child {
+    margin-top: 0;
+}
+
+.administracion section {
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.administracion section h2 {
+    margin-top: 0;
+}
+
+.administracion .formulario select {
+    padding: 0.55rem;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #9bb1a1;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.admin-tabla {
+    overflow-x: auto;
+    max-height: 28rem;
+}
+
+.admin-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-tabla th,
+.admin-tabla td {
+    padding: 0.65rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #d9e4da;
+}
+
+.admin-tabla th {
+    position: sticky;
+    top: 0;
+    background: #e8f3e9;
+}
+
+.admin-tabla td {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.admin-acceso {
+    max-width: 32rem;
+}
+
+.admin-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-salir {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid #9bb1a1;
+    border-radius: 8px;
+    background: #fff;
+    color: #2e3d34;
+    font: inherit;
+    cursor: pointer;
+}
+
+.admin-salir:hover {
+    background: #e8f3e9;
+}
+
+.dashboard-encabezado {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.dashboard-encabezado h2,
+.dashboard-reloj {
+    margin: 0;
+}
+
+.dashboard-reloj span {
+    display: block;
+    font-size: 0.875rem;
+    color: #43584b;
+}
+
+.dashboard-reloj time {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+}
+
+.dashboard-indicadores > div {
+    padding: 1rem;
+    border: 1px solid #d9e4da;
+    border-radius: 8px;
+    background: #eef6ee;
+}
+
+.dashboard-indicadores dd {
+    margin: 0.4rem 0 0;
+    color: #23623e;
+    font-size: 1.7rem;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.administracion .inventario-formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.75rem;
+    align-items: end;
+    max-width: none;
+    margin: 0;
+}
+
+.inventario-formulario label,
+.inventario-formulario input:not([type="hidden"]),
+.inventario-formulario select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.administracion .inventario-formulario button {
+    margin-top: 0;
+    justify-self: start;
+}

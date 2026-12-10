@@ -9,11 +9,6 @@
     <link rel="stylesheet" href="../css/contacto.css">
 </head>
 
-<!--
-    PLANTILLA: el servidor en Java (ContactoHandler) valida el formulario,
-    guarda el mensaje en data/mensajes.txt y llena los bloques {{CLAVE}} y los atributos data-java.
--->
-
 <body>
     <nav class="navbar">
         <div class="logo">Naturalnet</div>
@@ -23,6 +18,7 @@
             <a href="sobre-nosotros.html">Autor</a>
             <a href="contacto.html" class="activo">Soporte</a>
             <a href="da-tu-opinion.html">Tu perfil</a>
+            <a href="http://localhost:8081/admin">Admin</a>
         </div>
     </nav>
 
@@ -38,12 +34,11 @@
 
         <h2>Formulario de contacto</h2>
 
-        <!--{{AVISO}}-->
-        <div class="aviso error">Esta página necesita el servidor en Java. Ejecuta <strong>iniciar.bat</strong>
-            y entra a <a href="http://localhost:8080/views/contacto.html">http://localhost:8080/views/contacto.html</a></div>
-        <!--{{/AVISO}}-->
+        <!--{{AVISO}}--><!--{{/AVISO}}-->
 
-        <form class="formulario" action="contacto.html" method="post">
+        <!--{{FORMULARIO}}-->
+        <form class="formulario" action="http://localhost:8081/views/contacto.html" method="post">
+        <!--{{/FORMULARIO}}-->
 
             <label for="nombre">Nombre:</label>
             <input type="text" id="nombre" name="nombre" data-java="NOMBRE" minlength="3" maxlength="60" required>
