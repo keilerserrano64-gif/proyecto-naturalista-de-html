@@ -1,26 +1,27 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NATURALNET</title>
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="/css/main.css" th:href="@{/css/main.css}">
+  <link rel="stylesheet" href="/css/layout.css" th:href="@{/css/layout.css}">
+  <link rel="stylesheet" href="/css/productos.css" th:href="@{/css/productos.css}">
+  <script defer src="/js/comun.js" th:src="@{/js/comun.js}"></script>
 </head>
 
 <body>
 
   <header>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Menú principal">
       <div class="logo">Naturalnet</div>
       <div class="menu-links">
-        <a href="index.html" class="activo">Inicio</a>
-        <a href="views/productos.html">Productos</a>
-        <a href="views/sobre-nosotros.html">Autor</a>
-        <a href="views/contacto.html">Soporte</a>
-        <a href="views/da-tu-opinion.html">Tu perfil</a>
-        <a href="http://localhost:8081/admin">Admin</a>
+        <a href="/" th:href="@{/}">Inicio</a>
+        <a href="/productos" th:href="@{/productos}">Productos</a>
+        <a href="/sobre-nosotros" th:href="@{/sobre-nosotros}">Autor</a>
+        <a href="/contacto" th:href="@{/contacto}">Soporte</a>
+        <a href="/opiniones" th:href="@{/opiniones}">Tu perfil</a>
       </div>
     </nav>
 
@@ -32,8 +33,8 @@
         de vida saludable rodeado de naturaleza.
       </p>
 
-      <!-- El servidor en Java recibe esta búsqueda y filtra el catálogo -->
-      <form class="buscador buscador-inicio" action="views/productos.html" method="get">
+      <!-- La búsqueda va al catálogo: /productos?buscar=... -->
+      <form class="buscador buscador-inicio" action="/productos" th:action="@{/productos}" method="get">
         <input type="search" name="buscar" placeholder="Busca un producto: miel, té verde, vitamina C..." aria-label="Buscar producto">
         <button type="submit">Buscar</button>
       </form>
@@ -44,7 +45,7 @@
     <section class="TODOS">
 
       <div class="card">
-        <img src="img/iconos/segunda.jpeg" alt="Turismo Natural">
+        <img src="/img/iconos/segunda.jpeg" th:src="@{/img/iconos/segunda.jpeg}" alt="Turismo Natural">
         <div class="titulo">
           <h2>RAZONES POR LAS QUE DEBES PROBAR NUESTROS PRODUCTOS</h2>
           <ul class="card-list">
@@ -57,7 +58,7 @@
       </div>
 
       <div class="card">
-        <img src="img/iconos/tercera.jpeg" alt="Productos Orgánicos">
+        <img src="/img/iconos/tercera.jpeg" th:src="@{/img/iconos/tercera.jpeg}" alt="Productos Orgánicos">
         <div class="titulo">
           <h2>Productos Orgánicos</h2>
           <p>
@@ -68,7 +69,7 @@
       </div>
 
       <div class="card">
-        <img src="img/iconos/cuarta.jpeg" alt="Cuidado Ambiental">
+        <img src="/img/iconos/cuarta.jpeg" th:src="@{/img/iconos/cuarta.jpeg}" alt="Cuidado Ambiental">
         <div class="titulo">
           <h2>Cuidado Ambiental</h2>
           <p>
@@ -80,13 +81,31 @@
 
     </section>
 
+    <!-- Los primeros productos de cada categoría, desde la base de datos -->
+    <section class="destacados" th:unless="${#lists.isEmpty(destacados)}">
+      <h2>Productos destacados</h2>
+      <div class="grupo" th:each="g : ${destacados}">
+        <h3>
+          <span th:text="${g.categoria.nombre}">Categoría</span>
+          <a class="ver-categoria" th:href="@{/productos(categoria=${g.categoria.clave})}">Ver todos</a>
+        </h3>
+        <div class="productos-grid">
+          <article class="producto" th:each="p : ${g.productos}">
+            <img th:src="@{/img/productos/{i}(i=${p.imagen})}" th:alt="${p.nombre}" loading="lazy">
+            <h3 th:text="${p.nombre}">Producto</h3>
+            <p th:text="${p.descripcion}">Descripción</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="galeria">
       <h2>Galería natural</h2>
       <div class="galeria-fotos">
-        <img src="img/iconos/imagen1_selva.png" alt="Cascada en medio de la selva">
-        <img src="img/iconos/imagen2_selva.png" alt="Paisaje de selva">
-        <img src="img/iconos/imagen3.png" alt="Naturaleza salvaje">
-        <img src="img/iconos/imagen4.png" alt="Jaguar caminando sobre un tronco">
+        <img src="/img/iconos/imagen1_selva.png" th:src="@{/img/iconos/imagen1_selva.png}" alt="Cascada en medio de la selva">
+        <img src="/img/iconos/imagen2_selva.png" th:src="@{/img/iconos/imagen2_selva.png}" alt="Paisaje de selva">
+        <img src="/img/iconos/imagen3.png" th:src="@{/img/iconos/imagen3.png}" alt="Naturaleza salvaje">
+        <img src="/img/iconos/imagen4.png" th:src="@{/img/iconos/imagen4.png}" alt="Jaguar caminando sobre un tronco">
       </div>
     </section>
   </main>

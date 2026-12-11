@@ -1,58 +1,72 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tienda Naturista - Catálogo de Productos</title>
-    <link rel="stylesheet" href="../css/main.css">
-    <link rel="stylesheet" href="../css/productos.css">
+    <link rel="stylesheet" href="/css/main.css" th:href="@{/css/main.css}">
+    <link rel="stylesheet" href="/css/layout.css" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" href="/css/productos.css" th:href="@{/css/productos.css}">
+    <script defer src="/js/comun.js" th:src="@{/js/comun.js}"></script>
+    <script defer src="/js/productos.js" th:src="@{/js/productos.js}"></script>
 </head>
 
-<!--
-    Esta página es una PLANTILLA: el servidor en Java (ProductosHandler) cambia los bloques
-    marcados con {{CLAVE}} ... {{/CLAVE}} y los atributos data-java por el contenido real.
-    Los productos están en data/productos.txt.
-    Ábrela con el servidor encendido: http://localhost:8081/views/productos.html
--->
-
-<body>
-    <nav class="navbar">
+<body class="pagina-productos">
+    <nav class="navbar" aria-label="Menú principal">
         <div class="logo">Naturalnet</div>
         <div class="menu-links">
-            <a href="../index.html">Inicio</a>
-            <a href="productos.html" class="activo">Productos</a>
-            <a href="sobre-nosotros.html">Autor</a>
-            <a href="contacto.html">Soporte</a>
-            <a href="da-tu-opinion.html">Tu perfil</a>
-            <a href="http://localhost:8081/admin">Admin</a>
+            <a href="/" th:href="@{/}">Inicio</a>
+            <a href="/productos" th:href="@{/productos}">Productos</a>
+            <a href="/sobre-nosotros" th:href="@{/sobre-nosotros}">Autor</a>
+            <a href="/contacto" th:href="@{/contacto}">Soporte</a>
+            <a href="/opiniones" th:href="@{/opiniones}">Tu perfil</a>
         </div>
     </nav>
 
     <h1>TIENDA NATURISTA</h1>
 
-    <form class="buscador" action="productos.html" method="get">
-        <input type="search" name="buscar" data-java="BUSCAR" placeholder="Buscar por nombre o beneficio..." aria-label="Buscar producto">
+    <!-- Funciona sin JavaScript (se envía y recarga); con JavaScript, productos.js busca en vivo. -->
+    <form class="buscador" id="buscador" action="/productos" th:action="@{/productos}" method="get">
+        <input type="search" name="buscar" th:value="${buscar}" autocomplete="off"
+               placeholder="Buscar por nombre o beneficio..." aria-label="Buscar producto">
         <select name="categoria" aria-label="Categoría">
-            <!--{{OPCIONES_CATEGORIA}}-->
             <option value="">Todas las categorías</option>
-            <option value="vitaminas">Vitaminas y Minerales</option>
-            <option value="tes">Tés Naturales</option>
-            <option value="mieles">Mieles y Endulzantes</option>
-            <!--{{/OPCIONES_CATEGORIA}}-->
+            <option th:each="c : ${categorias}" th:value="${c.clave}" th:text="${c.nombre}"
+                    th:selected="${c.clave == categoria}">Categoría</option>
         </select>
         <button type="submit">Buscar</button>
     </form>
 
-    <p class="resumen"><!--{{RESUMEN}}--><!--{{/RESUMEN}}--></p>
+    <p class="resumen" id="resumen" aria-live="polite">
+        <span th:text="${resumen}">Mostrando los productos de la tienda.</span>
+        <a th:if="${hayFiltro}" href="/productos" th:href="@{/productos}">Ver todos</a>
+    </p>
 
     <hr>
 
-    <!--{{PRODUCTOS}}-->
-    <!-- Este aviso solo se ve si la página se abre sin el servidor (doble clic, Live Server...) -->
-    <div class="aviso error">Esta página necesita el servidor en Java. Ejecuta <strong>iniciar.bat</strong>
-            y entra a <a href="http://localhost:8081/views/productos.html">http://localhost:8081/views/productos.html</a></div>
-    <!--{{/PRODUCTOS}}-->
+    <div id="resultados"
+         th:attr="data-api=@{/api/productos},data-img=@{/img/productos/}">
+        <p class="sin-resultados" th:if="${#lists.isEmpty(productos)}">
+            No encontramos productos con esa búsqueda. Prueba con otra palabra, por ejemplo «té» o «vitamina».
+        </p>
+
+        <section class="grupo" th:each="g : ${grupos}">
+            <h2>
+                <span th:text="${g.categoria.nombre}">Categoría</span>
+                <span class="contador" th:text="|(${g.cantidad})|">(0)</span>
+            </h2>
+            <div class="productos-grid">
+                <article class="producto" th:each="p : ${g.productos}">
+                    <img th:src="@{/img/productos/{i}(i=${p.imagen})}" th:alt="${p.nombre}" loading="lazy">
+                    <h3 th:text="${p.nombre}">Producto</h3>
+                    <p th:text="${p.descripcion}">Descripción</p>
+                </article>
+            </div>
+            <hr>
+        </section>
+    </div>
+
     <footer class="pie">
         <p>NATURALNET | TODOS ESTAMOS CONTIGO</p>
     </footer>
