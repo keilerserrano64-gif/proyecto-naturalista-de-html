@@ -1,31 +1,37 @@
-body {
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    margin: 20px;
-    background-color: var(--fondo, rgba(128, 187, 123, 0.274));
-}
-
-/* Reemplaza a la etiqueta <center> que se usaba antes (ya no existe en HTML5) */
+/* Centro de soporte (/contacto) */
 .soporte {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 25px;
-    background-color: var(--fondo, #fff);
+    width: min(680px, 100% - 2 * var(--margen, 20px));
+    margin: 40px auto 0;
+    padding: clamp(24px, 4vw, 40px);
+    background-color: var(--superficie, #fff);
     color: var(--texto, #2e3d34);
-    border-radius: 12px;
+    border: 1px solid var(--borde, #dde3d4);
+    border-radius: var(--radio, 16px);
+    box-shadow: var(--sombra, none);
 }
 
 .soporte h1 {
-    color: var(--verde, green);
-    margin-bottom: 10px;
+    font-size: clamp(28px, 3.5vw, 36px);
+    margin-bottom: 6px;
+}
+
+.soporte > p:first-of-type {
+    color: var(--texto-suave, #5b6a5f);
 }
 
 .soporte h2 {
-    margin: 20px 0 8px;
-    color: inherit;
+    margin: 28px 0 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde, #dde3d4);
+    font-size: 22px;
 }
 
 .soporte p {
     margin: 4px 0;
+}
+
+.soporte .formulario {
+    max-width: none;
 }
 
 .soporte .formulario .error {
@@ -45,4 +51,9 @@ body {
 .soporte button:disabled {
     opacity: 0.65;
     cursor: wait;
+}
+
+/* La línea antes del pie ya no hace falta: el pie tiene su propio fondo */
+.soporte + hr {
+    display: none;
 }
