@@ -1,32 +1,30 @@
-.btn-volver-arriba {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 999;
-    padding: 10px 14px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    background-color: #2e7d32;
-    color: #ffffff;
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+* {
+    box-sizing: border-box;
 }
 
-body.oscuro {
-    background-color: #121212;
-    color: #e5e7eb;
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
 }
 
-body.oscuro header,
-body.oscuro footer,
-body.oscuro .card {
-    background-color: #1e1e1e;
-    color: #f3f4f6;
+header,
+footer {
+    background-color: var(--superficie);
+    border-color: var(--borde);
 }
 
-body.oscuro a {
-    color: #86efac;
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.navbar a.activo {
+    color: var(--verde);
+    font-weight: 700;
+    border-bottom: 2px solid var(--verde);
 }
 
 
