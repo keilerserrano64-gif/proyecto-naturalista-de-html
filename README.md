@@ -56,6 +56,21 @@ nombres; si ninguno coincide, busca también en las descripciones ("energia", "h
 Con JavaScript los resultados cambian mientras escribes; sin JavaScript el formulario
 funciona igual al presionar **Buscar**.
 
+## Pruebas en Postman
+
+La colección `postman/Naturalnet-Productos.postman_collection.json` prueba la parte de
+productos con 34 peticiones y 120 comprobaciones:
+
+1. **API de productos:** `/api/productos` con buscador sin tildes, filtro por categoría,
+   búsqueda en la descripción y búsquedas sin resultados.
+2. **Páginas:** inicio, catálogo y administración.
+3. **Administración:** errores de validación, crear, editar y borrar un producto de prueba.
+   Al terminar lo borra, así la base queda igual que antes.
+
+Para usarla: arranca el proyecto, en Postman elige **Import** y abre el archivo, y luego
+**Run collection** con todas las peticiones en orden. La variable `baseUrl` de la colección
+apunta a `http://localhost:8080`.
+
 ## Base de datos
 
 Spring crea y actualiza las tablas solo a partir de cada entidad (`ddl-auto=update`).
@@ -83,7 +98,8 @@ src/main/resources/
     templates/                   Páginas HTML (Thymeleaf)
     static/css, static/js, static/img
     datos/productos.txt          Productos de la carga inicial
-src/test/java/                   Pruebas
+src/test/java/                   Pruebas automáticas (JUnit)
+postman/                         Colección de pruebas para Postman
 sql/                             Script y diagrama de la base de datos
 ```
 

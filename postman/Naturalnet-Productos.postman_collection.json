@@ -1,0 +1,1482 @@
+{
+  "info": {
+    "name": "Naturalnet - Productos (Keiler)",
+    "description": "Pruebas de la parte de productos de Naturalnet: la API /api/productos, las páginas y la administración.\n\nAntes de ejecutarla: arranca NaturalnetApplication (MySQL encendido y local.properties con la contraseña).\nLa variable baseUrl de la colección apunta a http://localhost:8080.\n\nEjecuta la colección completa con Run collection, en orden: la carpeta 3 crea un producto de prueba,\nlo edita y al final lo borra, así la base queda igual que antes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "totalProductos",
+      "value": ""
+    },
+    {
+      "key": "categoriaVitaminas",
+      "value": ""
+    },
+    {
+      "key": "categoriaTes",
+      "value": ""
+    },
+    {
+      "key": "categoriaMieles",
+      "value": ""
+    },
+    {
+      "key": "productoId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. API de productos",
+      "description": "GET /api/productos con los filtros buscar y categoria.",
+      "item": [
+        {
+          "name": "Todos los productos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('Hay al menos 60 productos (carga inicial)', () => pm.expect(productos.length).to.be.at.least(60));",
+                  "pm.test('Las categorías son vitaminas, tes o mieles', () => {",
+                  "    productos.forEach(p => pm.expect(['vitaminas', 'tes', 'mieles']).to.include(p.categoria));",
+                  "});",
+                  "pm.test('Vienen ordenados por id', () => {",
+                  "    const ids = productos.map(p => p.id);",
+                  "    pm.expect(ids).to.eql([...ids].sort((a, b) => a - b));",
+                  "});",
+                  "pm.collectionVariables.set('totalProductos', productos.length);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar \"te\" encuentra \"Té Verde\"",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('Encuentra Té Verde', () => pm.expect(productos.map(p => p.nombre)).to.include('Té Verde'));",
+                  "pm.test('Trae los 20 tés', () => pm.expect(productos.filter(p => p.categoria === 'tes').length).to.eql(20));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?buscar=te",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "te"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sin importar tildes ni mayúsculas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('\"TÉ VERDE\" encuentra solo Té Verde', () => {",
+                  "    pm.expect(productos.map(p => p.nombre)).to.eql(['Té Verde']);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?buscar=T%C3%89%20VERDE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "T%C3%89%20VERDE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtro por categoría (mieles)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('Hay productos', () => pm.expect(productos.length).to.be.above(0));",
+                  "pm.test('Todos son mieles', () => productos.forEach(p => pm.expect(p.categoria).to.eql('mieles')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?categoria=mieles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "mieles"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar y filtrar juntos (te en mieles)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "const sinTildes = t => t.normalize('NFD').replace(/\\p{M}/gu, '').toLowerCase();",
+                  "pm.test('Todos son mieles', () => productos.forEach(p => pm.expect(p.categoria).to.eql('mieles')));",
+                  "pm.test('Todos tienen una palabra que empieza con \"te\"', () => {",
+                  "    productos.forEach(p => pm.expect(sinTildes(p.nombre + ' ' + p.descripcion)).to.match(/(^|[^a-z0-9])te/));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?buscar=te&categoria=mieles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "te"
+                },
+                {
+                  "key": "categoria",
+                  "value": "mieles"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Busca en la descripción si no coincide ningún nombre",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "const sinTildes = t => t.normalize('NFD').replace(/\\p{M}/gu, '').toLowerCase();",
+                  "pm.test('Encuentra productos', () => pm.expect(productos.length).to.be.above(0));",
+                  "pm.test('Ningún nombre dice energía: los encontró por la descripción', () => {",
+                  "    productos.forEach(p => {",
+                  "        pm.expect(sinTildes(p.nombre)).to.not.include('energia');",
+                  "        pm.expect(sinTildes(p.descripcion)).to.include('energia');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?buscar=energia",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "energia"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Busca por comienzo de palabra (\"tamina\" no encuentra \"Vitamina\")",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('\"tamina\" está dentro de \"vitamina\" pero no al comienzo: no encuentra nada', () => pm.expect(productos).to.eql([]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?buscar=tamina",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "tamina"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Búsqueda sin resultados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('La lista está vacía', () => pm.expect(productos).to.eql([]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?buscar=zzzz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "zzzz"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Categoría que no existe muestra todos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('Trae lo mismo que sin filtro', () => {",
+                  "    pm.expect(productos.length).to.eql(Number(pm.collectionVariables.get('totalProductos')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?categoria=inventada",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "inventada"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Páginas",
+      "description": "Las páginas HTML de la parte de productos.",
+      "item": [
+        {
+          "name": "Inicio con productos destacados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es HTML', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'));",
+                  "const html = pm.response.text();",
+                  "pm.test('Tiene la sección de destacados', () => pm.expect(html).to.include('Productos destacados'));",
+                  "pm.test('Muestra las 3 categorías', () => {",
+                  "    ['Vitaminas y Minerales', 'Tés Naturales', 'Mieles y Endulzantes'].forEach(c => pm.expect(html).to.include(c));",
+                  "});",
+                  "pm.test('Tiene el menú acordado', () => {",
+                  "    ['href=\"/productos\"', 'href=\"/sobre-nosotros\"', 'href=\"/contacto\"', 'href=\"/opiniones\"'].forEach(e => pm.expect(html).to.include(e));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            }
+          }
+        },
+        {
+          "name": "Catálogo completo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "const html = pm.response.text();",
+                  "pm.test('Muestra el resumen de todos', () => pm.expect(html).to.match(/Mostrando los \\d+ productos de la tienda\\./));",
+                  "pm.test('Carga productos.js', () => pm.expect(html).to.include('/js/productos.js'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Catálogo con búsqueda",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "const html = pm.response.text();",
+                  "pm.test('Dice cuántos encontró', () => pm.expect(html).to.include('Se encontraron 20 productos para «te» en Tés Naturales.'));",
+                  "pm.test('Marca la categoría elegida', () => pm.expect(html).to.match(/value=\"tes\"\\s+selected/));",
+                  "pm.test('Muestra el enlace Ver todos', () => pm.expect(html).to.include('Ver todos'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?buscar=te&categoria=tes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "te"
+                },
+                {
+                  "key": "categoria",
+                  "value": "tes"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Catálogo sin resultados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Muestra el aviso de sin resultados', () => pm.expect(pm.response.text()).to.include('No encontramos productos con esa búsqueda.'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos?buscar=zzzz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "zzzz"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Administración: lista de productos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "const html = pm.response.text();",
+                  "pm.test('Tiene la tabla con botones Editar y Borrar', () => {",
+                  "    pm.expect(html).to.include('Editar');",
+                  "    pm.expect(html).to.include('data-confirm=\"¿Seguro que quieres borrar?\"');",
+                  "});",
+                  "pm.test('Carga admin.css y admin.js', () => {",
+                  "    pm.expect(html).to.include('/css/admin.css');",
+                  "    pm.expect(html).to.include('/js/admin.js');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Administración: formulario nuevo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "const html = pm.response.text();",
+                  "pm.test('Es el formulario de nuevo producto', () => pm.expect(html).to.include('Nuevo producto'));",
+                  "// Guarda el id de cada categoría para las pruebas de la carpeta 3",
+                  "const idDe = nombre => { const m = html.match(new RegExp('value=\"(\\\\d+)\">' + nombre + '<')); return m && m[1]; };",
+                  "const ids = { categoriaVitaminas: idDe('Vitaminas y Minerales'), categoriaTes: idDe('Tés Naturales'), categoriaMieles: idDe('Mieles y Endulzantes') };",
+                  "pm.test('El select tiene las 3 categorías', () => Object.values(ids).forEach(id => pm.expect(id).to.match(/^\\d+$/)));",
+                  "Object.entries(ids).forEach(([k, v]) => pm.collectionVariables.set(k, v));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/nuevo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "nuevo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Administración: editar un producto que no existe",
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Redirige a la lista (302)', () => pm.response.to.have.status(302));",
+                  "pm.test('Va a /admin/productos', () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/admin\\/productos$/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/999999/editar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "999999",
+                "editar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aviso \"Ese producto no existe\"",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Muestra el aviso', () => pm.expect(pm.response.text()).to.include('Ese producto no existe.'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Administración: crear, editar y borrar",
+      "description": "Crea un producto de prueba, lo edita y lo borra. Ejecutar en orden (Run collection o Run folder).",
+      "item": [
+        {
+          "name": "Guardar vacío muestra los errores",
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Vuelve al formulario (200, no guarda)', () => pm.response.to.have.status(200));",
+                  "const html = pm.response.text();",
+                  "pm.test('Muestra los 4 errores', () => {",
+                  "    ['Escribe el nombre del producto.', 'Escribe la descripción del producto.', 'Escribe el nombre de la imagen.', 'Elige una categoría.']",
+                  "        .forEach(e => pm.expect(html).to.include(e));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "nombre",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "imagen",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "categoria.id",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "guardar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Categoría que no existe se rechaza",
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Vuelve al formulario (200)', () => pm.response.to.have.status(200));",
+                  "pm.test('Pide elegir una categoría', () => pm.expect(pm.response.text()).to.include('Elige una categoría.'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "nombre",
+                  "value": "Producto Postman",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "No se debe guardar.",
+                  "type": "text"
+                },
+                {
+                  "key": "imagen",
+                  "value": "41.png",
+                  "type": "text"
+                },
+                {
+                  "key": "categoria.id",
+                  "value": "999999",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "guardar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear producto",
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Redirige a la lista (302)', () => pm.response.to.have.status(302));",
+                  "pm.test('Va a /admin/productos', () => pm.expect(pm.response.headers.get('Location')).to.match(/\\/admin\\/productos$/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "nombre",
+                  "value": "Producto Postman",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "Producto de prueba creado desde Postman.",
+                  "type": "text"
+                },
+                {
+                  "key": "imagen",
+                  "value": "41.png",
+                  "type": "text"
+                },
+                {
+                  "key": "categoria.id",
+                  "value": "{{categoriaMieles}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "guardar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aviso \"Producto guardado\"",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Muestra el aviso', () => pm.expect(pm.response.text()).to.include('Producto guardado'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "El producto creado está en la API",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('Aparece una sola vez', () => pm.expect(productos.length).to.eql(1));",
+                  "const p = productos[0];",
+                  "pm.test('Tiene los datos enviados', () => {",
+                  "    pm.expect(p.nombre).to.eql('Producto Postman');",
+                  "    pm.expect(p.imagen).to.eql('41.png');",
+                  "    pm.expect(p.categoria).to.eql('mieles');",
+                  "});",
+                  "pm.collectionVariables.set('productoId', p.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?buscar=postman",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Formulario de edición",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "const html = pm.response.text();",
+                  "pm.test('Es el formulario de edición', () => pm.expect(html).to.include('Editar producto'));",
+                  "pm.test('Trae el nombre guardado', () => pm.expect(html).to.include('value=\"Producto Postman\"'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/{{productoId}}/editar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "{{productoId}}",
+                "editar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Editar producto",
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Redirige a la lista (302)', () => pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "id",
+                  "value": "{{productoId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "nombre",
+                  "value": "Producto Postman Editado",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "Descripción cambiada desde Postman.",
+                  "type": "text"
+                },
+                {
+                  "key": "imagen",
+                  "value": "42.png",
+                  "type": "text"
+                },
+                {
+                  "key": "categoria.id",
+                  "value": "{{categoriaTes}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "guardar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aviso \"Producto guardado\" al editar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Muestra el aviso', () => pm.expect(pm.response.text()).to.include('Producto guardado'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "La edición se guardó",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('Sigue siendo un solo producto (no creó otro)', () => pm.expect(productos.length).to.eql(1));",
+                  "const p = productos[0];",
+                  "pm.test('Mismo id', () => pm.expect(String(p.id)).to.eql(pm.collectionVariables.get('productoId')));",
+                  "pm.test('Datos cambiados', () => {",
+                  "    pm.expect(p.nombre).to.eql('Producto Postman Editado');",
+                  "    pm.expect(p.imagen).to.eql('42.png');",
+                  "    pm.expect(p.categoria).to.eql('tes');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?buscar=postman",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Editar un producto que no existe",
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Redirige a la lista (302)', () => pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "id",
+                  "value": "999999",
+                  "type": "text"
+                },
+                {
+                  "key": "nombre",
+                  "value": "No existe",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "No se debe guardar.",
+                  "type": "text"
+                },
+                {
+                  "key": "imagen",
+                  "value": "1.jpg",
+                  "type": "text"
+                },
+                {
+                  "key": "categoria.id",
+                  "value": "{{categoriaVitaminas}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/guardar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "guardar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aviso \"Ese producto ya no existe\"",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Muestra el aviso de error', () => pm.expect(pm.response.text()).to.include('Ese producto ya no existe.'));",
+                  "pm.test('No se creó ningún producto \"No existe\"', () => pm.expect(pm.response.text()).to.not.include('>No existe<'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Borrar producto",
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Redirige a la lista (302)', () => pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/{{productoId}}/borrar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "{{productoId}}",
+                "borrar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aviso \"Producto borrado\"",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Muestra el aviso', () => pm.expect(pm.response.text()).to.include('Producto borrado'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "El producto ya no está",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('La búsqueda está vacía', () => pm.expect(productos).to.eql([]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos?buscar=postman",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "postman"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "El total volvió a ser el de antes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es JSON', () => pm.response.to.be.json);",
+                  "const productos = pm.response.json();",
+                  "pm.test('Es una lista', () => pm.expect(productos).to.be.an('array'));",
+                  "pm.test('Cada producto tiene id, nombre, descripcion, imagen y categoria', () => {",
+                  "    productos.forEach(p => pm.expect(p).to.have.all.keys('id', 'nombre', 'descripcion', 'imagen', 'categoria'));",
+                  "});",
+                  "pm.test('Mismo total que al empezar', () => {",
+                  "    pm.expect(productos.length).to.eql(Number(pm.collectionVariables.get('totalProductos')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Borrar un producto que no existe",
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Redirige a la lista (302), sin error 500', () => pm.response.to.have.status(302));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos/999999/borrar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos",
+                "999999",
+                "borrar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Aviso al borrar un producto que no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Muestra el aviso', () => pm.expect(pm.response.text()).to.include('Ese producto ya no existe.'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/productos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "productos"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
