@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda Naturista - Catálogo de Productos</title>
+    <title>Productos | Naturalnet</title>
     <link rel="stylesheet" href="/css/main.css" th:href="@{/css/main.css}">
     <link rel="stylesheet" href="/css/layout.css" th:href="@{/css/layout.css}">
     <link rel="stylesheet" href="/css/productos.css" th:href="@{/css/productos.css}">
@@ -12,7 +12,7 @@
     <script defer src="/js/productos.js" th:src="@{/js/productos.js}"></script>
 </head>
 
-<body class="pagina-productos">
+<body>
     <nav class="navbar" aria-label="Menú principal">
         <div class="logo">Naturalnet</div>
         <div class="menu-links">
@@ -24,48 +24,52 @@
         </div>
     </nav>
 
-    <h1>TIENDA NATURISTA</h1>
+    <header class="encabezado-pagina">
+        <span class="etiqueta-seccion">Tienda naturista</span>
+        <h1>Nuestros productos</h1>
+        <p>Vitaminas, tés naturales y mieles seleccionadas para cuidar tu salud de forma natural.</p>
 
-    <!-- Funciona sin JavaScript (se envía y recarga); con JavaScript, productos.js busca en vivo. -->
-    <form class="buscador" id="buscador" action="/productos" th:action="@{/productos}" method="get">
-        <input type="search" name="buscar" th:value="${buscar}" autocomplete="off"
-               placeholder="Buscar por nombre o beneficio..." aria-label="Buscar producto">
-        <select name="categoria" aria-label="Categoría">
-            <option value="">Todas las categorías</option>
-            <option th:each="c : ${categorias}" th:value="${c.clave}" th:text="${c.nombre}"
-                    th:selected="${c.clave == categoria}">Categoría</option>
-        </select>
-        <button type="submit">Buscar</button>
-    </form>
+        <!-- Funciona sin JavaScript (se envía y recarga); con JavaScript, productos.js busca en vivo. -->
+        <form class="buscador" id="buscador" action="/productos" th:action="@{/productos}" method="get">
+            <input type="search" name="buscar" th:value="${buscar}" autocomplete="off"
+                   placeholder="Buscar por nombre o beneficio..." aria-label="Buscar producto">
+            <select name="categoria" aria-label="Categoría">
+                <option value="">Todas las categorías</option>
+                <option th:each="c : ${categorias}" th:value="${c.clave}" th:text="${c.nombre}"
+                        th:selected="${c.clave == categoria}">Categoría</option>
+            </select>
+            <button type="submit">Buscar</button>
+        </form>
+    </header>
 
-    <p class="resumen" id="resumen" aria-live="polite">
-        <span th:text="${resumen}">Mostrando los productos de la tienda.</span>
-        <a th:if="${hayFiltro}" href="/productos" th:href="@{/productos}">Ver todos</a>
-    </p>
-
-    <hr>
-
-    <div id="resultados"
-         th:attr="data-api=@{/api/productos},data-img=@{/img/productos/}">
-        <p class="sin-resultados" th:if="${#lists.isEmpty(productos)}">
-            No encontramos productos con esa búsqueda. Prueba con otra palabra, por ejemplo «té» o «vitamina».
+    <main class="contenedor">
+        <p class="resumen" id="resumen" aria-live="polite">
+            <span th:text="${resumen}">Mostrando los productos de la tienda.</span>
+            <a th:if="${hayFiltro}" href="/productos" th:href="@{/productos}">Ver todos</a>
         </p>
 
-        <section class="grupo" th:each="g : ${grupos}">
-            <h2>
-                <span th:text="${g.categoria.nombre}">Categoría</span>
-                <span class="contador" th:text="|(${g.cantidad})|">(0)</span>
-            </h2>
-            <div class="productos-grid">
-                <article class="producto" th:each="p : ${g.productos}">
-                    <img th:src="@{/img/productos/{i}(i=${p.imagen})}" th:alt="${p.nombre}" loading="lazy">
-                    <h3 th:text="${p.nombre}">Producto</h3>
-                    <p th:text="${p.descripcion}">Descripción</p>
-                </article>
-            </div>
-            <hr>
-        </section>
-    </div>
+        <div id="resultados"
+             th:attr="data-api=@{/api/productos},data-img=@{/img/productos/}">
+            <p class="sin-resultados" th:if="${#lists.isEmpty(productos)}">
+                No encontramos productos con esa búsqueda. Prueba con otra palabra, por ejemplo «té» o «vitamina».
+            </p>
+
+            <section class="grupo" th:each="g : ${grupos}">
+                <h2>
+                    <span th:text="${g.categoria.nombre}">Categoría</span>
+                    <span class="contador" th:text="|(${g.cantidad})|">(0)</span>
+                </h2>
+                <div class="productos-grid">
+                    <article class="producto" th:each="p : ${g.productos}">
+                        <img th:src="@{/img/productos/{i}(i=${p.imagen})}" th:alt="${p.nombre}" loading="lazy">
+                        <h3 th:text="${p.nombre}">Producto</h3>
+                        <p th:text="${p.descripcion}">Descripción</p>
+                    </article>
+                </div>
+                <hr>
+            </section>
+        </div>
+    </main>
 
     <footer class="pie">
         <p>NATURALNET | TODOS ESTAMOS CONTIGO</p>

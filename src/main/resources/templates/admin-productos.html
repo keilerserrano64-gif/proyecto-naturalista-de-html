@@ -41,19 +41,19 @@
                         <th scope="col">Nombre</th>
                         <th scope="col">Categoría</th>
                         <th scope="col">Descripción</th>
-                        <th scope="col">Acciones</th>
+                        <th scope="col"><span class="sr-solo">Acciones</span></th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:each="p : ${productos}">
                         <td><img class="miniatura" th:src="@{/img/productos/{i}(i=${p.imagen})}" th:alt="${p.nombre}" loading="lazy"></td>
-                        <td th:text="${p.nombre}">Nombre</td>
-                        <td th:text="${p.categoria.nombre}">Categoría</td>
+                        <td class="admin-nombre" th:text="${p.nombre}">Nombre</td>
+                        <td><span class="etiqueta-categoria" th:text="${p.categoria.nombre}">Categoría</span></td>
                         <td class="admin-descripcion" th:text="${p.descripcion}">Descripción</td>
                         <td class="admin-acciones">
-                            <a class="boton" th:href="@{/admin/productos/{id}/editar(id=${p.id})}">Editar</a>
+                            <a class="boton boton-chico" th:href="@{/admin/productos/{id}/editar(id=${p.id})}">Editar</a>
                             <form th:action="@{/admin/productos/{id}/borrar(id=${p.id})}" method="post">
-                                <button type="submit" class="boton boton-peligro"
+                                <button type="submit" class="boton boton-chico boton-peligro"
                                         data-confirm="¿Seguro que quieres borrar?">Borrar</button>
                             </form>
                         </td>

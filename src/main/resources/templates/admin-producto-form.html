@@ -23,7 +23,7 @@
     </nav>
 
     <main class="admin">
-        <p><a th:href="@{/admin/productos}">← Volver a la lista</a></p>
+        <a class="admin-volver" th:href="@{/admin/productos}">← Volver a la lista</a>
         <h1 th:text="${titulo}">Producto</h1>
 
         <form class="admin-form" th:action="@{/admin/productos/guardar}" th:object="${producto}" method="post" novalidate>
