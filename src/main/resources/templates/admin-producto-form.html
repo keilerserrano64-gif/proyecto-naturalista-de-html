@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} + ' | Naturalnet'">Producto | Naturalnet</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script defer th:src="@{/js/comun.js}"></script>
+    <script defer th:src="@{/js/admin.js}"></script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+        <div class="menu-links">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/sobre-nosotros}">Autor</a>
+            <a th:href="@{/contacto}">Soporte</a>
+            <a th:href="@{/opiniones}">Tu perfil</a>
+        </div>
+    </nav>
+
+    <main class="admin">
+        <a class="admin-volver" th:href="@{/admin/productos}">← Volver a la lista</a>
+        <h1 th:text="${titulo}">Producto</h1>
+
+        <form class="admin-form" th:action="@{/admin/productos/guardar}" th:object="${producto}" method="post" novalidate>
+            <input type="hidden" th:field="*{id}">
+
+            <label for="nombre">Nombre</label>
+            <input type="text" th:field="*{nombre}" maxlength="100" required>
+            <span class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+
+            <label for="categoria">Categoría</label>
+            <select id="categoria" th:field="*{categoria.id}" required>
+                <option value="">Elige una categoría</option>
+                <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}">Categoría</option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></span>
+
+            <label for="imagen">Imagen</label>
+            <input type="text" th:field="*{imagen}" maxlength="100" placeholder="12.png" required>
+            <small>Nombre del archivo en la carpeta static/img/productos, por ejemplo 12.png</small>
+            <span class="error" th:if="${#fields.hasErrors('imagen')}" th:errors="*{imagen}"></span>
+            <img class="vista-previa" th:if="${producto.imagen != null and !#strings.isEmpty(producto.imagen)}"
+                 th:src="@{/img/productos/{i}(i=${producto.imagen})}" alt="Imagen actual del producto">
+
+            <label for="descripcion">Descripción</label>
+            <textarea th:field="*{descripcion}" rows="4" maxlength="500" required></textarea>
+            <span class="error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></span>
+
+            <div class="admin-form-botones">
+                <button type="submit" class="boton">Guardar</button>
+                <a th:href="@{/admin/productos}">Cancelar</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

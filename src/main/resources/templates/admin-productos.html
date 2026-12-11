@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar productos | Naturalnet</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script defer th:src="@{/js/comun.js}"></script>
+    <script defer th:src="@{/js/admin.js}"></script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+        <div class="menu-links">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/sobre-nosotros}">Autor</a>
+            <a th:href="@{/contacto}">Soporte</a>
+            <a th:href="@{/opiniones}">Tu perfil</a>
+        </div>
+    </nav>
+
+    <main class="admin">
+        <div class="admin-encabezado">
+            <h1>Productos <span class="contador" th:text="|(${#lists.size(productos)})|">(0)</span></h1>
+            <a class="boton" th:href="@{/admin/productos/nuevo}">+ Nuevo producto</a>
+        </div>
+
+        <div class="aviso exito" th:if="${aviso}" th:text="${aviso}">Producto guardado</div>
+        <div class="aviso error" th:if="${avisoError}" th:text="${avisoError}">Error</div>
+
+        <p th:if="${#lists.isEmpty(productos)}">Aún no hay productos.</p>
+
+        <div class="admin-tabla" th:unless="${#lists.isEmpty(productos)}">
+            <table aria-label="Productos de la tienda">
+                <thead>
+                    <tr>
+                        <th scope="col">Imagen</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Descripción</th>
+                        <th scope="col"><span class="sr-solo">Acciones</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${productos}">
+                        <td><img class="miniatura" th:src="@{/img/productos/{i}(i=${p.imagen})}" th:alt="${p.nombre}" loading="lazy"></td>
+                        <td class="admin-nombre" th:text="${p.nombre}">Nombre</td>
+                        <td><span class="etiqueta-categoria" th:text="${p.categoria.nombre}">Categoría</span></td>
+                        <td class="admin-descripcion" th:text="${p.descripcion}">Descripción</td>
+                        <td class="admin-acciones">
+                            <a class="boton boton-chico" th:href="@{/admin/productos/{id}/editar(id=${p.id})}">Editar</a>
+                            <form th:action="@{/admin/productos/{id}/borrar(id=${p.id})}" method="post">
+                                <button type="submit" class="boton boton-chico boton-peligro"
+                                        data-confirm="¿Seguro que quieres borrar?">Borrar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

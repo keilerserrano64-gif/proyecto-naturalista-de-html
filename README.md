@@ -1,135 +1,115 @@
 # Naturalnet 🌿
 
 Página web de una tienda naturista: vitaminas, tés naturales, mieles y endulzantes.
-El diseño está hecho con **HTML y CSS**. Las funciones las da un **servidor en Java**
-con `com.sun.net.httpserver`, H2 para el catálogo y las reseñas, y MySQL para Soporte.
+
+- **HTML y CSS** para lo visual (plantillas Thymeleaf).
+- **Java con Spring Boot** para las funciones.
+- **MySQL** como base de datos.
+- **JavaScript** en cada parte (búsqueda en vivo, validaciones, modo oscuro).
+
+## Requisitos
+
+- JDK 21 o más nuevo.
+- MySQL Server 8 (y MySQL Workbench para ver las tablas).
+- IntelliJ IDEA (o Maven 3.9+ si se ejecuta por consola).
 
 ## Cómo ejecutarlo
 
-Se necesita Java 17 o superior y Maven. Maven descarga H2 al compilar por primera vez.
-
-**Opción 1 – doble clic:** abre `iniciar.bat`. Compila, arranca el servidor y abre
-el navegador en <http://localhost:8081>.
-
-**Opción 2 – IntelliJ:** abre `pom.xml` como proyecto Maven y ejecuta
-`naturalnet.Main` con la raíz del proyecto como carpeta de trabajo.
-
-**Opción 3 – consola:** ejecuta estos comandos desde la raíz del proyecto.
-
-```bash
-mvn package
-java -jar target/naturalnet.jar
-```
-
-> **Importante:** los productos, el formulario de soporte y las opiniones los pone Java.
-> Si abres los `.html` con doble clic, con Live Server de VS Code o con la vista previa de
-> IntelliJ, no pasan por Java y verás un aviso rojo en lugar de los productos.
-> Siempre entra por `http://localhost:8081`.
-
-## Funciones en Java
-
-| Función | Página | Clases |
-|---|---|---|
-| Buscador de productos (ignora tildes y mayúsculas) y filtro por categoría | Productos e Inicio | `Catalogo`, `Producto`, `Categoria`, `ProductosHandler` |
-| Formulario de soporte que valida los datos y guarda el mensaje | Soporte | `MensajeContacto`, `ContactoHandler` |
-| Opiniones con calificación de 1 a 5 estrellas, lista y promedio | Tu perfil | `Opinion`, `OpinionesHandler` |
-| Entrega de páginas, CSS e imágenes, con bloqueo de rutas privadas | Todas | `ArchivosHandler` |
-| Ayudas: leer formularios, plantillas, escapar HTML | — | `Web`, `ArchivoDatos` |
-
-- Todo lo que escribe el usuario se escapa antes de mostrarlo, así nadie puede meter
-  código HTML en la página.
-- Después de enviar un formulario el servidor redirige, así al recargar la página no se
-  envía dos veces.
-
-## Base de datos
-
-H2 crea `data/naturalnet.mv.db` al iniciar. Las tablas `productos`, `mensajes`
-y `opiniones` contienen el catálogo, el historial de soporte anterior y las reseñas.
-
-El primer arranque importa `data/productos.txt` y, si existen, `data/mensajes.txt`
-y `data/opiniones.txt`. Los archivos originales se conservan y la importación
-se registra para evitar duplicados. Después de la importación, edita la tabla
-`productos` con un cliente H2 y reinicia el servidor para recargar el catálogo.
-
-Para abrir la base con un cliente, detén primero el servidor y usa la URL
-`jdbc:h2:file:/ruta/absoluta/al/proyecto/data/naturalnet`. El usuario local
-es `sa` y la contraseña está vacía.
-
-### Soporte en MySQL
-
-1. Inicia MySQL 8 y ejecuta `sql/naturalnet.sql` en MySQL Workbench.
-2. Crea `local.properties` en la raíz del proyecto con tus datos de conexión.
-   Git ignora ese archivo.
+1. Inicia MySQL. No hace falta crear la base: `naturalnet` se crea sola la primera vez.
+2. En la raíz del proyecto crea el archivo `local.properties` con tu contraseña de root:
 
    ```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/naturalnet
-   spring.datasource.username=root
    spring.datasource.password=TU_CLAVE
    ```
 
-3. Reinicia Naturalnet. Al arrancar, copia el historial de `mensajes` de H2 a
-   `mensaje_contacto` y registra la importación para evitar duplicados. Los
-   formularios nuevos se guardan directamente en `mensaje_contacto`.
+   Git ignora ese archivo, así que cada uno pone la suya y nunca se sube.
+3. Abre la carpeta en IntelliJ (si pregunta, elige **Load Maven project**) y ejecuta
+   `com.naturalnet.NaturalnetApplication`.
+   Por consola: `mvn spring-boot:run`.
+4. Cuando la consola diga `Started NaturalnetApplication`, entra a <http://localhost:8080>.
 
-Puedes revisar los mensajes en MySQL Workbench con
-`SELECT * FROM naturalnet.mensaje_contacto ORDER BY id DESC;`.
+La primera vez, la carga inicial crea las 3 categorías y los 60 productos de
+`src/main/resources/datos/productos.txt`. Si ya hay productos, no vuelve a cargarlos.
 
-## Administración
+## Páginas
 
-Entra a `http://localhost:8081/admin` para consultar productos, mensajes y
-opiniones, y agregar productos usando una imagen de `img/productos/`.
-Las opiniones se consultan en H2 y los mensajes en MySQL.
+| Ruta | Qué hace |
+|---|---|
+| `/` | Inicio, con productos destacados de cada categoría |
+| `/productos?buscar=&categoria=` | Catálogo con buscador y filtro por categoría |
+| `/sobre-nosotros` | Página del autor |
+| `/contacto` | Formulario de soporte |
+| `/opiniones` | Opiniones con estrellas y promedio |
+| `/admin/productos` | Crear, editar y borrar productos |
+| `/admin/mensajes` | Ver, marcar como leídos y borrar los mensajes de soporte |
+| `/admin/opiniones` | Borrar opiniones |
+| `/api/productos?buscar=&categoria=` | Productos en JSON (búsqueda en vivo) |
+| `/api/opiniones/resumen` | Promedio y cantidad de opiniones en JSON |
 
-En **Inventario** puedes registrar entradas y ventas por producto. El resumen
-muestra las ventas registradas, las unidades vendidas, el stock disponible y
-los productos agotados. Los movimientos se guardan en H2 y se asocian al
-catálogo activo. Los productos empiezan con cero existencias hasta registrar
-la primera entrada.
+Las páginas `/admin/...` no tienen login por ahora.
 
-Para entrar a Admin, usa el correo de `admin.correo` y la clave de
-`data/admin.clave`. La sesión vence a los 30 minutos. El enlace **Admin** del
-menú abre el servidor Java en el puerto 8081, incluso desde Live Server.
+## Buscador
 
-Cada ingreso válido solicita una notificación al correo del propietario. El
-aviso se envía en segundo plano y Admin abre aunque el correo esté desactivado
-o el proveedor no responda. Configura SMTP sobre TLS en `local.properties`.
-Para Gmail usa una [contraseña de aplicación](https://support.google.com/accounts/answer/185833).
+Busca sin importar tildes ni mayúsculas: "te" encuentra "Té Verde". Cada palabra
+buscada debe ser el comienzo de una palabra del producto. Primero busca en los
+nombres; si ninguno coincide, busca también en las descripciones ("energia", "huesos").
+Con JavaScript los resultados cambian mientras escribes; sin JavaScript el formulario
+funciona igual al presionar **Buscar**.
 
-```properties
-admin.correo=tu.correo@gmail.com
-admin.notificacion.correo=keilerserrano64@gmail.com
-admin.smtp.host=smtp.gmail.com
-admin.smtp.puerto=465
-admin.smtp.usuario=tu.correo@gmail.com
-admin.smtp.clave=
-```
+## Pruebas en Postman
 
-Los ajustes SMTP se aplican en el siguiente ingreso. Los cambios en el correo
-o la clave de Admin se aplican al reiniciar Naturalnet. `local.properties` y
-`data/admin.clave` están excluidos de Git.
+La colección `postman/Naturalnet-Productos.postman_collection.json` prueba la parte de
+productos con 34 peticiones y 120 comprobaciones:
 
-Si la cuenta del sitio tiene estos permisos, el catálogo público y Admin
-utilizan MySQL. Ejecuta las sentencias con una cuenta administradora y sustituye
-el usuario si configuraste uno distinto.
+1. **API de productos:** `/api/productos` con buscador sin tildes, filtro por categoría,
+   búsqueda en la descripción y búsquedas sin resultados.
+2. **Páginas:** inicio, catálogo y administración.
+3. **Administración:** errores de validación, crear, editar y borrar un producto de prueba.
+   Al terminar lo borra, así la base queda igual que antes.
 
-```sql
-GRANT SELECT ON naturalnet.categoria TO 'naturalnet_soporte'@'localhost';
-GRANT SELECT, INSERT ON naturalnet.producto TO 'naturalnet_soporte'@'localhost';
-```
+Para usarla: arranca el proyecto, en Postman elige **Import** y abre el archivo, y luego
+**Run collection** con todas las peticiones en orden. La variable `baseUrl` de la colección
+apunta a `http://localhost:8080`.
 
-Puedes usar H2 para el catálogo con `naturalnet.catalogo.mysql=false` en
-`local.properties`. Al cambiar de base revisa los productos agregados en H2
-para trasladarlos antes de activar el catálogo MySQL.
+## Base de datos
+
+Spring crea y actualiza las tablas solo a partir de cada entidad (`ddl-auto=update`).
+
+| Tabla | Para qué |
+|---|---|
+| `categoria` | Vitaminas, Tés y Mieles |
+| `producto` | Los productos, con su categoría (`categoria_id`) |
+| `mensaje_contacto` | Mensajes del formulario de soporte |
+| `opinion` | Opiniones con 1 a 5 estrellas |
+
+El script para la entrega está en `sql/naturalnet.sql` y el diagrama en `sql/diagrama.png`.
 
 ## Estructura
 
 ```
-index.html            Inicio
-views/                Productos, Autor, Soporte y Perfil/Opiniones
-css/                  Un archivo por página + main.css (menú, formularios) y layout.css
-img/                  Imágenes del sitio y de los productos
-src/main/java/        Servidor Java y componentes preparados para Spring
-data/                 Catálogo inicial y base de datos local
-pom.xml               Compilación y dependencia de H2
-iniciar.bat           Compila y arranca en Windows
+src/main/java/com/naturalnet/
+    NaturalnetApplication.java   Arranca el proyecto
+    model/                       Entidades (tablas)
+    repository/                  Consultas a la base de datos
+    service/                     Lógica (buscador, carga inicial, ...)
+    controller/                  Páginas y API
+src/main/resources/
+    application.properties       Configuración (MySQL, Thymeleaf)
+    templates/                   Páginas HTML (Thymeleaf)
+    static/css, static/js, static/img
+    datos/productos.txt          Productos de la carga inicial
+src/test/java/                   Pruebas automáticas (JUnit)
+postman/                         Colección de pruebas para Postman
+sql/                             Script y diagrama de la base de datos
 ```
+
+El servidor viejo (`src/naturalnet`, `iniciar.bat`, `views/` y lo que queda en `css/`,
+`js/` y `data/`) ya no se usa y se borra al unir las ramas.
+
+## Equipo
+
+| Persona | Parte |
+|---|---|
+| Keiler | Base Spring Boot, Inicio, Productos y administración de productos |
+| Andrés | Soporte (contacto), Sobre nosotros y administración de mensajes |
+| Hamilton | Opiniones, estilos comunes y base de datos |

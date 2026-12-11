@@ -1,92 +1,120 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NATURALNET</title>
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/main.css">
+  <title>Naturalnet | Tienda naturista</title>
+  <link rel="stylesheet" href="/css/main.css" th:href="@{/css/main.css}">
+  <link rel="stylesheet" href="/css/layout.css" th:href="@{/css/layout.css}">
+  <link rel="stylesheet" href="/css/productos.css" th:href="@{/css/productos.css}">
+  <script defer src="/js/comun.js" th:src="@{/js/comun.js}"></script>
 </head>
 
 <body>
 
-  <header>
-    <nav class="navbar">
-      <div class="logo">Naturalnet</div>
-      <div class="menu-links">
-        <a href="index.html" class="activo">Inicio</a>
-        <a href="views/productos.html">Productos</a>
-        <a href="views/sobre-nosotros.html">Autor</a>
-        <a href="views/contacto.html">Soporte</a>
-        <a href="views/da-tu-opinion.html">Tu perfil</a>
-        <a href="http://localhost:8081/admin">Admin</a>
-      </div>
-    </nav>
+  <nav class="navbar" aria-label="Menú principal">
+    <div class="logo">Naturalnet</div>
+    <div class="menu-links">
+      <a href="/" th:href="@{/}">Inicio</a>
+      <a href="/productos" th:href="@{/productos}">Productos</a>
+      <a href="/sobre-nosotros" th:href="@{/sobre-nosotros}">Autor</a>
+      <a href="/contacto" th:href="@{/contacto}">Soporte</a>
+      <a href="/opiniones" th:href="@{/opiniones}">Tu perfil</a>
+    </div>
+  </nav>
 
-    <div class="hero">
-      <h1>CONECTA UN POCO MÁS CON EL MEDIO AMBIENTE</h1>
-      <p>
-        Bienvenido a Naturalnet, una página creada para descubrir
-        la belleza del planeta, productos ecológicos y un estilo
-        de vida saludable rodeado de naturaleza.
-      </p>
+  <header class="hero">
+    <h1>Conecta un poco más con el medio ambiente</h1>
+    <p>
+      Bienvenido a Naturalnet, una página creada para descubrir la belleza del planeta,
+      productos ecológicos y un estilo de vida saludable rodeado de naturaleza.
+    </p>
 
-      <!-- El servidor en Java recibe esta búsqueda y filtra el catálogo -->
-      <form class="buscador buscador-inicio" action="views/productos.html" method="get">
-        <input type="search" name="buscar" placeholder="Busca un producto: miel, té verde, vitamina C..." aria-label="Buscar producto">
-        <button type="submit">Buscar</button>
-      </form>
+    <!-- La búsqueda va al catálogo: /productos?buscar=... -->
+    <form class="buscador buscador-inicio" action="/productos" th:action="@{/productos}" method="get">
+      <input type="search" name="buscar" placeholder="Busca un producto: miel, té verde, vitamina C..." aria-label="Buscar producto">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <div class="hero-enlaces">
+      <a href="/productos" th:href="@{/productos}">Ver todo el catálogo</a>
+      <a href="/sobre-nosotros" th:href="@{/sobre-nosotros}">Conoce al autor</a>
     </div>
   </header>
 
-  <main>
-    <section class="TODOS">
+  <main class="contenedor">
 
-      <div class="card">
-        <img src="img/iconos/segunda.jpeg" alt="Turismo Natural">
-        <div class="titulo">
-          <h2>RAZONES POR LAS QUE DEBES PROBAR NUESTROS PRODUCTOS</h2>
-          <ul class="card-list">
-            <li>Menor riesgo de alergias</li>
-            <li>Nutrición cutánea profunda</li>
-            <li>Mejor absorción biológica</li>
-            <li>Potencial de curación natural</li>
-          </ul>
-        </div>
+    <section class="seccion">
+      <div class="seccion-titulo">
+        <span class="etiqueta-seccion">Por qué elegirnos</span>
+        <h2>Lo natural, hecho con cuidado</h2>
       </div>
 
-      <div class="card">
-        <img src="img/iconos/tercera.jpeg" alt="Productos Orgánicos">
-        <div class="titulo">
-          <h2>Productos Orgánicos</h2>
-          <p>
-            Descubre productos totalmente naturales y amigables
-            con el medio ambiente.
-          </p>
-        </div>
-      </div>
+      <div class="beneficios">
+        <article class="beneficio">
+          <img src="/img/iconos/segunda.jpeg" th:src="@{/img/iconos/segunda.jpeg}" alt="Productos naturales en frascos de vidrio">
+          <div class="beneficio-texto">
+            <h3>Razones para probar nuestros productos</h3>
+            <ul class="lista-check">
+              <li>Menor riesgo de alergias</li>
+              <li>Nutrición cutánea profunda</li>
+              <li>Mejor absorción biológica</li>
+              <li>Potencial de curación natural</li>
+            </ul>
+          </div>
+        </article>
 
-      <div class="card">
-        <img src="img/iconos/cuarta.jpeg" alt="Cuidado Ambiental">
-        <div class="titulo">
-          <h2>Cuidado Ambiental</h2>
-          <p>
-            Aprende sobre sostenibilidad y cómo proteger
-            la biodiversidad del planeta.
-          </p>
-        </div>
-      </div>
+        <article class="beneficio">
+          <img src="/img/iconos/tercera.jpeg" th:src="@{/img/iconos/tercera.jpeg}" alt="Manos sosteniendo tierra fértil">
+          <div class="beneficio-texto">
+            <h3>Productos orgánicos</h3>
+            <p>Descubre productos totalmente naturales y amigables con el medio ambiente.</p>
+          </div>
+        </article>
 
+        <article class="beneficio">
+          <img src="/img/iconos/cuarta.jpeg" th:src="@{/img/iconos/cuarta.jpeg}" alt="Manos sosteniendo el planeta sobre un bosque">
+          <div class="beneficio-texto">
+            <h3>Cuidado ambiental</h3>
+            <p>Aprende sobre sostenibilidad y cómo proteger la biodiversidad del planeta.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="galeria">
-      <h2>Galería natural</h2>
+    <!-- Los primeros productos de cada categoría, desde la base de datos -->
+    <section class="seccion destacados" th:unless="${#lists.isEmpty(destacados)}">
+      <div class="seccion-titulo">
+        <span class="etiqueta-seccion">De nuestra tienda</span>
+        <h2>Productos destacados</h2>
+      </div>
+
+      <div class="grupo" th:each="g : ${destacados}">
+        <h3>
+          <span th:text="${g.categoria.nombre}">Categoría</span>
+          <a class="ver-categoria" th:href="@{/productos(categoria=${g.categoria.clave})}">Ver todos</a>
+        </h3>
+        <div class="productos-grid">
+          <article class="producto" th:each="p : ${g.productos}">
+            <img th:src="@{/img/productos/{i}(i=${p.imagen})}" th:alt="${p.nombre}" loading="lazy">
+            <h3 th:text="${p.nombre}">Producto</h3>
+            <p th:text="${p.descripcion}">Descripción</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion galeria">
+      <div class="seccion-titulo">
+        <span class="etiqueta-seccion">Inspiración</span>
+        <h2>Galería natural</h2>
+      </div>
       <div class="galeria-fotos">
-        <img src="img/iconos/imagen1_selva.png" alt="Cascada en medio de la selva">
-        <img src="img/iconos/imagen2_selva.png" alt="Paisaje de selva">
-        <img src="img/iconos/imagen3.png" alt="Naturaleza salvaje">
-        <img src="img/iconos/imagen4.png" alt="Jaguar caminando sobre un tronco">
+        <img src="/img/iconos/imagen1_selva.png" th:src="@{/img/iconos/imagen1_selva.png}" alt="Cascada en medio de la selva" loading="lazy">
+        <img src="/img/iconos/imagen2_selva.png" th:src="@{/img/iconos/imagen2_selva.png}" alt="Paisaje de selva" loading="lazy">
+        <img src="/img/iconos/imagen3.png" th:src="@{/img/iconos/imagen3.png}" alt="Naturaleza salvaje" loading="lazy">
+        <img src="/img/iconos/imagen4.png" th:src="@{/img/iconos/imagen4.png}" alt="Jaguar caminando sobre un tronco" loading="lazy">
       </div>
     </section>
   </main>
