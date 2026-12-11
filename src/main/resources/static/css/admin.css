@@ -1,0 +1,150 @@
+/* ---------- Estilos comunes de la administración ----------
+   Los cargan admin-productos, admin-producto-form, admin-mensajes y admin-opiniones. */
+
+.admin {
+    max-width: 72rem;
+    margin: 0 auto 2rem;
+}
+
+.admin h1 {
+    color: #23623e;
+    margin-bottom: 1rem;
+}
+
+.admin a:not(.boton) {
+    color: #23623e;
+    font-weight: 600;
+}
+
+.admin-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Botones y enlaces con forma de botón */
+.boton {
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2e3d34;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.boton:hover {
+    background-color: #22ac5b;
+}
+
+.boton-peligro {
+    background-color: #b3261e;
+}
+
+.boton-peligro:hover {
+    background-color: #8a1c13;
+}
+
+/* Tablas */
+.admin-tabla {
+    overflow-x: auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+}
+
+.admin-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-tabla th,
+.admin-tabla td {
+    padding: 0.65rem;
+    border-bottom: 1px solid #c4d6c7;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.admin-tabla th {
+    background-color: #e2e8e4;
+    color: #2e3d34;
+}
+
+.miniatura {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.admin-descripcion {
+    min-width: 14rem;
+    font-size: 14px;
+    color: #555;
+}
+
+.admin-acciones {
+    white-space: nowrap;
+}
+
+.admin-acciones form {
+    display: inline;
+    margin-left: 6px;
+}
+
+/* Formularios */
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 560px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+}
+
+.admin-form label {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    padding: 10px;
+    border: 1px solid #9aa89f;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.admin-form small {
+    color: #666;
+}
+
+.admin-form .error {
+    color: #b3261e;
+    font-size: 14px;
+}
+
+.vista-previa {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 6px;
+}
+
+.admin-form-botones {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+}
