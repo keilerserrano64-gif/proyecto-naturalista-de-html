@@ -1,135 +1,145 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil Ecológico</title>
-    <link rel="stylesheet" href="../css/da-tu-opinion.css">
-    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="/css/da-tu-opinion.css">
+    <link rel="stylesheet" href="/css/main.css">
 </head>
-
-<!--
-    PLANTILLA: el servidor en Java (OpinionesHandler) guarda las opiniones en
-    data/opiniones.txt, calcula el promedio y llena los bloques {{CLAVE}} y los atributos data-java.
--->
 
 <body>
 
-    <nav class="navbar">
-        <div class="logo">Naturalnet</div>
-        <div class="menu-links">
-            <a href="../index.html">Inicio</a>
-            <a href="productos.html">Productos</a>
-            <a href="sobre-nosotros.html">Autor</a>
-            <a href="contacto.html">Soporte</a>
-            <a href="da-tu-opinion.html" class="activo">Tu perfil</a>
+<nav class="navbar">
+    <div class="logo">Naturalnet</div>
+    <div class="menu-links">
+        <a href="/">Inicio</a>
+        <a href="/views/productos.html">Productos</a>
+        <a href="/views/sobre-nosotros.html">Autor</a>
+        <a href="/views/contacto.html">Soporte</a>
+        <a href="/opiniones">Tu perfil</a>
+    </div>
+</nav>
+
+<main class="card">
+
+    <div class="header"></div>
+
+    <div class="perfil">
+        <img src="/img/iconos/perfil.jpeg" alt="Foto de perfil">
+    </div>
+
+    <div class="info">
+        <h2>keiler serrano</h2>
+        <p>Naturalnet • Miembro desde 2026</p>
+    </div>
+
+    <div class="dato">
+        <div class="texto">
+            <span>🌳 Árboles Plantados</span>
+            <strong>12 / 20</strong>
         </div>
-    </nav>
-
-    <main class="card">
-
-        <div class="header"></div>
-
-        <div class="perfil">
-            <img src="../img/iconos/perfil.jpeg" alt="Foto de perfil">
+        <div class="barra">
+            <div class="progreso" style="width: 60%;"></div>
         </div>
+    </div>
 
-        <div class="info">
-            <h2>keiler serrano</h2>
-            <p>Naturalnet • Miembro desde 2026</p>
+    <div class="dato">
+        <div class="texto">
+            <span>🌿 CO₂ Ahorrado</span>
+            <strong>450 kg</strong>
         </div>
-
-        <div class="dato">
-            <div class="texto">
-                <span>🌳 Árboles Plantados</span>
-                <strong>12 / 20</strong>
-            </div>
-            <div class="barra">
-                <div class="progreso" style="width: 60%;"></div>
-            </div>
+        <div class="barra">
+            <div class="progreso" style="width: 85%;"></div>
         </div>
+    </div>
 
-        <div class="dato">
-            <div class="texto">
-                <span>🌿 CO₂ Ahorrado</span>
-                <strong>450 kg</strong>
-            </div>
-            <div class="barra">
-                <div class="progreso" style="width: 85%;"></div>
-            </div>
+    <div class="dato">
+        <div class="texto">
+            <span>💧 Agua Ahorrada</span>
+            <strong>2.450 L</strong>
         </div>
-
-        <div class="dato">
-            <div class="texto">
-                <span>💧 Agua Ahorrada</span>
-                <strong>2.450 L</strong>
-            </div>
-            <div class="barra">
-                <div class="progreso" style="width: 78%;"></div>
-            </div>
+        <div class="barra">
+            <div class="progreso" style="width: 78%;"></div>
         </div>
+    </div>
 
-        <div class="dato">
-            <div class="texto">
-                <span>♻️ Residuos Reciclados</span>
-                <strong>85 kg</strong>
-            </div>
-            <div class="barra">
-                <div class="progreso" style="width: 55%;"></div>
-            </div>
+    <div class="dato">
+        <div class="texto">
+            <span>♻️ Residuos Reciclados</span>
+            <strong>85 kg</strong>
         </div>
-
-        <div class="dato">
-            <div class="texto">
-                <span>⭐ Eco-Puntos</span>
-                <strong>1250</strong>
-            </div>
-            <div class="barra">
-                <div class="progreso" style="width: 40%;"></div>
-            </div>
+        <div class="barra">
+            <div class="progreso" style="width: 55%;"></div>
         </div>
+    </div>
 
-        <a href="#opinar" class="boton">Da tu opinión</a>
-
-    </main>
-
-    <section class="card opiniones" id="opinar">
-        <h2>Da tu opinión</h2>
-        <p class="ayuda">Cuéntanos qué te pareció Naturalnet y sus productos.</p>
-
-        <!--{{AVISO}}-->
-        <div class="aviso error">Esta página necesita el servidor en Java. Ejecuta <strong>iniciar.bat</strong>
-            y entra a <a href="http://localhost:8080/views/da-tu-opinion.html">http://localhost:8080/views/da-tu-opinion.html</a></div>
-        <!--{{/AVISO}}-->
-
-        <form class="formulario" action="da-tu-opinion.html#opinar" method="post">
-            <label for="nombre">Tu nombre:</label>
-            <input type="text" id="nombre" name="nombre" data-java="NOMBRE" minlength="2" maxlength="40" required>
-
-            <span class="etiqueta">Calificación:</span>
-            <!-- Las estrellas van de 5 a 1 porque el CSS las da vuelta (row-reverse) -->
-            <div class="calificacion">
-                <input type="radio" id="e5" name="estrellas" value="5" data-java="MARCADA_5" required><label for="e5" title="5 estrellas">★</label>
-                <input type="radio" id="e4" name="estrellas" value="4" data-java="MARCADA_4"><label for="e4" title="4 estrellas">★</label>
-                <input type="radio" id="e3" name="estrellas" value="3" data-java="MARCADA_3"><label for="e3" title="3 estrellas">★</label>
-                <input type="radio" id="e2" name="estrellas" value="2" data-java="MARCADA_2"><label for="e2" title="2 estrellas">★</label>
-                <input type="radio" id="e1" name="estrellas" value="1" data-java="MARCADA_1"><label for="e1" title="1 estrella">★</label>
-            </div>
-
-            <label for="comentario">Comentario:</label>
-            <textarea id="comentario" name="comentario" rows="4" minlength="5" maxlength="300" required data-java="COMENTARIO"></textarea>
-
-            <button type="submit" class="boton">Publicar opinión</button>
-        </form>
-
-        <h2 id="opiniones">Lo que opinan nuestros usuarios</h2>
-        <p class="promedio"><!--{{RESUMEN_OPINIONES}}--><!--{{/RESUMEN_OPINIONES}}--></p>
-        <div class="lista-opiniones">
-            <!--{{LISTA_OPINIONES}}--><!--{{/LISTA_OPINIONES}}-->
+    <div class="dato">
+        <div class="texto">
+            <span>⭐ Eco-Puntos</span>
+            <strong>1250</strong>
         </div>
-    </section>
+        <div class="barra">
+            <div class="progreso" style="width: 40%;"></div>
+        </div>
+    </div>
 
+    <a href="#opinar" class="boton">Da tu opinión</a>
+
+</main>
+
+<section class="card opiniones" id="opinar">
+    <h2>Da tu opinión</h2>
+    <p class="ayuda">Cuéntanos qué te pareció Naturalnet y sus productos.</p>
+
+    <div th:if="${aviso}" class="aviso" th:text="${aviso}">Gracias por tu opinión</div>
+
+    <form class="formulario" th:action="@{/opiniones}" th:object="${opinion}" method="post">
+        <label for="nombre">Tu nombre:</label>
+        <input type="text" id="nombre" th:field="*{nombre}" maxlength="60" required>
+        <small class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></small>
+
+        <span class="etiqueta">Calificación:</span>
+        <!-- Las estrellas van de 5 a 1 porque el CSS las da vuelta (row-reverse) -->
+        <div class="calificacion">
+            <input type="radio" id="e5" th:field="*{estrellas}" value="5" required><label for="e5" title="5 estrellas">★</label>
+            <input type="radio" id="e4" th:field="*{estrellas}" value="4"><label for="e4" title="4 estrellas">★</label>
+            <input type="radio" id="e3" th:field="*{estrellas}" value="3"><label for="e3" title="3 estrellas">★</label>
+            <input type="radio" id="e2" th:field="*{estrellas}" value="2"><label for="e2" title="2 estrellas">★</label>
+            <input type="radio" id="e1" th:field="*{estrellas}" value="1"><label for="e1" title="1 estrella">★</label>
+        </div>
+        <small class="error" th:if="${#fields.hasErrors('estrellas')}" th:errors="*{estrellas}"></small>
+
+        <label for="comentario">Comentario:</label>
+        <textarea id="comentario" th:field="*{comentario}" rows="4" maxlength="300" required></textarea>
+        <small class="error" th:if="${#fields.hasErrors('comentario')}" th:errors="*{comentario}"></small>
+
+        <button type="submit" class="boton">Publicar opinión</button>
+    </form>
+
+    <h2 id="opiniones">Lo que opinan nuestros usuarios</h2>
+    <p class="promedio">
+        Promedio: <strong th:text="${promedio}">0.0</strong> / 5
+        (<span th:text="${cantidad}">0</span> opiniones)
+    </p>
+    <div class="lista-opiniones">
+        <p th:if="${#lists.isEmpty(opiniones)}">Todavía no hay opiniones registradas.</p>
+        <article class="opinion" th:each="o : ${opiniones}">
+            <div class="opinion-cabecera">
+                <strong th:text="${o.nombre}">Usuario</strong>
+                <span class="estrellas"
+                      th:title="${o.estrellas + ' de 5'}"
+                      th:text="${#strings.repeat('★', o.estrellas)}">★★★★★</span>
+            </div>
+            <p th:text="${o.comentario}">Comentario</p>
+            <small th:text="${#temporals.format(o.fecha, 'dd/MM/yyyy')}">11/12/2026</small>
+        </article>
+    </div>
+</section>
+
+<script src="/js/comun.js" defer></script>
+<script src="/js/opiniones.js" defer></script>
 </body>
 
 </html>
