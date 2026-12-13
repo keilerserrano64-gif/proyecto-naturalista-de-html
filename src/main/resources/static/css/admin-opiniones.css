@@ -1,0 +1,18 @@
+/* Administración de opiniones: lo demás (tabla, botones) viene de admin.css */
+
+.admin-promedio {
+    margin: 0;
+    color: var(--texto-suave);
+}
+
+.estrellas-admin {
+    color: var(--miel);
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.opinion-comentario {
+    min-width: 14rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}

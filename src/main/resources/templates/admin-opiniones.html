@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar opiniones | Naturalnet</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-opiniones.css}">
+    <script defer th:src="@{/js/comun.js}"></script>
+    <script defer th:src="@{/js/admin.js}"></script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+        <div class="menu-links">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/sobre-nosotros}">Autor</a>
+            <a th:href="@{/contacto}">Soporte</a>
+            <a th:href="@{/opiniones}">Tu perfil</a>
+        </div>
+    </nav>
+
+    <main class="admin">
+        <div class="admin-encabezado">
+            <h1>Opiniones <span class="contador" th:text="|(${#lists.size(opiniones)})|">(0)</span></h1>
+            <p class="admin-promedio" th:unless="${#lists.isEmpty(opiniones)}">
+                Promedio: <span class="estrellas-admin">★</span>
+                <strong th:text="${#numbers.formatDecimal(promedio, 1, 1, 'POINT')}">0.0</strong> de 5
+            </p>
+        </div>
+
+        <div class="aviso exito" role="status" th:if="${aviso}" th:text="${aviso}">Opinión borrada</div>
+
+        <p th:if="${#lists.isEmpty(opiniones)}">Aún no hay opiniones.</p>
+
+        <div class="admin-tabla" th:unless="${#lists.isEmpty(opiniones)}">
+            <table aria-label="Opiniones de los usuarios">
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Estrellas</th>
+                        <th scope="col">Comentario</th>
+                        <th scope="col"><span class="sr-solo">Acciones</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="o : ${opiniones}">
+                        <td th:text="${#temporals.format(o.fecha, 'dd/MM/yyyy')}">13/12/2026</td>
+                        <td class="admin-nombre" th:text="${o.nombre}">Nombre</td>
+                        <td class="estrellas-admin" th:title="|${o.estrellas} de 5|"
+                            th:text="${#strings.repeat('★', o.estrellas)}">★★★★★</td>
+                        <td class="opinion-comentario" th:text="${o.comentario}">Comentario</td>
+                        <td class="admin-acciones">
+                            <form th:action="@{/admin/opiniones/{id}/borrar(id=${o.id})}" method="post">
+                                <button type="submit" class="boton boton-chico boton-peligro"
+                                        data-confirm="¿Seguro que quieres borrar?">Borrar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

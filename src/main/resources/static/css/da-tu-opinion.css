@@ -1,210 +1,234 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* =========================================================
+   Tu perfil: tarjeta del perfil, formulario de opinión y lista de opiniones.
+   Usa los colores de main.css (variables --verde, --miel, ...).
+   ========================================================= */
+
+.pagina-perfil {
+    width: min(var(--ancho), 100% - 2 * var(--margen));
+    margin: 36px auto 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
 }
 
-body{
-    font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(135deg, #dff5e1, #f4fff4);
-    min-height: 100vh;
-    padding: 20px;
+@media (max-width: 860px) {
+    .pagina-perfil {
+        grid-template-columns: 1fr;
+    }
 }
 
-.card{
-    width: 100%;
-    max-width: 500px;
-    margin: auto;
-    background: white;
-    border-radius: 25px;
+.card {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
 }
 
-.header{
-    height: 170px;
-    background: linear-gradient(
-        rgba(46,125,50,0.7),
-        rgba(102,187,106,0.7)
-    ),
-    url("../img/iconos/primera.jpeg");
-    background-position: center;
+/* ---------- Tarjeta del perfil ---------- */
+.header {
+    height: 150px;
+    background:
+        linear-gradient(rgba(29, 68, 48, 0.55), rgba(47, 107, 69, 0.45)),
+        url("../img/iconos/primera.jpeg") center / cover;
 }
 
-
-.perfil{
-    position: relative;
+.perfil {
     display: flex;
     justify-content: center;
-    margin-top: -70px;
+    margin-top: -64px;
 }
 
-.perfil img{
-    width: 140px;
-    height: 140px;
+.perfil img {
+    width: 128px;
+    height: 128px;
     border-radius: 50%;
-    border: 6px solid white;
+    border: 5px solid var(--superficie);
     object-fit: cover;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    box-shadow: var(--sombra);
 }
-.info{
+
+.info {
     text-align: center;
-    padding: 20px;
+    padding: 16px 20px 8px;
 }
 
-.info h2{
-    color: #2e7d32;
-    margin-bottom: 9px;
+.info h1 {
+    font-family: var(--fuente-titulos);
+    font-size: 26px;
+    color: var(--verde-oscuro);
+    text-transform: capitalize;
+    margin: 0 0 6px;
 }
 
-.info p{
-    color: #666;
+.info p {
+    color: var(--texto-suave);
     font-size: 14px;
+    margin: 0;
 }
 
-
-.dato{
-    padding: 15px 25px;
+.dato {
+    padding: 12px 24px;
 }
 
-.texto{
+.texto {
     display: flex;
     justify-content: space-between;
     margin-bottom: 8px;
     font-size: 15px;
+    color: var(--texto);
 }
 
-.texto span{
-    color: #333;
+.texto strong {
+    color: var(--verde);
 }
 
-.texto strong{
-    color: #2e7d32;
+.barra {
+    height: 10px;
+    background-color: var(--verde-claro);
+    border-radius: 999px;
+    overflow: hidden;
 }
 
-
-.barra{
-    width: 100%;
-    height: 12px;
-    background: #e0e0e0;
-    border-radius: 30px;
-}
-
-.progreso{
+.progreso {
     height: 100%;
-    background-color: #22ac5b;
-    border-radius: 30px;
-    transition: 0.5s;
+    background-color: var(--verde);
+    border-radius: 999px;
 }
 
-.boton{
+.card > .boton {
     display: block;
-    width: 85%;
-    margin: 25px auto;
+    margin: 20px 24px 24px;
     text-align: center;
-    text-decoration: none;
-    background-color: #22ac5b;
-    color: white;
-    padding: 15px;
-    border-radius: 15px;
-    font-weight: bold;
-    transition: 0.3s;
 }
 
-.boton:hover{
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+/* ---------- Opiniones ---------- */
+.opiniones {
+    padding: 28px;
 }
 
-/* ---------- Sección de opiniones (la llena el servidor en Java) ---------- */
-.opiniones{
-    margin-top: 30px;
-    padding: 25px;
+.opiniones h2 {
+    font-family: var(--fuente-titulos);
+    color: var(--verde-oscuro);
+    margin: 0 0 8px;
 }
 
-.opiniones h2{
-    color: #2e7d32;
-    margin: 10px 0;
+.opiniones h2#opiniones {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--borde);
 }
 
-.opiniones .ayuda{
-    color: #666;
+.opiniones .ayuda {
+    color: var(--texto-suave);
+    margin: 0 0 12px;
 }
 
-.opiniones .formulario{
+.opiniones .formulario {
     max-width: none;
 }
 
-.opiniones .formulario .boton{
-    width: 100%;
-    border: none;
-    font-size: 16px;
-    cursor: pointer;
-    margin: 15px 0 25px;
+.opiniones .formulario .boton {
+    margin-top: 12px;
 }
 
-/* Estrellas hechas solo con HTML y CSS: al pasar el mouse o marcar una,
-   se pintan ella y las anteriores (por eso van al revés con row-reverse). */
-.calificacion{
+.etiqueta {
+    display: block;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+/* Estrellas: van al revés con row-reverse para que al pasar el mouse
+   o marcar una se pinten ella y las anteriores solo con CSS. */
+.fila-estrellas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.calificacion {
     display: flex;
     flex-direction: row-reverse;
     justify-content: flex-end;
     gap: 4px;
 }
 
-.formulario .calificacion input{
+.formulario .calificacion input {
     position: absolute;
     opacity: 0;
     width: 1px;
     height: 1px;
 }
 
-.formulario .calificacion label{
+.formulario .calificacion label {
     font-size: 34px;
-    color: #cfcfcf;
+    line-height: 1;
+    color: #cfd3c8;
     cursor: pointer;
     margin: 0;
-    transition: color 0.2s;
+    transition: color 0.15s;
 }
 
 .formulario .calificacion input:checked ~ label,
 .formulario .calificacion label:hover,
-.formulario .calificacion label:hover ~ label{
-    color: #f5b301;
+.formulario .calificacion label:hover ~ label {
+    color: var(--miel);
 }
 
-.formulario .calificacion input:focus-visible + label{
-    outline: 2px solid #22ac5b;
+.formulario .calificacion input:focus-visible + label {
+    outline: 3px solid rgba(47, 107, 69, 0.45);
     border-radius: 4px;
 }
 
-.estrellas{
-    color: #f5b301;
+.texto-estrellas {
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+.contador-comentario {
+    display: block;
+    text-align: right;
+    color: var(--texto-suave);
+}
+
+.contador-comentario.limite-excedido {
+    color: var(--error);
+}
+
+.error-opinion:empty {
+    display: none;
+}
+
+.estrellas {
+    color: var(--miel);
     letter-spacing: 2px;
+    white-space: nowrap;
 }
 
-.promedio{
+.promedio {
     font-size: 17px;
-    margin-bottom: 15px;
+    margin: 0 0 12px;
 }
 
-.opinion{
-    border-top: 1px solid #e0e0e0;
-    padding: 12px 0;
+.opinion {
+    border-top: 1px solid var(--borde);
+    padding: 14px 0;
 }
 
-.opinion-cabecera{
+.opinion-cabecera {
     display: flex;
     justify-content: space-between;
     gap: 10px;
 }
 
-.opinion p{
+.opinion p {
     margin: 6px 0;
-    color: #333;
+    color: var(--texto);
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
-.opinion small{
-    color: #888;
+.opinion small {
+    color: var(--texto-suave);
 }
