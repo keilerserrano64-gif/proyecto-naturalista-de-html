@@ -20,10 +20,12 @@
             <a th:href="@{/sobre-nosotros}">Autor</a>
             <a th:href="@{/contacto}">Soporte</a>
             <a th:href="@{/opiniones}">Tu perfil</a>
+            <a th:href="@{/admin}" class="activo">Admin</a>
         </div>
     </nav>
 
     <main class="admin">
+        <a class="admin-volver" th:href="@{/admin}">← Panel de administración</a>
         <div class="admin-encabezado">
             <h1>Opiniones <span class="contador" th:text="|(${#lists.size(opiniones)})|">(0)</span></h1>
             <p class="admin-promedio" th:unless="${#lists.isEmpty(opiniones)}">

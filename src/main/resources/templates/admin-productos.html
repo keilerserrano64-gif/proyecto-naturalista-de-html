@@ -19,10 +19,12 @@
             <a th:href="@{/sobre-nosotros}">Autor</a>
             <a th:href="@{/contacto}">Soporte</a>
             <a th:href="@{/opiniones}">Tu perfil</a>
+            <a th:href="@{/admin}" class="activo">Admin</a>
         </div>
     </nav>
 
     <main class="admin">
+        <a class="admin-volver" th:href="@{/admin}">← Panel de administración</a>
         <div class="admin-encabezado">
             <h1>Productos <span class="contador" th:text="|(${#lists.size(productos)})|">(0)</span></h1>
             <a class="boton" th:href="@{/admin/productos/nuevo}">+ Nuevo producto</a>

@@ -200,3 +200,72 @@
     padding-top: 20px;
     border-top: 1px solid var(--borde);
 }
+
+/* ---------- Panel de administración (/admin) ---------- */
+.admin-ayuda {
+    color: var(--texto-suave);
+    margin: 0 0 24px;
+}
+
+.panel-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.admin a.panel-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    color: var(--texto);
+    font-weight: 400;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.admin a.panel-tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-alta);
+    border-color: var(--verde);
+    text-decoration: none;
+}
+
+.panel-icono {
+    font-size: 28px;
+}
+
+.panel-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: 21px;
+    color: var(--verde-oscuro);
+    margin-top: 6px;
+}
+
+.panel-numero {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--verde);
+    margin-top: 8px;
+}
+
+.panel-detalle {
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+.panel-nuevos {
+    color: var(--miel);
+}
+
+.panel-accion {
+    margin-top: 16px;
+    color: var(--verde);
+    font-weight: 600;
+    font-size: 15px;
+}

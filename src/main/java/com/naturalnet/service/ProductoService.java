@@ -105,6 +105,11 @@ public class ProductoService {
         return productoRepository.findAll(Sort.by("categoria.id", "id"));
     }
 
+    /** Cuántos productos hay en la tienda (para el panel de administración). */
+    public long cantidad() {
+        return productoRepository.count();
+    }
+
     public Optional<Producto> buscarPorId(Long id) {
         return productoRepository.findById(id);
     }
