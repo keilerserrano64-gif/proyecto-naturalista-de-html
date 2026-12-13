@@ -12,20 +12,12 @@
 <body>
     <nav class="navbar" aria-label="Menú principal">
         <div class="logo">Naturalnet</div>
-        <div class="menu-links">
-            <a th:href="@{/}">Inicio</a>
-            <a th:href="@{/productos}">Productos</a>
-            <a th:href="@{/sobre-nosotros}">Autor</a>
-            <a th:href="@{/contacto}">Soporte</a>
-            <a th:href="@{/opiniones}">Tu perfil</a>
-            <a th:href="@{/login}" class="activo">Entrar</a>
-        </div>
     </nav>
 
     <main class="cuenta">
         <section class="cuenta-tarjeta">
             <h1>Crear cuenta</h1>
-            <p class="cuenta-ayuda">Con tu cuenta puedes ver tu perfil y dejar tu opinión.</p>
+            <p class="cuenta-ayuda">Crea tu cuenta para entrar a la tienda, ver tu perfil y dejar tu opinión.</p>
 
             <form class="formulario" th:action="@{/registro}" th:object="${cuenta}" method="post" novalidate>
                 <label for="nombre">Nombre:</label>

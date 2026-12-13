@@ -38,7 +38,7 @@ public class CuentaController {
     @GetMapping("/login")
     public String entrar(@AuthenticationPrincipal Cuenta usuario, Model model) {
         if (usuario != null) {
-            return usuario.isAdmin() ? "redirect:/admin" : "redirect:/opiniones";
+            return usuario.isAdmin() ? "redirect:/admin" : "redirect:/";
         }
         return "login";
     }

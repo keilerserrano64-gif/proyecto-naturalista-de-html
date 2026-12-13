@@ -20,6 +20,7 @@ import org.springframework.security.web.authentication.rememberme.JdbcTokenRepos
 import org.springframework.security.web.authentication.rememberme.PersistentTokenBasedRememberMeServices;
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
 import org.springframework.security.web.csrf.CsrfException;
+import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
 
 import javax.sql.DataSource;
 import java.io.IOException;
@@ -29,9 +30,10 @@ import java.util.UUID;
 /**
  * Quién puede entrar a cada página.
  * <ul>
+ *     <li>Sin iniciar sesión solo se ven Entrar (/login) y Crear cuenta (/registro):
+ *         cualquier otra página manda primero a Entrar.</li>
  *     <li>/admin/... solo el personal (tabla personal).</li>
- *     <li>Tu perfil (/opiniones) y Ajustes piden haber iniciado sesión (cliente o personal).</li>
- *     <li>Lo demás (inicio, productos, autor, soporte) se ve sin cuenta.</li>
+ *     <li>Lo demás, cualquier cuenta (cliente o personal).</li>
  * </ul>
  * La sesión queda abierta aunque se cierre la pestaña o el navegador: se guarda una
  * "ficha" en la tabla persistent_logins y la cookie dura un año. Solo se cierra
@@ -88,9 +90,12 @@ public class SeguridadConfig {
         recordar.setCookieName("naturalnet_sesion");
 
         http.authorizeHttpRequests(permisos -> permisos
+                        .requestMatchers("/login", "/registro", "/error").permitAll()
                         .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/opiniones", "/ajustes", "/ajustes/**").authenticated()
-                        .anyRequest().permitAll())
+                        .anyRequest().authenticated())
+                // Guarda la página que se pidió para volver a ella después de entrar,
+                // sin agregarle "?continue" a la dirección.
+                .requestCache(cache -> cache.requestCache(paginaPedida()))
                 .formLogin(login -> login
                         .loginPage("/login")
                         .usernameParameter("correo")
@@ -105,6 +110,12 @@ public class SeguridadConfig {
                         .deleteCookies("JSESSIONID", "naturalnet_sesion"))
                 .exceptionHandling(errores -> errores.accessDeniedHandler(SeguridadConfig::sinPermiso));
         return http.build();
+    }
+
+    private static HttpSessionRequestCache paginaPedida() {
+        HttpSessionRequestCache cache = new HttpSessionRequestCache();
+        cache.setMatchingRequestParameterName(null);
+        return cache;
     }
 
     /**
@@ -125,15 +136,15 @@ public class SeguridadConfig {
     }
 
     /**
-     * Después de entrar: si venía de una página protegida, vuelve a ella;
-     * si no, el personal va al panel y el cliente a Tu perfil.
+     * Después de entrar: vuelve a la página que se pidió (por ejemplo, el inicio);
+     * si se entró directo a /login, el personal va al panel y el cliente al inicio.
      */
     static class DestinoSegunTipo extends SavedRequestAwareAuthenticationSuccessHandler {
         @Override
         protected String determineTargetUrl(HttpServletRequest request, HttpServletResponse response,
                                             Authentication autenticacion) {
             boolean esAdmin = autenticacion.getPrincipal() instanceof Cuenta cuenta && cuenta.isAdmin();
-            return esAdmin ? "/admin" : "/opiniones";
+            return esAdmin ? "/admin" : "/";
         }
     }
 }
