@@ -17,7 +17,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
- * Entrar, crear cuenta de cliente y crear el primer administrador.
+ * Entrar y crear cuenta de cliente. Los administradores no se crean desde la página:
+ * se insertan directamente en la tabla personal de MySQL (ver sql/naturalnet.sql).
  * El POST de /login y el de /logout los atiende Spring Security (ver SeguridadConfig).
  */
 @Controller
@@ -39,7 +40,6 @@ public class CuentaController {
         if (usuario != null) {
             return usuario.isAdmin() ? "redirect:/admin" : "redirect:/opiniones";
         }
-        model.addAttribute("hayPersonal", cuentas.hayPersonal());
         return "login";
     }
 
@@ -61,32 +61,6 @@ public class CuentaController {
         }
         cuentas.registrarCliente(form);
         redirect.addFlashAttribute("aviso", "Cuenta creada. Ya puedes entrar con tu correo y tu clave.");
-        redirect.addFlashAttribute("correo", CuentaService.normalizar(form.getCorreo()));
-        return "redirect:/login";
-    }
-
-    /** Solo existe mientras la tabla personal esté vacía: así se crea el primer administrador sin escribirlo en el código. */
-    @GetMapping("/primer-admin")
-    public String primerAdmin(Model model) {
-        if (cuentas.hayPersonal()) {
-            return "redirect:/login";
-        }
-        model.addAttribute("cuenta", new CuentaForm());
-        return "primer-admin";
-    }
-
-    @PostMapping("/primer-admin")
-    public String crearPrimerAdmin(@Valid @ModelAttribute("cuenta") CuentaForm form, BindingResult errores,
-                                   RedirectAttributes redirect) {
-        if (cuentas.hayPersonal()) {
-            return "redirect:/login";
-        }
-        cuentas.validarNueva(form, errores);
-        if (errores.hasErrors()) {
-            return "primer-admin";
-        }
-        cuentas.crearPersonal(form);
-        redirect.addFlashAttribute("aviso", "Administrador creado. Entra con ese correo y esa clave.");
         redirect.addFlashAttribute("correo", CuentaService.normalizar(form.getCorreo()));
         return "redirect:/login";
     }

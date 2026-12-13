@@ -45,9 +45,6 @@
             <p class="cuenta-nota">Tu sesión queda abierta en este navegador hasta que la cierres en Ajustes.</p>
 
             <p class="cuenta-enlace">¿No tienes cuenta? <a th:href="@{/registro}">Crear cuenta</a></p>
-            <p class="cuenta-enlace" th:unless="${hayPersonal}">
-                Todavía no hay administradores. <a th:href="@{/primer-admin}">Crear el primer administrador</a>
-            </p>
         </section>
     </main>
 </body>

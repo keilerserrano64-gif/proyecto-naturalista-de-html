@@ -40,14 +40,16 @@ CREATE TABLE IF NOT EXISTS opinion (
     CONSTRAINT chk_opinion_estrellas CHECK (estrellas BETWEEN 1 AND 5)
 ) ENGINE=InnoDB;
 
--- Administradores. La clave va cifrada con BCrypt (la cifra Java, nunca se escribe a mano).
--- El primero se crea en la página /primer-admin; los demás desde Admin -> Personal.
+-- Administradores. No se crean desde la página: se insertan aquí, por ejemplo
+--   INSERT INTO personal (nombre, correo, clave) VALUES ('Ana', 'ana@correo.com', 'MiClave123');
+-- La clave se inserta tal cual y la aplicación la cifra con BCrypt al arrancar
+-- (o cuando esa persona entra), así en la tabla no queda la clave a la vista.
 CREATE TABLE IF NOT EXISTS personal (
     id BIGINT NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(80) NOT NULL,
     correo VARCHAR(120) NOT NULL,
     clave VARCHAR(100) NOT NULL,
-    fecha_alta DATE NOT NULL,
+    fecha_alta DATE NOT NULL DEFAULT (CURRENT_DATE),
     PRIMARY KEY (id),
     CONSTRAINT uq_personal_correo UNIQUE (correo)
 ) ENGINE=InnoDB;

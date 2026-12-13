@@ -99,13 +99,3 @@
     color: var(--texto-suave);
     font-weight: 400;
 }
-
-.personal-nuevo {
-    margin: 32px 0 48px;
-    max-width: 520px;
-}
-
-.personal-nuevo h2 {
-    font-family: var(--fuente-titulos);
-    color: var(--verde-oscuro);
-}

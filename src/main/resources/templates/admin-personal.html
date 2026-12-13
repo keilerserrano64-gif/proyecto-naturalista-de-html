@@ -9,7 +9,6 @@
     <link rel="stylesheet" th:href="@{/css/admin.css}">
     <link rel="stylesheet" th:href="@{/css/cuenta.css}">
     <script defer th:src="@{/js/comun.js}"></script>
-    <script defer th:src="@{/js/admin.js}"></script>
 </head>
 <body>
     <nav class="navbar" aria-label="Menú principal">
@@ -30,10 +29,10 @@
         <div class="admin-encabezado">
             <h1>Personal <span class="contador" th:text="|(${#lists.size(personal)})|">(1)</span></h1>
         </div>
-        <p class="cuenta-ayuda">Los administradores de la tienda. Sus correos y claves (cifradas) se guardan en la tabla <strong>personal</strong>.</p>
-
-        <div class="aviso exito" role="status" th:if="${aviso}" th:text="${aviso}">Listo</div>
-        <div class="aviso error" role="alert" th:if="${avisoError}" th:text="${avisoError}">Error</div>
+        <p class="cuenta-ayuda">
+            Los administradores de la tienda, guardados en la tabla <strong>personal</strong> con su clave cifrada.
+            Desde la página no se pueden crear: se agregan directamente en la base de datos.
+        </p>
 
         <div class="admin-tabla">
             <table aria-label="Personal de la tienda">
@@ -42,7 +41,6 @@
                         <th scope="col">Nombre</th>
                         <th scope="col">Correo</th>
                         <th scope="col">Desde</th>
-                        <th scope="col"><span class="sr-solo">Acciones</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -53,41 +51,11 @@
                         </td>
                         <td th:text="${p.correo}">correo@ejemplo.com</td>
                         <td th:text="${#temporals.format(p.fechaAlta, 'dd/MM/yyyy')}">13/12/2026</td>
-                        <td class="admin-acciones">
-                            <form th:unless="${p.id == usuario.id}" th:action="@{/admin/personal/{id}/borrar(id=${p.id})}" method="post">
-                                <button type="submit" class="boton boton-chico boton-peligro"
-                                        data-confirm="¿Seguro que quieres quitarlo del personal?">Quitar</button>
-                            </form>
-                        </td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <section class="personal-nuevo">
-            <h2>Agregar administrador</h2>
-            <form class="formulario" th:action="@{/admin/personal}" th:object="${cuenta}" method="post" novalidate>
-                <label for="nombre">Nombre:</label>
-                <input type="text" id="nombre" th:field="*{nombre}" maxlength="80" required>
-                <span class="error" th:errors="*{nombre}"></span>
-
-                <label for="correo">Correo:</label>
-                <input type="email" id="correo" th:field="*{correo}" autocomplete="off" maxlength="120" required>
-                <span class="error" th:errors="*{correo}"></span>
-
-                <label for="clave">Clave:</label>
-                <input type="password" id="clave" th:field="*{clave}" autocomplete="new-password"
-                       minlength="8" maxlength="72" required>
-                <small>Mínimo 8 caracteres. Después la persona puede cambiarla en Ajustes.</small>
-                <span class="error" th:errors="*{clave}"></span>
-
-                <label for="repetir">Repite la clave:</label>
-                <input type="password" id="repetir" th:field="*{repetir}" autocomplete="new-password" maxlength="72" required>
-                <span class="error" th:errors="*{repetir}"></span>
-
-                <button type="submit" class="boton">Agregar al personal</button>
-            </form>
-        </section>
     </main>
 </body>
 </html>

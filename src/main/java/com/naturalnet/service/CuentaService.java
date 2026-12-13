@@ -19,7 +19,8 @@ import java.util.Locale;
 /**
  * Cuentas de la tienda. Al iniciar sesión se busca el correo primero en la tabla
  * personal (administradores) y después en la tabla cliente.
- * Las claves se guardan cifradas con BCrypt.
+ * Las claves se guardan cifradas con BCrypt. Los clientes se registran en la página;
+ * el personal solo se agrega insertándolo en la base de datos.
  */
 @Service
 public class CuentaService implements UserDetailsService {
@@ -42,11 +43,43 @@ public class CuentaService implements UserDetailsService {
 
     /** Lo llama Spring Security al iniciar sesión y al volver a abrir el navegador. */
     @Override
+    @Transactional
     public Cuenta loadUserByUsername(String correo) throws UsernameNotFoundException {
         String buscado = normalizar(correo);
-        return personalRepository.findByCorreo(buscado).map(Cuenta::de)
+        return personalRepository.findByCorreo(buscado).map(this::cifrarSiHaceFalta).map(Cuenta::de)
                 .or(() -> clienteRepository.findByCorreo(buscado).map(Cuenta::de))
                 .orElseThrow(() -> new UsernameNotFoundException("No hay una cuenta con ese correo."));
+    }
+
+    /**
+     * Los administradores se insertan a mano en MySQL con la clave tal cual (Workbench no sabe cifrar
+     * con BCrypt). Aquí esa clave se cifra y se guarda cifrada, así no queda en texto plano.
+     * Se hace al arrancar la aplicación (ver ClavesPersonal) y, por si acaso, al iniciar sesión.
+     */
+    @Transactional
+    public Personal cifrarSiHaceFalta(Personal personal) {
+        if (!estaCifrada(personal.getClave())) {
+            personal.setClave(cifrador.encode(personal.getClave()));
+        }
+        return personal;
+    }
+
+    /** Cifra las claves del personal que alguien insertó sin cifrar. Devuelve cuántas cifró. */
+    @Transactional
+    public int cifrarClavesDelPersonal() {
+        int cifradas = 0;
+        for (Personal personal : personalRepository.findAll()) {
+            if (!estaCifrada(personal.getClave())) {
+                cifrarSiHaceFalta(personal);
+                cifradas++;
+            }
+        }
+        return cifradas;
+    }
+
+    /** Una clave cifrada con BCrypt siempre empieza con $2a$, $2b$ o $2y$ y tiene 60 caracteres. */
+    private static boolean estaCifrada(String clave) {
+        return clave != null && clave.length() == 60 && clave.matches("^\\$2[aby]\\$\\d{2}\\$.*");
     }
 
     public boolean correoEnUso(String correo) {
@@ -72,39 +105,12 @@ public class CuentaService implements UserDetailsService {
                 cifrador.encode(form.getClave())));
     }
 
-    public void crearPersonal(CuentaForm form) {
-        personalRepository.save(new Personal(form.getNombre(), normalizar(form.getCorreo()),
-                cifrador.encode(form.getClave())));
-    }
-
-    public boolean hayPersonal() {
-        return personalRepository.count() > 0;
-    }
-
     public List<Personal> listarPersonal() {
         return personalRepository.findAllByOrderByNombreAsc();
     }
 
     public long cantidadClientes() {
         return clienteRepository.count();
-    }
-
-    /**
-     * Quita a alguien del personal. No deja borrarse a uno mismo, así siempre
-     * queda al menos un administrador que pueda entrar.
-     *
-     * @return el aviso para mostrar en la página
-     */
-    @Transactional
-    public String borrarPersonal(Long id, Cuenta quienBorra) {
-        if (id.equals(quienBorra.getId()) && quienBorra.isAdmin()) {
-            return "No puedes quitarte a ti mismo del personal.";
-        }
-        if (!personalRepository.existsById(id)) {
-            return "Esa persona ya no está en el personal.";
-        }
-        personalRepository.deleteById(id);
-        return null;
     }
 
     /** Cambia la clave si la actual es correcta. */
