@@ -22,19 +22,21 @@ public class ContactoController {
         this.service = service;
     }
 
-    @InitBinder("mensaje")
+    @InitBinder("contacto")
     void camposDelFormulario(WebDataBinder binder) {
         binder.setAllowedFields("nombre", "correo", "mensaje");
     }
 
     @GetMapping("/contacto")
     public String formulario(Model model) {
-        model.addAttribute("mensaje", new MensajeContacto());
+        model.addAttribute("contacto", new MensajeContacto());
         return "contacto";
     }
 
+    // El objeto se llama "contacto" y no "mensaje": si se llamara igual que el campo
+    // "mensaje" del formulario, Spring intentaría convertir el texto en un MensajeContacto (error 400).
     @PostMapping("/contacto")
-    public String enviar(@Valid @ModelAttribute("mensaje") MensajeContacto mensaje,
+    public String enviar(@Valid @ModelAttribute("contacto") MensajeContacto mensaje,
                          BindingResult errores, RedirectAttributes redirect) {
         if (errores.hasErrors()) {
             return "contacto";
