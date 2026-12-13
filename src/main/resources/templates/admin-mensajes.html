@@ -20,10 +20,14 @@
             <a th:href="@{/sobre-nosotros}">Autor</a>
             <a th:href="@{/contacto}">Soporte</a>
             <a th:href="@{/opiniones}">Tu perfil</a>
+            <a th:if="${usuario != null and usuario.admin}" th:href="@{/admin}" class="activo">Admin</a>
+            <a th:if="${usuario == null}" th:href="@{/login}">Entrar</a>
+            <a th:if="${usuario != null}" th:href="@{/ajustes}">Ajustes</a>
         </div>
     </nav>
 
     <main class="admin-mensajes">
+        <a class="admin-volver" th:href="@{/admin}">← Panel de administración</a>
         <h1>Mensajes de soporte</h1>
         <p th:if="${#lists.isEmpty(mensajes)}">Aún no hay mensajes de soporte.</p>
         <div class="mensajes-tabla" th:unless="${#lists.isEmpty(mensajes)}">

@@ -40,6 +40,40 @@ CREATE TABLE IF NOT EXISTS opinion (
     CONSTRAINT chk_opinion_estrellas CHECK (estrellas BETWEEN 1 AND 5)
 ) ENGINE=InnoDB;
 
+-- Administradores. No se crean desde la página: se insertan aquí, por ejemplo
+--   INSERT INTO personal (nombre, correo, clave) VALUES ('Ana', 'ana@correo.com', 'MiClave123');
+-- La clave se inserta tal cual y la aplicación la cifra con BCrypt al arrancar
+-- (o cuando esa persona entra), así en la tabla no queda la clave a la vista.
+CREATE TABLE IF NOT EXISTS personal (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    nombre VARCHAR(80) NOT NULL,
+    correo VARCHAR(120) NOT NULL,
+    clave VARCHAR(100) NOT NULL,
+    fecha_alta DATE NOT NULL DEFAULT (CURRENT_DATE),
+    PRIMARY KEY (id),
+    CONSTRAINT uq_personal_correo UNIQUE (correo)
+) ENGINE=InnoDB;
+
+-- Clientes: cada uno crea su cuenta en /registro. Clave cifrada con BCrypt.
+CREATE TABLE IF NOT EXISTS cliente (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    nombre VARCHAR(80) NOT NULL,
+    correo VARCHAR(120) NOT NULL,
+    clave VARCHAR(100) NOT NULL,
+    fecha_registro DATE NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uq_cliente_correo UNIQUE (correo)
+) ENGINE=InnoDB;
+
+-- Sesiones abiertas ("seguir conectado"): la usa Spring Security y la llena solo.
+CREATE TABLE IF NOT EXISTS persistent_logins (
+    username VARCHAR(120) NOT NULL,
+    series VARCHAR(64) NOT NULL,
+    token VARCHAR(64) NOT NULL,
+    last_used TIMESTAMP NOT NULL,
+    PRIMARY KEY (series)
+) ENGINE=InnoDB;
+
 START TRANSACTION;
 
 INSERT INTO categoria (clave, nombre)

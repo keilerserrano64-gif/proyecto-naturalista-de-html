@@ -48,6 +48,12 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
+        <!-- Inicio de sesión: admin (tabla personal) y clientes (tabla cliente), claves cifradas -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
         <!-- Conector de MySQL -->
         <dependency>
             <groupId>com.mysql</groupId>

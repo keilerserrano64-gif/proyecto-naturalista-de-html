@@ -21,6 +21,9 @@
             <a href="/sobre-nosotros" th:href="@{/sobre-nosotros}">Autor</a>
             <a href="/contacto" th:href="@{/contacto}">Soporte</a>
             <a href="/opiniones" th:href="@{/opiniones}">Tu perfil</a>
+            <a th:if="${usuario != null and usuario.admin}" th:href="@{/admin}">Admin</a>
+            <a th:if="${usuario == null}" th:href="@{/login}">Entrar</a>
+            <a th:if="${usuario != null}" th:href="@{/ajustes}">Ajustes</a>
         </div>
     </nav>
 
@@ -39,7 +42,7 @@
         <p class="aviso exito" role="status" th:if="${aviso}" th:text="${aviso}"></p>
 
         <form class="formulario" action="/contacto" th:action="@{/contacto}"
-              th:object="${mensaje}" method="post" novalidate>
+              th:object="${contacto}" method="post" novalidate>
             <label for="nombre">Nombre:</label>
             <input type="text" id="nombre" name="nombre" th:field="*{nombre}"
                    autocomplete="name" minlength="3" maxlength="80" required aria-describedby="error-nombre">

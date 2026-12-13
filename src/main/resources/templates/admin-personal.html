@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal | Naturalnet</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/cuenta.css}">
+    <script defer th:src="@{/js/comun.js}"></script>
+</head>
+<body>
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+        <div class="menu-links">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/productos}">Productos</a>
+            <a th:href="@{/sobre-nosotros}">Autor</a>
+            <a th:href="@{/contacto}">Soporte</a>
+            <a th:href="@{/opiniones}">Tu perfil</a>
+            <a th:href="@{/admin}" class="activo">Admin</a>
+            <a th:href="@{/ajustes}">Ajustes</a>
+        </div>
+    </nav>
+
+    <main class="admin">
+        <a class="admin-volver" th:href="@{/admin}">← Panel de administración</a>
+        <div class="admin-encabezado">
+            <h1>Personal <span class="contador" th:text="|(${#lists.size(personal)})|">(1)</span></h1>
+        </div>
+        <p class="cuenta-ayuda">
+            Los administradores de la tienda, guardados en la tabla <strong>personal</strong> con su clave cifrada.
+            Desde la página no se pueden crear: se agregan directamente en la base de datos.
+        </p>
+
+        <div class="admin-tabla">
+            <table aria-label="Personal de la tienda">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Desde</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${personal}">
+                        <td class="admin-nombre">
+                            <span th:text="${p.nombre}">Nombre</span>
+                            <span class="etiqueta-tu" th:if="${p.id == usuario.id}">(tú)</span>
+                        </td>
+                        <td th:text="${p.correo}">correo@ejemplo.com</td>
+                        <td th:text="${#temporals.format(p.fechaAlta, 'dd/MM/yyyy')}">13/12/2026</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* =========================================================
+   Cuentas: Entrar, Crear cuenta, Primer administrador, Ajustes y Sin permiso.
+   Los campos y botones vienen de main.css (.formulario, .boton).
+   ========================================================= */
+
+.cuenta {
+    width: min(480px, 100% - 2 * var(--margen));
+    margin: 40px auto 56px;
+}
+
+.cuenta-tarjeta {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: clamp(22px, 5vw, 36px);
+}
+
+.cuenta-tarjeta h1 {
+    font-family: var(--fuente-titulos);
+    color: var(--verde-oscuro);
+    margin: 0 0 6px;
+}
+
+.cuenta-tarjeta h2 {
+    font-family: var(--fuente-titulos);
+    color: var(--verde-oscuro);
+    font-size: 21px;
+    margin: 28px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--borde);
+}
+
+.cuenta-ayuda {
+    color: var(--texto-suave);
+    margin: 0 0 8px;
+}
+
+.cuenta-tarjeta .formulario {
+    max-width: none;
+}
+
+.cuenta-tarjeta .formulario .boton {
+    align-self: stretch;
+    text-align: center;
+}
+
+.cuenta-tarjeta .aviso {
+    max-width: none;
+}
+
+.cuenta-nota {
+    color: var(--texto-suave);
+    font-size: 14px;
+    margin: 16px 0 0;
+}
+
+.cuenta-enlace {
+    margin: 12px 0 0;
+}
+
+.cuenta-enlace a,
+.cuenta-tarjeta a:not(.boton) {
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.cuenta-datos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    margin: 16px 0 0;
+}
+
+.cuenta-datos dt {
+    color: var(--texto-suave);
+}
+
+.cuenta-datos dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.boton-salir {
+    margin-top: 8px;
+    background-color: transparent;
+    color: var(--error);
+    box-shadow: inset 0 0 0 1.5px rgba(179, 38, 30, 0.55);
+}
+
+.boton-salir:hover {
+    background-color: var(--error);
+    color: #ffffff;
+}
+
+/* ---------- Admin → Personal ---------- */
+.etiqueta-tu {
+    color: var(--texto-suave);
+    font-weight: 400;
+}
