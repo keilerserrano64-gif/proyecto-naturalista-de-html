@@ -1,8 +1,10 @@
 package com.naturalnet.controller;
 
+import com.naturalnet.model.Cuenta;
 import com.naturalnet.model.Opinion;
 import com.naturalnet.service.OpinionService;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -29,8 +31,10 @@ public class OpinionController {
     }
 
     @GetMapping("/opiniones")
-    public String pagina(Model model) {
-        model.addAttribute("opinion", new Opinion());
+    public String pagina(@AuthenticationPrincipal Cuenta usuario, Model model) {
+        Opinion opinion = new Opinion();
+        opinion.setNombre(usuario.getNombre());
+        model.addAttribute("opinion", opinion);
         cargarOpiniones(model);
         return "da-tu-opinion";
     }

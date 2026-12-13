@@ -1,6 +1,7 @@
 package com.naturalnet.controller;
 
 import com.naturalnet.model.MensajeContacto;
+import com.naturalnet.service.CuentaService;
 import com.naturalnet.service.MensajeContactoService;
 import com.naturalnet.service.OpinionService;
 import com.naturalnet.service.ProductoService;
@@ -10,19 +11,21 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
 
-/** Panel de administración: la entrada a productos, mensajes de soporte y opiniones. */
+/** Panel de administración: la entrada a productos, mensajes de soporte, opiniones y personal. */
 @Controller
 public class AdminController {
 
     private final ProductoService productoService;
     private final MensajeContactoService mensajeService;
     private final OpinionService opinionService;
+    private final CuentaService cuentaService;
 
     public AdminController(ProductoService productoService, MensajeContactoService mensajeService,
-                           OpinionService opinionService) {
+                           OpinionService opinionService, CuentaService cuentaService) {
         this.productoService = productoService;
         this.mensajeService = mensajeService;
         this.opinionService = opinionService;
+        this.cuentaService = cuentaService;
     }
 
     @GetMapping("/admin")
@@ -36,6 +39,8 @@ public class AdminController {
         model.addAttribute("mensajesNuevos", mensajesNuevos);
         model.addAttribute("opiniones", opinionService.cantidad());
         model.addAttribute("promedio", opinionService.promedio());
+        model.addAttribute("personal", cuentaService.listarPersonal().size());
+        model.addAttribute("clientes", cuentaService.cantidadClientes());
         return "admin";
     }
 }

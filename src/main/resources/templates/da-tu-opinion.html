@@ -22,7 +22,9 @@
             <a href="/sobre-nosotros" th:href="@{/sobre-nosotros}">Autor</a>
             <a href="/contacto" th:href="@{/contacto}">Soporte</a>
             <a href="/opiniones" th:href="@{/opiniones}" class="activo">Tu perfil</a>
-            <a href="/admin" th:href="@{/admin}">Admin</a>
+            <a th:if="${usuario != null and usuario.admin}" th:href="@{/admin}">Admin</a>
+            <a th:if="${usuario == null}" th:href="@{/login}">Entrar</a>
+            <a th:if="${usuario != null}" th:href="@{/ajustes}">Ajustes</a>
         </div>
     </nav>
 
@@ -37,8 +39,8 @@
             </div>
 
             <div class="info">
-                <h1>keiler serrano</h1>
-                <p>Naturalnet • Miembro desde 2026</p>
+                <h1 th:text="${usuario.nombre}">Tu nombre</h1>
+                <p th:text="|${usuario.admin ? 'Administrador' : 'Cliente'} de Naturalnet • Miembro desde ${#temporals.year(usuario.desde)}|">Cliente de Naturalnet • Miembro desde 2026</p>
             </div>
 
             <div class="dato">
