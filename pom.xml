@@ -54,6 +54,13 @@
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 
+        <!-- Documentación de la API (OpenAPI) y Swagger UI en /swagger-ui.html -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>3.2.1</version>
+        </dependency>
+
         <!-- Conector de MySQL -->
         <dependency>
             <groupId>com.mysql</groupId>

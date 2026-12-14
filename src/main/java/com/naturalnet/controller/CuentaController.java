@@ -1,8 +1,10 @@
 package com.naturalnet.controller;
 
-import com.naturalnet.model.Cuenta;
-import com.naturalnet.model.CuentaForm;
+import com.naturalnet.config.EntradaConfig;
+import com.naturalnet.security.Cuenta;
+import com.naturalnet.dto.RegistroRequest;
 import com.naturalnet.service.CuentaService;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -43,17 +45,24 @@ public class CuentaController {
         return "login";
     }
 
+    /** "Entrar como invitado": ver la tienda sin cuenta (Tu perfil y Admin siguen pidiendo entrar). */
+    @GetMapping("/invitado")
+    public String invitado(HttpSession sesion) {
+        sesion.setAttribute(EntradaConfig.INVITADO, true);
+        return "redirect:/";
+    }
+
     @GetMapping("/registro")
     public String registro(@AuthenticationPrincipal Cuenta usuario, Model model) {
         if (usuario != null) {
             return "redirect:/ajustes";
         }
-        model.addAttribute("cuenta", new CuentaForm());
+        model.addAttribute("cuenta", new RegistroRequest());
         return "registro";
     }
 
     @PostMapping("/registro")
-    public String registrar(@Valid @ModelAttribute("cuenta") CuentaForm form, BindingResult errores,
+    public String registrar(@Valid @ModelAttribute("cuenta") RegistroRequest form, BindingResult errores,
                             RedirectAttributes redirect) {
         cuentas.validarNueva(form, errores);
         if (errores.hasErrors()) {

@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * Punto de entrada de Naturalnet.
  *
- * Spring Boot arranca un servidor web en http://localhost:8080, se conecta a MySQL
+ * Spring Boot arranca un servidor web en http://localhost:8081, se conecta a MySQL
  * y busca solo los controladores, servicios y repositorios dentro de com.naturalnet.
  */
 @SpringBootApplication

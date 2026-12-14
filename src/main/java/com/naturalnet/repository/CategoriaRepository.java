@@ -1,6 +1,6 @@
 package com.naturalnet.repository;
 
-import com.naturalnet.model.Categoria;
+import com.naturalnet.entity.Categoria;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

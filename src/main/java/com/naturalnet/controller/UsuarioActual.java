@@ -1,6 +1,6 @@
 package com.naturalnet.controller;
 
-import com.naturalnet.model.Cuenta;
+import com.naturalnet.security.Cuenta;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;

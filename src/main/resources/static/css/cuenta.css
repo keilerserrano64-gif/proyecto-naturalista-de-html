@@ -55,6 +55,28 @@
     margin: 16px 0 0;
 }
 
+/* Separador "o" entre Entrar y Entrar como invitado */
+.cuenta-separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 14px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.cuenta-separador::before,
+.cuenta-separador::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--borde);
+}
+
+.cuenta-tarjeta .boton-invitado {
+    display: block;
+    text-align: center;
+}
+
 .cuenta-enlace {
     margin: 12px 0 0;
 }

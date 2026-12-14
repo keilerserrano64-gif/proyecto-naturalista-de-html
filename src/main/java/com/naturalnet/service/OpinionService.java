@@ -1,8 +1,10 @@
 package com.naturalnet.service;
 
-import com.naturalnet.model.Opinion;
+import com.naturalnet.dto.OpinionRequest;
+import com.naturalnet.entity.Opinion;
 import com.naturalnet.repository.OpinionRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -15,8 +17,10 @@ public class OpinionService {
         this.repository = repository;
     }
 
-    public void guardar(Opinion opinion) {
-        repository.save(opinion);
+    @Transactional
+    public void guardar(OpinionRequest request) {
+        // Conversión DTO -> entidad; la fecha la pone la entidad al guardarse (@PrePersist).
+        repository.save(new Opinion(request.getNombre(), request.getEstrellas(), request.getComentario()));
     }
 
     public List<Opinion> listar() {

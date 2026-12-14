@@ -1,6 +1,7 @@
 package com.naturalnet.service;
 
-import com.naturalnet.model.MensajeContacto;
+import com.naturalnet.dto.ContactoRequest;
+import com.naturalnet.entity.MensajeContacto;
 import com.naturalnet.repository.MensajeContactoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,8 +17,9 @@ public class MensajeContactoService {
         this.repository = repository;
     }
 
-    public void guardar(MensajeContacto mensaje) {
-        repository.save(mensaje);
+    @Transactional
+    public void guardar(ContactoRequest request) {
+        repository.save(new MensajeContacto(request.getNombre(), request.getCorreo(), request.getMensaje()));
     }
 
     public List<MensajeContacto> listar() {

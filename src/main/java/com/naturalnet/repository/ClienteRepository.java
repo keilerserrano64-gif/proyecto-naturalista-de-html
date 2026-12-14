@@ -1,6 +1,6 @@
 package com.naturalnet.repository;
 
-import com.naturalnet.model.Cliente;
+import com.naturalnet.entity.Cliente;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

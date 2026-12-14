@@ -1,27 +1,25 @@
 package com.naturalnet.controller;
 
-import com.naturalnet.model.Categoria;
-import com.naturalnet.model.Producto;
+import com.naturalnet.dto.ProductoRequest;
+import com.naturalnet.exception.ResourceNotFoundException;
 import com.naturalnet.service.ProductoService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.Optional;
-
 /**
- * Administración de productos: lista, crear, editar y borrar.
- * Por ahora no tiene login (ver el documento de reparto).
+ * Administración de productos (solo personal): lista, crear, editar y borrar.
+ * El formulario llega como ProductoRequest (DTO); el servicio lo convierte en la entidad.
  */
 @Controller
+@RequestMapping("/admin/productos")
 public class AdminProductoController {
 
     private final ProductoService productoService;
@@ -30,78 +28,81 @@ public class AdminProductoController {
         this.productoService = productoService;
     }
 
-    /** Solo se aceptan estos campos del formulario; la categoría llega como su id. */
-    @InitBinder("producto")
-    void camposDelFormulario(WebDataBinder binder) {
-        binder.setAllowedFields("id", "nombre", "descripcion", "imagen", "categoria.id");
-    }
-
-    @GetMapping("/admin/productos")
+    @GetMapping
     public String lista(Model model) {
         model.addAttribute("productos", productoService.todosPorCategoria());
         return "admin-productos";
     }
 
-    @GetMapping("/admin/productos/nuevo")
+    @GetMapping("/nuevo")
     public String nuevo(Model model) {
-        Producto producto = new Producto();
-        producto.setCategoria(new Categoria());
-        return formulario(producto, model);
+        return formulario(new ProductoRequest(), null, model);
     }
 
-    @GetMapping("/admin/productos/{id}/editar")
+    @GetMapping("/{id}/editar")
     public String editar(@PathVariable Long id, Model model, RedirectAttributes redirect) {
-        Optional<Producto> producto = productoService.buscarPorId(id);
-        if (producto.isEmpty()) {
+        try {
+            return formulario(productoService.paraEditar(id), id, model);
+        } catch (ResourceNotFoundException e) {
             redirect.addFlashAttribute("avisoError", "Ese producto no existe.");
             return "redirect:/admin/productos";
         }
-        return formulario(producto.get(), model);
     }
 
-    @PostMapping("/admin/productos/guardar")
-    public String guardar(@Valid @ModelAttribute("producto") Producto producto, BindingResult errores,
-                          Model model, RedirectAttributes redirect) {
-        if (producto.getId() != null && !productoService.existe(producto.getId())) {
-            redirect.addFlashAttribute("avisoError", "Ese producto ya no existe.");
-            return "redirect:/admin/productos";
-        }
-
-        Long categoriaId = producto.getCategoria() == null ? null : producto.getCategoria().getId();
-        Optional<Categoria> categoria = productoService.categoriaPorId(categoriaId);
-        if (categoria.isPresent()) {
-            producto.setCategoria(categoria.get());
-        } else {
-            errores.rejectValue("categoria", "categoria.requerida", "Elige una categoría.");
-        }
-
+    /** Crear: POST /admin/productos */
+    @PostMapping
+    public String crear(@Valid @ModelAttribute("producto") ProductoRequest producto, BindingResult errores,
+                        Model model, RedirectAttributes redirect) {
+        revisarCategoria(producto, errores);
         if (errores.hasErrors()) {
-            if (producto.getCategoria() == null) {
-                producto.setCategoria(new Categoria());
-            }
-            return formulario(producto, model);
+            return formulario(producto, null, model);
         }
-
-        productoService.guardar(producto);
+        productoService.crear(producto);
         redirect.addFlashAttribute("aviso", "Producto guardado");
         return "redirect:/admin/productos";
     }
 
-    @PostMapping("/admin/productos/{id}/borrar")
-    public String borrar(@PathVariable Long id, RedirectAttributes redirect) {
-        if (productoService.existe(id)) {
-            productoService.borrar(id);
-            redirect.addFlashAttribute("aviso", "Producto borrado");
-        } else {
+    /** Editar: POST /admin/productos/{id} (los formularios HTML solo envían GET y POST). */
+    @PostMapping("/{id}")
+    public String actualizar(@PathVariable Long id, @Valid @ModelAttribute("producto") ProductoRequest producto,
+                             BindingResult errores, Model model, RedirectAttributes redirect) {
+        revisarCategoria(producto, errores);
+        if (errores.hasErrors()) {
+            return formulario(producto, id, model);
+        }
+        try {
+            productoService.actualizar(id, producto);
+            redirect.addFlashAttribute("aviso", "Producto guardado");
+        } catch (ResourceNotFoundException e) {
             redirect.addFlashAttribute("avisoError", "Ese producto ya no existe.");
         }
         return "redirect:/admin/productos";
     }
 
-    private String formulario(Producto producto, Model model) {
+    @PostMapping("/{id}/borrar")
+    public String borrar(@PathVariable Long id, RedirectAttributes redirect) {
+        try {
+            productoService.borrar(id);
+            redirect.addFlashAttribute("aviso", "Producto borrado");
+        } catch (ResourceNotFoundException e) {
+            redirect.addFlashAttribute("avisoError", "Ese producto ya no existe.");
+        }
+        return "redirect:/admin/productos";
+    }
+
+    /** Si eligieron una categoría que no existe, se avisa en el mismo campo del formulario. */
+    private void revisarCategoria(ProductoRequest producto, BindingResult errores) {
+        if (!errores.hasFieldErrors("categoriaId") && !productoService.existeCategoriaId(producto.getCategoriaId())) {
+            errores.rejectValue("categoriaId", "categoria.requerida", "Elige una categoría.");
+        }
+    }
+
+    /** @param id null al crear; el id del producto al editar (decide a dónde se envía el formulario) */
+    private String formulario(ProductoRequest producto, Long id, Model model) {
         model.addAttribute("producto", producto);
+        model.addAttribute("productoId", id);
         model.addAttribute("categorias", productoService.categorias());
-        model.addAttribute("titulo", producto.getId() == null ? "Nuevo producto" : "Editar producto");
+        model.addAttribute("titulo", id == null ? "Nuevo producto" : "Editar producto");
         return "admin-producto-form";
     }
 }

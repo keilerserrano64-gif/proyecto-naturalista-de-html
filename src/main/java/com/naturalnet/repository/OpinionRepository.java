@@ -1,6 +1,6 @@
 package com.naturalnet.repository;
 
-import com.naturalnet.model.Opinion;
+import com.naturalnet.entity.Opinion;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 

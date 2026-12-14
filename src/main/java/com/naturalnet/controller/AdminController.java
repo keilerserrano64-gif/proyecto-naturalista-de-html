@@ -1,6 +1,6 @@
 package com.naturalnet.controller;
 
-import com.naturalnet.model.MensajeContacto;
+import com.naturalnet.entity.MensajeContacto;
 import com.naturalnet.service.CuentaService;
 import com.naturalnet.service.MensajeContactoService;
 import com.naturalnet.service.OpinionService;

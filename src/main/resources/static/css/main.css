@@ -68,15 +68,102 @@
     flex-shrink: 0;
 }
 
-.menu-links {
+/* Lado derecho de la barra: "Iniciar sesión" (solo el invitado) y el botón ☰ */
+.navbar-acciones {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-entrar {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background-color: var(--verde);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.navbar-entrar:hover {
+    background-color: var(--verde-oscuro);
+}
+
+/* Botón de tres líneas (☰). Al presionarlo, menu.js pone la clase menu-abierto en .navbar
+   y se despliegan las opciones. Abierto, las tres líneas se vuelven una X. */
+.menu-boton {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 46px;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background-color: var(--superficie);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-boton:hover {
+    background-color: var(--verde-claro);
+    border-color: var(--verde);
+}
+
+.menu-boton span {
+    display: block;
+    height: 2.5px;
+    border-radius: 2px;
+    background-color: var(--verde-oscuro);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menu-abierto .menu-boton span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.menu-abierto .menu-boton span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-abierto .menu-boton span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Las opciones: escondidas hasta presionar el botón; salen en un cuadro debajo de él */
+.menu-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: max(var(--margen), calc((100% - var(--ancho)) / 2));
+    flex-direction: column;
+    gap: 2px;
+    min-width: 230px;
+    padding: 8px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-alta);
+}
+
+.menu-abierto .menu-links {
+    display: flex;
+    animation: menu-aparece 0.18s ease-out;
+}
+
+@keyframes menu-aparece {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
 }
 
 .menu-links a {
-    padding: 8px 14px;
-    border-radius: 999px;
+    padding: 11px 16px;
+    border-radius: var(--radio-chico);
     color: var(--texto);
     font-weight: 600;
     font-size: 15px;
@@ -275,13 +362,43 @@ footer p::before,
 
 /* ---------- Celulares y pantallas pequeñas ---------- */
 @media (max-width: 800px) {
+    /* En el celular el cuadro del menú ocupa todo el ancho */
+    .menu-links {
+        left: var(--margen);
+        right: var(--margen);
+        min-width: 0;
+    }
+}
+
+/* Celulares angostos: logo, "Iniciar sesión" y ☰ más compactos para que quepan en una línea */
+@media (max-width: 480px) {
     .navbar {
-        position: static;
-        flex-direction: column;
-        gap: 10px;
+        gap: 8px;
     }
 
-    .menu-links {
-        justify-content: center;
+    .logo {
+        gap: 8px;
+        font-size: 21px;
+    }
+
+    .logo::before {
+        width: 30px;
+        height: 30px;
+        background-size: 18px;
+    }
+
+    .navbar-acciones {
+        gap: 8px;
+    }
+
+    .navbar-entrar {
+        padding: 8px 13px;
+        font-size: 14px;
+    }
+
+    .menu-boton {
+        width: 42px;
+        height: 42px;
+        padding: 0 10px;
     }
 }

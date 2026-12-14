@@ -1,6 +1,6 @@
 package com.naturalnet.controller;
 
-import com.naturalnet.model.Producto;
+import com.naturalnet.entity.Producto;
 import com.naturalnet.service.ProductoService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

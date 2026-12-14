@@ -1,8 +1,12 @@
 package com.naturalnet.service;
 
-import com.naturalnet.model.Categoria;
-import com.naturalnet.model.GrupoProductos;
-import com.naturalnet.model.Producto;
+import com.naturalnet.dto.CategoriaResponse;
+import com.naturalnet.dto.GrupoProductos;
+import com.naturalnet.dto.ProductoRequest;
+import com.naturalnet.dto.ProductoResponse;
+import com.naturalnet.entity.Categoria;
+import com.naturalnet.entity.Producto;
+import com.naturalnet.exception.ResourceNotFoundException;
 import com.naturalnet.repository.CategoriaRepository;
 import com.naturalnet.repository.ProductoRepository;
 import org.springframework.data.domain.Sort;
@@ -110,30 +114,72 @@ public class ProductoService {
         return productoRepository.count();
     }
 
-    public Optional<Producto> buscarPorId(Long id) {
-        return productoRepository.findById(id);
+    // ---------- API: solo DTO, ninguna entidad sale hacia el controlador ----------
+
+    /** Lo mismo que listar(...), convertido a ProductoResponse para el JSON. */
+    public List<ProductoResponse> buscar(String buscar, String categoria) {
+        return listar(buscar, categoria).stream().map(ProductoResponse::desde).toList();
     }
 
-    public boolean existe(Long id) {
-        return id != null && productoRepository.existsById(id);
+    public ProductoResponse obtener(Long id) {
+        return ProductoResponse.desde(buscarEntidad(id));
+    }
+
+    public List<CategoriaResponse> categoriasResponse() {
+        return categorias().stream().map(CategoriaResponse::desde).toList();
+    }
+
+    // ---------- Administración: crear, editar y borrar con ProductoRequest ----------
+
+    /** Los datos actuales del producto para llenar el formulario de "Editar producto". */
+    public ProductoRequest paraEditar(Long id) {
+        return ProductoRequest.desde(buscarEntidad(id));
+    }
+
+    @Transactional // Una transacción de escritura abarca toda la operación.
+    public ProductoResponse crear(ProductoRequest request) {
+        Categoria categoria = buscarCategoria(request.getCategoriaId());
+        // Conversión DTO -> entidad. El id es null: MySQL lo genera.
+        Producto producto = new Producto(request.getNombre().trim(), request.getDescripcion().trim(),
+                request.getImagen().trim(), categoria);
+        return ProductoResponse.desde(productoRepository.save(producto));
     }
 
     @Transactional
-    public Producto guardar(Producto producto) {
-        return productoRepository.save(producto);
+    public ProductoResponse actualizar(Long id, ProductoRequest request) {
+        // Primero se revisa que exista: editar un id que no existe no crea otro producto.
+        Producto producto = buscarEntidad(id);
+        Categoria categoria = buscarCategoria(request.getCategoriaId());
+        producto.setNombre(request.getNombre().trim());
+        producto.setDescripcion(request.getDescripcion().trim());
+        producto.setImagen(request.getImagen().trim());
+        producto.setCategoria(categoria);
+        // La entidad ya está administrada: Hibernate guarda los cambios al terminar la transacción.
+        return ProductoResponse.desde(producto);
     }
 
     @Transactional
     public void borrar(Long id) {
-        productoRepository.deleteById(id);
+        productoRepository.delete(buscarEntidad(id));
+    }
+
+    private Producto buscarEntidad(Long id) {
+        return productoRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado"));
+    }
+
+    private Categoria buscarCategoria(Long id) {
+        return categoriaRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Categoría no encontrada"));
+    }
+
+    /** true si hay una categoría con ese id (para avisar en el formulario antes de guardar). */
+    public boolean existeCategoriaId(Long id) {
+        return id != null && categoriaRepository.existsById(id);
     }
 
     public List<Categoria> categorias() {
         return categoriaRepository.findAll(Sort.by("id"));
-    }
-
-    public Optional<Categoria> categoriaPorId(Long id) {
-        return id == null ? Optional.empty() : categoriaRepository.findById(id);
     }
 
     /** true si la clave es de una categoría que existe ("tes"); false si es null, vacía o no existe. */

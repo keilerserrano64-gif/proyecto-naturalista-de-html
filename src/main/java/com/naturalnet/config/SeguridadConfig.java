@@ -1,6 +1,6 @@
 package com.naturalnet.config;
 
-import com.naturalnet.model.Cuenta;
+import com.naturalnet.security.Cuenta;
 import com.naturalnet.service.CuentaService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -30,10 +31,12 @@ import java.util.UUID;
 /**
  * Quién puede entrar a cada página.
  * <ul>
- *     <li>Sin iniciar sesión solo se ven Entrar (/login) y Crear cuenta (/registro):
- *         cualquier otra página manda primero a Entrar.</li>
+ *     <li>Entrar (/login), Crear cuenta (/registro) y el botón de invitado (/invitado) siempre.</li>
+ *     <li>Inicio, Productos, Autor y Soporte: con cuenta o como invitado
+ *         (quien no eligió ninguna va primero a Entrar, ver EntradaConfig).</li>
+ *     <li>GET /api/... (solo lectura) y Swagger UI: libres, como la tienda pública del curso.</li>
  *     <li>/admin/... solo el personal (tabla personal).</li>
- *     <li>Lo demás, cualquier cuenta (cliente o personal).</li>
+ *     <li>Lo demás (Tu perfil, Ajustes): hace falta una cuenta.</li>
  * </ul>
  * La sesión queda abierta aunque se cierre la pestaña o el navegador: se guarda una
  * "ficha" en la tabla persistent_logins y la cookie dura un año. Solo se cierra
@@ -90,7 +93,11 @@ public class SeguridadConfig {
         recordar.setCookieName("naturalnet_sesion");
 
         http.authorizeHttpRequests(permisos -> permisos
-                        .requestMatchers("/login", "/registro", "/error").permitAll()
+                        .requestMatchers("/login", "/registro", "/invitado", "/error").permitAll()
+                        .requestMatchers(EntradaConfig.PAGINAS_DE_LA_TIENDA).permitAll()
+                        // API de solo lectura (catálogo y resumen de opiniones) y su documentación.
+                        .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 // Guarda la página que se pidió para volver a ella después de entrar,

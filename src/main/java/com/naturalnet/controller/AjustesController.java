@@ -1,7 +1,7 @@
 package com.naturalnet.controller;
 
-import com.naturalnet.model.CambioClaveForm;
-import com.naturalnet.model.Cuenta;
+import com.naturalnet.dto.CambioClaveRequest;
+import com.naturalnet.security.Cuenta;
 import com.naturalnet.service.CuentaService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -32,13 +32,13 @@ public class AjustesController {
 
     @GetMapping("/ajustes")
     public String ajustes(Model model) {
-        model.addAttribute("cambio", new CambioClaveForm());
+        model.addAttribute("cambio", new CambioClaveRequest());
         return "ajustes";
     }
 
     @PostMapping("/ajustes/clave")
     public String cambiarClave(@AuthenticationPrincipal Cuenta usuario,
-                               @Valid @ModelAttribute("cambio") CambioClaveForm form, BindingResult errores,
+                               @Valid @ModelAttribute("cambio") CambioClaveRequest form, BindingResult errores,
                                RedirectAttributes redirect) {
         if (form.getNueva() != null && !form.getNueva().equals(form.getRepetir())) {
             errores.rejectValue("repetir", "repetir", "Las claves no coinciden.");

@@ -1,9 +1,9 @@
 package com.naturalnet.service;
 
-import com.naturalnet.model.Cliente;
-import com.naturalnet.model.Cuenta;
-import com.naturalnet.model.CuentaForm;
-import com.naturalnet.model.Personal;
+import com.naturalnet.entity.Cliente;
+import com.naturalnet.security.Cuenta;
+import com.naturalnet.dto.RegistroRequest;
+import com.naturalnet.entity.Personal;
 import com.naturalnet.repository.ClienteRepository;
 import com.naturalnet.repository.PersonalRepository;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -91,7 +91,7 @@ public class CuentaService implements UserDetailsService {
      * Revisa lo que @Valid no puede: que las dos claves coincidan y que el correo no esté usado
      * (ni por un cliente ni por el personal). Los errores quedan en el formulario.
      */
-    public void validarNueva(CuentaForm form, BindingResult errores) {
+    public void validarNueva(RegistroRequest form, BindingResult errores) {
         if (form.getClave() != null && !form.getClave().equals(form.getRepetir())) {
             errores.rejectValue("repetir", "repetir", "Las claves no coinciden.");
         }
@@ -100,7 +100,7 @@ public class CuentaService implements UserDetailsService {
         }
     }
 
-    public void registrarCliente(CuentaForm form) {
+    public void registrarCliente(RegistroRequest form) {
         clienteRepository.save(new Cliente(form.getNombre(), normalizar(form.getCorreo()),
                 cifrador.encode(form.getClave())));
     }
