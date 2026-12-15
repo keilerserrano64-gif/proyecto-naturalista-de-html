@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto | Naturalnet</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/productos.css">
+    <script defer src="/js/comun.js"></script>
+    <script defer src="/js/menu.js"></script>
+    <script defer src="/js/carrito.js"></script>
+    <script defer src="/js/producto.js"></script>
+</head>
+<body data-acceso="tienda" data-pagina="producto">
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+        <div class="navbar-acciones">
+            <a data-ver="sin-cuenta" hidden class="navbar-entrar" href="/login.html">Iniciar sesión</a>
+            <a data-ver="no-admin" hidden class="navbar-carrito" href="/carrito.html" title="Carrito">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+                <span class="sr-solo">Carrito</span>
+                <span class="carrito-numero vacio">0</span>
+            </a>
+            <button type="button" class="menu-boton" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-principal">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu-links" id="menu-principal">
+            <a href="/">Inicio</a>
+            <a href="/productos.html">Productos</a>
+            <a href="/sobre-nosotros.html">Autor</a>
+            <a href="/contacto.html">Soporte</a>
+            <a href="/da-tu-opinion.html">Tu perfil</a>
+            <a data-ver="cliente" hidden href="/compras.html">Mis compras</a>
+            <a data-ver="admin" hidden href="/admin.html">Admin</a>
+            <a data-ver="con-cuenta" hidden href="/ajustes.html">Ajustes</a>
+        </div>
+    </nav>
+
+    <main class="contenedor" id="pagina-producto" hidden>
+        <nav class="migas" aria-label="Estás en">
+            <a href="/productos.html">Productos</a> ›
+            <a data-campo="categoria-enlace" href="/productos.html">Categoría</a> ›
+            <span data-campo="nombre" aria-current="page">Producto</span>
+        </nav>
+
+        <article class="detalle">
+            <img class="detalle-imagen" data-campo="imagen" src="" alt="">
+
+            <div class="detalle-info">
+                <span class="etiqueta-seccion" data-campo="categoria">Categoría</span>
+                <h1 data-campo="nombre">Producto</h1>
+                <p class="detalle-precio" data-campo="precio">$ 0</p>
+
+                <p class="detalle-existencias agotado" data-existencias="agotado" hidden>Agotado por ahora</p>
+                <p class="detalle-existencias quedan" data-existencias="quedan" hidden>¡Solo quedan 0!</p>
+                <p class="detalle-existencias disponible" data-existencias="disponible" hidden>Disponible</p>
+
+                <p class="detalle-descripcion" data-campo="descripcion">Descripción</p>
+
+                <!-- Clientes e invitados: cantidad, Agregar al carrito y Comprar ahora -->
+                <form class="form-agregar detalle-compra" action="/carrito/agregar" method="post" hidden>
+                    <input type="hidden" name="productoId" value="">
+                    <label for="cantidad">Cantidad</label>
+                    <input type="number" id="cantidad" name="cantidad" value="1" min="1" max="20" required>
+                    <div class="detalle-botones">
+                        <button type="submit" class="boton boton-agregar">Agregar al carrito</button>
+                        <button type="submit" class="boton boton-secundario" name="siguiente" value="compra">Comprar ahora</button>
+                    </div>
+                    <small data-ver="sin-cuenta" hidden>Para pagar te pediremos iniciar sesión o crear una cuenta.</small>
+                </form>
+
+                <!-- Personal: no compra; puede ir a editarlo -->
+                <div class="aviso detalle-personal" data-ver="admin" hidden>
+                    Entraste con una cuenta del <strong>personal</strong>, que no hace compras.
+                    Para comprar, entra con una cuenta de cliente (o crea una en «Crear cuenta»).
+                    <a data-campo="editar" href="/admin-productos.html">Editar este producto</a>
+                </div>
+
+                <a class="seguir" href="/productos.html">← Volver a los productos</a>
+            </div>
+        </article>
+
+        <section class="grupo relacionados" hidden>
+            <h2>También te puede interesar</h2>
+            <div class="productos-grid">
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>NATURALNET | TODOS ESTAMOS CONTIGO</p>
+    </footer>
+</body>
+</html>

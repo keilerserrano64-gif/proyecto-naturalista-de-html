@@ -2,7 +2,7 @@
 
 Página web de una tienda naturista: vitaminas, tés naturales, mieles y endulzantes.
 
-- **HTML y CSS** para lo visual (páginas en `static/`).
+- **HTML y CSS** para lo visual (carpeta `frontend/`).
 - **Java con Spring Boot** para la API REST, con inicio de sesión por **JWT** (sesiones 08 y 09 del curso).
 - **MySQL** como base de datos.
 - **JavaScript** en cada página: pide los datos a la API con el token y los muestra.
@@ -11,51 +11,66 @@ Página web de una tienda naturista: vitaminas, tés naturales, mieles y endulza
 
 - JDK 21 o más nuevo.
 - MySQL Server 8 (y MySQL Workbench para ver las tablas).
-- IntelliJ IDEA (o Maven 3.9+ si se ejecuta por consola).
+- IntelliJ IDEA (o Maven 3.9+ si se ejecuta por consola) para el **backend**.
+- VS Code con la extensión **Live Server** para el **frontend**.
 
 ## Cómo ejecutarlo
 
+Son dos aplicaciones, como en la sesión 09 del curso: el **backend** (API Spring Boot en
+`localhost:8081`) y el **frontend** (HTML, CSS y JS con Live Server en `127.0.0.1:5500`).
+
+### 1. Backend (carpeta `backend/`)
+
 1. Inicia MySQL. No hace falta crear la base: `naturalnet` se crea sola la primera vez.
-2. En la raíz del proyecto crea el archivo `local.properties` con tu contraseña de root:
+2. Dentro de `backend/` crea el archivo `local.properties` con tu contraseña de root:
 
    ```properties
    spring.datasource.password=TU_CLAVE
    ```
 
    Git ignora ese archivo, así que cada uno pone la suya y nunca se sube.
-3. Abre la carpeta en IntelliJ (si pregunta, elige **Load Maven project**) y ejecuta
-   `com.naturalnet.NaturalnetApplication`.
-   Por consola: `mvn spring-boot:run`.
-4. Cuando la consola diga `Started NaturalnetApplication`, entra a <http://localhost:8081>.
+3. En IntelliJ abre la carpeta `backend` (si pregunta, elige **Load Maven project**) y ejecuta
+   `com.naturalnet.NaturalnetApplication`. Por consola, dentro de `backend/`: `mvn spring-boot:run`.
+4. Espera a que la consola diga `Started NaturalnetApplication`. La API queda en <http://localhost:8081>
+   (Swagger en <http://localhost:8081/swagger-ui.html>).
 
 La primera vez, la carga inicial crea las 3 categorías y los 60 productos de
-`src/main/resources/datos/productos.txt`. Si ya hay productos, no vuelve a cargarlos.
+`backend/src/main/resources/datos/productos.txt`. Si ya hay productos, no vuelve a cargarlos.
 
-## Páginas
+### 2. Frontend (carpeta `frontend/`)
+
+1. En VS Code abre **la carpeta `frontend`** (no la raíz del proyecto).
+2. Clic derecho en `index.html` → **Open with Live Server**. Se abre <http://127.0.0.1:5500>.
+
+El frontend llama a la API en `API_BASE_URL` (`frontend/js/comun.js`). El backend solo acepta
+llamadas desde `http://127.0.0.1:5500` (CORS, `naturalnet.cors.origin`): ábrelo con `127.0.0.1`,
+no con `localhost`.
+
+## Páginas (frontend)
 
 | Ruta | Qué hace |
 |---|---|
-| `/` | Inicio, con productos destacados de cada categoría |
-| `/productos?buscar=&categoria=` | Catálogo con buscador y filtro por categoría |
-| `/productos/{id}` | Página de un producto: precio, existencias, cantidad, «Agregar al carrito» y «Comprar ahora» |
-| `/sobre-nosotros` | Página del autor |
-| `/contacto` | Formulario de soporte |
-| `/opiniones` | Tu perfil: opiniones con estrellas y promedio |
-| `/login`, `/registro`, `/invitado` | Entrar, crear cuenta de cliente o entrar como invitado |
-| `/ajustes` | Cambiar la clave y cerrar sesión |
-| `/carrito` | Carrito de compras (clientes e invitados) |
-| `/compra` | Finalizar compra: dirección, teléfono y forma de pago (hace falta cuenta de cliente) |
-| `/compras` | Mis compras: pedidos del cliente y su estado; cancelar si sigue pendiente |
-| `/admin` | Panel del personal (solo administradores) |
-| `/admin/productos` | Crear, editar y borrar productos (con precio y existencias) |
-| `/admin/ventas` | Ver todos los pedidos y cambiar su estado |
-| `/admin/mensajes` | Ver, marcar como leídos y borrar los mensajes de soporte |
-| `/admin/opiniones` | Borrar opiniones |
-| `/admin/personal` | Ver el personal (se agrega solo desde MySQL) |
+| `index.html` | Inicio, con productos destacados de cada categoría |
+| `productos.html?buscar=&categoria=` | Catálogo con buscador y filtro por categoría |
+| `producto.html?id=21` | Página de un producto: precio, existencias, cantidad, «Agregar al carrito» y «Comprar ahora» |
+| `sobre-nosotros.html` | Página del autor |
+| `contacto.html` | Formulario de soporte |
+| `da-tu-opinion.html` | Tu perfil: opiniones con estrellas y promedio |
+| `login.html`, `registro.html`, `login.html?invitado` | Entrar, crear cuenta de cliente o entrar como invitado |
+| `ajustes.html` | Cambiar la clave y cerrar sesión |
+| `carrito.html` | Carrito de compras (clientes e invitados) |
+| `compra.html` | Finalizar compra: dirección, teléfono y forma de pago (hace falta cuenta de cliente) |
+| `compras.html` | Mis compras: pedidos del cliente y su estado; cancelar si sigue pendiente |
+| `admin.html` | Panel del personal (solo administradores) |
+| `admin-productos.html`, `admin-producto-form.html?id=` | Crear, editar y borrar productos (con precio y existencias) |
+| `admin-ventas.html` | Ver todos los pedidos y cambiar su estado |
+| `admin-mensajes.html` | Ver, marcar como leídos y borrar los mensajes de soporte |
+| `admin-opiniones.html` | Borrar opiniones |
+| `admin-personal.html` | Ver el personal (se agrega solo desde MySQL) |
 
-Las páginas son HTML estático (`src/main/resources/static/`): cada una pide sus datos a la API
-con JavaScript, como el frontend de la sesión 09. `PaginasConfig` les da su dirección
-(`/productos` muestra `productos.html`).
+Cada página es HTML estático que pide sus datos a la API con JavaScript, como el frontend de la
+sesión 09. Quién puede ver cada página lo decide `comun.js` (`<body data-acceso="...">`); lo privado
+lo protege la API con el token.
 
 ## Inicio de sesión con JWT
 
@@ -108,11 +123,11 @@ Para probar lo protegido: haz login, copia el `accessToken` y pégalo en **Autho
 
 ## Ventas
 
-1. Al presionar la imagen o el nombre de un producto se abre su página (`/productos/{id}`), donde se
+1. Al presionar la imagen o el nombre de un producto se abre su página (`producto.html?id=21`), donde se
    elige la cantidad y se puede **Agregar al carrito** o **Comprar ahora** (agrega y va directo a pagar).
    En **Productos** (o en los destacados del inicio) cada producto muestra también su precio y el botón
    **Agregar al carrito**. Se agrega sin salir de la página y sube el número del carrito en el menú. Si quedan 5 o menos sale «Quedan N»; con 0, «Agotado» y sin botón.
-2. En **/carrito** se cambian cantidades o se quitan productos. El carrito vive en el navegador
+2. En el **carrito** se cambian cantidades o se quitan productos. El carrito vive en el navegador
    (`localStorage`, no en MySQL), así que el invitado también puede llenarlo y se conserva al
    iniciar sesión. Al pagar se mandan sus productos a `POST /api/ventas`; los precios los pone el servidor.
 3. **Finalizar compra** pide iniciar sesión como cliente, la dirección, el teléfono y cómo va a
@@ -121,7 +136,7 @@ Para probar lo protegido: haz login, copia el `accessToken` y pégalo en **Autho
    producto ya no alcanza, no se guarda nada y se avisa en el carrito. Los productos se bloquean
    mientras se compra (`SELECT ... FOR UPDATE`) para no vender dos veces la última unidad.
 5. El pedido empieza **Pendiente**. El personal lo pasa a **Enviada** o **Entregada** en
-   `/admin/ventas`. Si se **cancela** (el cliente solo puede mientras está pendiente), las unidades
+   `admin-ventas.html`. Si se **cancela** (el cliente solo puede mientras está pendiente), las unidades
    vuelven a las existencias y ya no se puede reabrir.
 
 El personal no compra: para ellos no aparece el carrito.
@@ -136,7 +151,8 @@ Los resultados cambian mientras escribes.
 ## Pruebas en Postman
 
 > La colección es de antes del JWT: las peticiones a páginas y de administración ya no sirven así
-> (ahora la administración es `POST/PUT/DELETE /api/productos` con `Authorization: Bearer <token>`).
+> (ahora la administración es `POST/PUT/DELETE /api/productos` con `Authorization: Bearer <token>`
+> y las páginas están en el frontend, no en el backend).
 
 La colección `postman/Naturalnet-Productos.postman_collection.json` prueba la parte de
 productos con 34 peticiones y 120 comprobaciones:
@@ -178,33 +194,39 @@ y se puede borrar.
 
 ## Estructura
 
-Ordenada por capas, como en el curso de Spring Boot:
-HTTP → `controller` → `service` → `repository` → MySQL.
+Separado en backend y frontend, como la sesión 09 del curso (`demo/` y `frontend/`).
+El backend va por capas: HTTP → `controller` → `service` → `repository` → MySQL.
 
 ```
-src/main/java/com/naturalnet/
-    NaturalnetApplication.java   Arranca el proyecto
-    controller/                  API REST (@RestController): login, cuenta, catálogo, compras y administración
-    service/                     Reglas y transacciones (buscador, CRUD, cuentas, carrito y ventas)
-    repository/                  Acceso a datos con Spring Data JPA
-    entity/                      Entidades JPA (una por tabla)
-    dto/                         Datos de entrada (...Request) y de salida (...Response)
-    exception/                   Excepciones y manejador global (ProblemDetail)
-    security/                    Cuenta (correo, clave y rol), errores 401/403 y cifrado de claves del personal
-    config/                      Seguridad con JWT, direcciones de las páginas, OpenAPI y carga inicial
-src/main/resources/
-    application.properties       Configuración (MySQL, JWT, CORS, springdoc)
-    static/*.html                Páginas HTML
-    static/js/comun.js           Token en localStorage, api() con Bearer, menú según la cuenta y carrito
-    static/css, static/js, static/img
-    datos/productos.txt          Productos de la carga inicial (con su precio)
-src/test/java/                   Pruebas automáticas (JUnit, Mockito y MockMvc)
+backend/                         API REST con Spring Boot (se abre en IntelliJ)
+    pom.xml
+    local.properties             Tu contraseña de MySQL (no se sube)
+    src/main/java/com/naturalnet/
+        NaturalnetApplication.java   Arranca el proyecto
+        controller/                  API REST (@RestController): login, cuenta, catálogo, compras y administración
+        service/                     Reglas y transacciones (buscador, CRUD, cuentas, JWT y ventas)
+        repository/                  Acceso a datos con Spring Data JPA
+        entity/                      Entidades JPA (una por tabla)
+        dto/                         Datos de entrada (...Request) y de salida (...Response)
+        exception/                   Excepciones y manejador global (ProblemDetail)
+        security/                    Cuenta (correo, clave y rol), errores 401/403 y cifrado de claves del personal
+        config/                      Seguridad con JWT y CORS, OpenAPI y carga inicial
+    src/main/resources/
+        application.properties       Configuración (MySQL, JWT, CORS, springdoc)
+        datos/productos.txt          Productos de la carga inicial (con su precio)
+    src/test/java/                   Pruebas automáticas (JUnit, Mockito y MockMvc)
+frontend/                        Páginas (se abre con Live Server en VS Code)
+    *.html                       Una página por archivo
+    css/                         Estilos
+    js/comun.js                  API_BASE_URL, token en localStorage, api() con Bearer, menú y carrito
+    js/                          El JavaScript de cada página
+    img/                         Imágenes (productos, íconos, autor)
 database/                        schema.sql, data.sql y diagrama de la base de datos
 postman/                         Colección de pruebas para Postman
 ```
 
-Las pruebas se corren con `mvn test` (no necesitan MySQL). `SecurityFlowTest` prueba el login,
-el token (vencido, alterado o de otro emisor), los `401`/`403` por rol y CORS, como en el curso.
+Las pruebas se corren con `mvn test` dentro de `backend/` (no necesitan MySQL). `SecurityFlowTest`
+prueba el login, el token (vencido, alterado o de otro emisor), los `401`/`403` por rol y CORS, como en el curso.
 
 ## Equipo
 

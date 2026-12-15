@@ -1,19 +1,50 @@
-# Clases compiladas de Java
+# ============================================================
+# Naturalnet: lo que NO se sube a GitHub
+# (basado en el .gitignore del curso de Spring Boot)
+# ============================================================
+
+# Compilación de Java / Maven
+target/
 out/
+bin/
 *.class
 
-# Datos que se generan al usar la página (mensajes y opiniones de prueba)
-data/mensajes.txt
-data/opiniones.txt
-
-# Configuración de IntelliJ
+# IntelliJ IDEA, Eclipse/STS, VS Code y NetBeans
 .idea/
 *.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+nbproject/private/
 
-# Compilación con Maven y base de datos local de H2
-target/
-data/naturalnet.mv.db
-data/naturalnet.trace.db
+# Logs y archivos del sistema
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secretos y datos locales (contraseña de MySQL, claves...)
 local.properties
-data/admin.clave
-data/admin.firma
+.env
+.env.*
+!.env.example
+application-local.*
+application-secret*
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Bases de datos locales de H2 (del servidor viejo)
+*.mv.db
+*.trace.db
+
+# Dependencias de Node (si alguien instala herramientas del frontend)
+node_modules/

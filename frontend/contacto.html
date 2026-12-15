@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/contacto.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <script defer src="/js/comun.js"></script>
+    <script defer src="/js/menu.js"></script>
+    <script defer src="/js/contacto.js"></script>
+</head>
+
+<body data-acceso="tienda" data-pagina="contacto">
+    <nav class="navbar">
+        <div class="logo">Naturalnet</div>
+        <div class="navbar-acciones">
+            <a data-ver="sin-cuenta" hidden class="navbar-entrar" href="/login.html">Iniciar sesión</a>
+            <a data-ver="no-admin" hidden class="navbar-carrito" href="/carrito.html" title="Carrito">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+                <span class="sr-solo">Carrito</span>
+                <span class="carrito-numero vacio">0</span>
+            </a>
+            <button type="button" class="menu-boton" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-principal">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu-links" id="menu-principal">
+            <a href="/">Inicio</a>
+            <a href="/productos.html">Productos</a>
+            <a href="/sobre-nosotros.html">Autor</a>
+            <a href="/contacto.html">Soporte</a>
+            <a href="/da-tu-opinion.html">Tu perfil</a>
+            <a data-ver="cliente" hidden href="/compras.html">Mis compras</a>
+            <a data-ver="admin" hidden href="/admin.html">Admin</a>
+            <a data-ver="con-cuenta" hidden href="/ajustes.html">Ajustes</a>
+        </div>
+    </nav>
+
+    <main class="soporte">
+        <h1>Centro de Soporte</h1>
+
+        <p>Si tienes alguna duda o problema, contáctanos.</p>
+
+        <h2>Información de contacto</h2>
+
+        <p>Correo: keilerserrano64@gmail.com</p>
+        <p>Horario: Lunes a Viernes de 7:00 AM a 8:00 PM</p>
+
+        <h2>Formulario de contacto</h2>
+
+        <p class="aviso exito" role="status" data-aviso="exito" hidden></p>
+
+        <form class="formulario" action="/contacto" method="post" novalidate>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre"
+                   autocomplete="name" minlength="3" maxlength="80" required aria-describedby="error-nombre">
+            <span class="error" id="error-nombre" aria-live="polite"></span>
+
+            <label for="correo">Correo:</label>
+            <input type="email" id="correo" name="correo"
+                   autocomplete="email" maxlength="120" required aria-describedby="error-correo">
+            <span class="error" id="error-correo" aria-live="polite"></span>
+
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="mensaje" rows="5"
+                      minlength="10" maxlength="500" required aria-describedby="error-mensaje contador-mensaje"></textarea>
+            <span class="error" id="error-mensaje" aria-live="polite"></span>
+            <small>Entre 10 y 500 caracteres.</small>
+            <small id="contador-mensaje">0 / 500</small>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </main>
+
+    <hr>
+
+    <footer class="pie">
+        <p>&copy; 2026 NATURALNET | TODOS ESTAMOS CONTIGO</p>
+    </footer>
+</body>
+
+</html>
