@@ -43,7 +43,8 @@ La primera vez, la carga inicial crea las 3 categorías y los 60 productos de
 2. Clic derecho en `index.html` → **Open with Live Server**. Se abre <http://127.0.0.1:5500>.
 
 El frontend llama a la API en `API_BASE_URL` (`frontend/js/comun.js`). El backend solo acepta
-llamadas desde `http://127.0.0.1:5500` (CORS, `naturalnet.cors.origin`): ábrelo con `127.0.0.1`,
+llamadas desde `http://127.0.0.1:5500` (Live Server) y `http://localhost:63342` (el botón de
+navegador de IntelliJ) por CORS (`naturalnet.cors.origin`). Con Live Server ábrelo con `127.0.0.1`,
 no con `localhost`.
 
 ## Páginas (frontend)

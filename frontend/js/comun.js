@@ -62,7 +62,7 @@
             sessionStorage.setItem(SIGUIENTE_KEY, location.pathname + location.search);
         }
         if (mensaje) avisar(tipo, mensaje);
-        location.replace("/login.html");
+        location.replace("login.html");
     }
 
     // ---------- API ----------
@@ -266,9 +266,9 @@
         const articulo = el("article", "producto");
 
         const enlace = el("a", "producto-enlace");
-        enlace.href = "/producto.html?id=" + producto.id;
+        enlace.href = "producto.html?id=" + producto.id;
         const imagen = el("img");
-        imagen.src = "/img/productos/" + encodeURIComponent(producto.imagen);
+        imagen.src = "img/productos/" + encodeURIComponent(producto.imagen);
         imagen.alt = producto.nombre;
         imagen.loading = "lazy";
         enlace.append(imagen, el("h3", null, producto.nombre));
@@ -298,7 +298,7 @@
             articulo.append(form);
         } else {
             const detalle = el("a", "boton boton-secundario boton-agregar ver-detalle", "Ver detalle");
-            detalle.href = "/producto.html?id=" + producto.id;
+            detalle.href = "producto.html?id=" + producto.id;
             articulo.append(detalle);
         }
         return articulo;
@@ -320,7 +320,7 @@
 
     function pedirCuenta() {
         sessionStorage.setItem(SIGUIENTE_KEY, location.pathname + location.search);
-        ir("/login.html");
+        ir("login.html");
     }
 
     // Devuelve false si la página manda a otra.
@@ -331,15 +331,15 @@
         if (new URLSearchParams(location.search).has("invitado")) {
             // "Entrar como invitado": ver la tienda sin cuenta.
             localStorage.setItem(INVITADO_KEY, "si");
-            ir("/");
+            ir("index.html");
             return false;
         }
         if (acceso === "entrada" && usuario) {
-            ir(pagina === "registro" ? "/ajustes.html" : usuario.admin ? "/admin.html" : "/");
+            ir(pagina === "registro" ? "ajustes.html" : usuario.admin ? "admin.html" : "index.html");
             return false;
         }
         if (acceso === "tienda" && !usuario && !invitado) {
-            ir("/login.html");
+            ir("login.html");
             return false;
         }
         if ((acceso === "cuenta" || acceso === "cliente" || acceso === "admin") && !usuario) {
@@ -348,15 +348,15 @@
         }
         if (acceso === "cliente" && usuario.admin) {
             if (pagina === "compras") {
-                ir("/admin-ventas.html");
+                ir("admin-ventas.html");
             } else {
                 avisar("error", "Las compras se hacen con una cuenta de cliente: el personal no compra.");
-                ir("/carrito.html");
+                ir("carrito.html");
             }
             return false;
         }
         if (acceso === "admin" && !usuario.admin) {
-            ir("/sin-permiso.html");
+            ir("sin-permiso.html");
             return false;
         }
         return true;

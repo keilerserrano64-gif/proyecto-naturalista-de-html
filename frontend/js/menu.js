@@ -16,11 +16,12 @@
 
     // Marca en verde la página en la que estás (si la plantilla no la marcó ya).
     if (!menu.querySelector("a.activo")) {
-        // La página de un producto marca "Productos"; /index.html es el Inicio.
-        const actual = { "/producto.html": "/productos.html", "/index.html": "/" }[location.pathname] || location.pathname;
+        // Se compara solo el nombre del archivo, así funciona en Live Server y en IntelliJ.
+        // La página de un producto marca "Productos".
+        const archivo = (ruta) => ruta.split("/").pop() || "index.html";
+        const actual = { "producto.html": "productos.html" }[archivo(location.pathname)] || archivo(location.pathname);
         for (const enlace of menu.querySelectorAll("a")) {
-            const ruta = new URL(enlace.href).pathname;
-            if (ruta === actual || (ruta !== "/" && actual.startsWith(ruta + "/"))) {
+            if (archivo(new URL(enlace.href).pathname) === actual) {
                 enlace.classList.add("activo");
                 break;
             }

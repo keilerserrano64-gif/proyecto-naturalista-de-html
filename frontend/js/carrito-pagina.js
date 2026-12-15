@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const li = nn.el('li', 'carrito-linea' + (faltan ? ' sin-unidades' : ''));
 
         const imagen = nn.el('img');
-        imagen.src = '/img/productos/' + encodeURIComponent(producto.imagen);
+        imagen.src = 'img/productos/' + encodeURIComponent(producto.imagen);
         imagen.alt = producto.nombre;
 
         const datos = nn.el('div', 'carrito-producto');

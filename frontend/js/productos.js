@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const campoBuscar = formulario.elements.buscar;
     const campoCategoria = formulario.elements.categoria;
-    const urlCatalogo = '/productos.html';
+    const urlCatalogo = 'productos.html';
 
     // Las categorías llenan el <select>, en orden: clave -> nombre visible.
     let categorias = [];

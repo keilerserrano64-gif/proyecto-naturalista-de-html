@@ -43,7 +43,8 @@ import java.util.List;
  *     <li>POST /api/auth/login revisa correo y clave (tablas personal y cliente) y devuelve un JWT.</li>
  *     <li>Cada petición protegida manda el token en el encabezado Authorization: Bearer ...</li>
  *     <li>No hay sesión ni cookies (STATELESS): el token lo guarda el frontend en localStorage.</li>
- *     <li>El frontend (carpeta frontend/, con Live Server en 127.0.0.1:5500) llama a esta API por CORS.</li>
+ *     <li>El frontend (carpeta frontend/, con Live Server en 127.0.0.1:5500 o el navegador de IntelliJ
+ *         en localhost:63342) llama a esta API por CORS.</li>
  *     <li>Roles: ADMIN (personal) y CLIENTE.</li>
  * </ul>
  */
@@ -99,7 +100,8 @@ public class SecurityConfig {
     @Bean
     public UrlBasedCorsConfigurationSource corsSource(@Value("${naturalnet.cors.origin}") String origin) {
         CorsConfiguration policy = new CorsConfiguration();
-        policy.setAllowedOrigins(List.of(origin));
+        // Uno o varios orígenes separados por coma (Live Server y el servidor de IntelliJ).
+        policy.setAllowedOrigins(List.of(origin.split("\\s*,\\s*")));
         policy.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
         policy.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         policy.setExposedHeaders(List.of("Location"));

@@ -295,7 +295,7 @@
                     }
                 });
                 nn.avisar("exito", "Gracias por tu opinión");
-                history.replaceState(null, "", "/da-tu-opinion.html#opinar");
+                history.replaceState(null, "", "da-tu-opinion.html#opinar");
                 location.reload();
             } catch (error) {
                 boton.disabled = false;

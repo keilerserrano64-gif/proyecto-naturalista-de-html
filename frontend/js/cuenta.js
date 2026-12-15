@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 sessionStorage.removeItem(nn.SIGUIENTE_KEY);
                 const esAdmin = yo.roles.includes('ADMIN');
                 location.replace(siguiente && siguiente.startsWith('/') && !siguiente.startsWith('//')
-                    ? siguiente : esAdmin ? '/admin.html' : '/');
+                    ? siguiente : esAdmin ? 'admin.html' : 'index.html');
             } catch (error) {
                 boton.disabled = false;
                 form.elements.clave.value = '';
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 nn.avisar('exito', 'Cuenta creada. Ya puedes entrar con tu correo y tu clave.');
                 sessionStorage.setItem('naturalnet.correo', cuenta.correo);
-                location.href = '/login.html';
+                location.href = 'login.html';
             } catch (error) {
                 boton.disabled = false;
                 form.elements.clave.value = '';

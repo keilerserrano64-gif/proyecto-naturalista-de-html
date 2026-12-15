@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
             for (const p of productos) {
                 const fila = el('tr');
                 const imagen = el('img', 'miniatura');
-                imagen.src = '/img/productos/' + encodeURIComponent(p.imagen);
+                imagen.src = 'img/productos/' + encodeURIComponent(p.imagen);
                 imagen.alt = p.nombre;
                 imagen.loading = 'lazy';
                 const tdImagen = el('td');
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const agotado = p.existencias <= 0;
 
                 const editar = el('a', 'boton boton-chico', 'Editar');
-                editar.href = '/admin-producto-form.html?id=' + p.id;
+                editar.href = 'admin-producto-form.html?id=' + p.id;
                 const borrar = formulario('/admin/productos/' + p.id + '/borrar',
                     boton('Borrar', 'boton boton-chico boton-peligro', '¿Seguro que quieres borrar?'));
                 alEnviar(borrar, async () => {
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     p = await api('/api/productos/' + id, { publico: true });
                 } catch (error) {
                     nn.avisar('error', 'Ese producto no existe.');
-                    location.replace('/admin-productos.html');
+                    location.replace('admin-productos.html');
                     return;
                 }
                 form.elements.nombre.value = p.nombre;
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 form.elements.existencias.value = p.existencias;
                 form.elements.imagen.value = p.imagen;
                 form.elements.descripcion.value = p.descripcion;
-                vista.src = '/img/productos/' + encodeURIComponent(p.imagen);
+                vista.src = 'img/productos/' + encodeURIComponent(p.imagen);
                 vista.hidden = !p.imagen;
             }
             form.hidden = false;
@@ -203,12 +203,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     });
                     nn.avisar('exito', 'Producto guardado');
-                    location.href = '/admin-productos.html';
+                    location.href = 'admin-productos.html';
                 } catch (error) {
                     if (error.status === 401) return;
                     if (error.status === 400 && nn.mostrarErrores(form, error.problema)) return;
                     nn.avisar('error', error.status === 404 ? 'Ese producto ya no existe.' : error.message);
-                    location.href = '/admin-productos.html';
+                    location.href = 'admin-productos.html';
                 }
             });
         },

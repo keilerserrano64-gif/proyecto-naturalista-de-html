@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function alCarrito(texto) {
         nn.avisar('error', texto);
-        location.replace('/carrito.html');
+        location.replace('carrito.html');
     }
 
     let productos;
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             nn.carrito.vaciar();
             nn.avisar('exito', '¡Gracias por tu compra! Tu pedido #' + venta.id + ' quedó registrado.');
             sessionStorage.setItem('naturalnet.pedidoNuevo', String(venta.id));
-            location.href = '/compras.html';
+            location.href = 'compras.html';
         } catch (error) {
             boton.disabled = false;
             if (error.status === 400 && nn.mostrarErrores(form, error.problema)) {

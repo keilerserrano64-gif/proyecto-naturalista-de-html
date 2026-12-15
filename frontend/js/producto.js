@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function noExiste() {
         nn.avisar('error', 'Ese producto no existe.');
-        location.replace('/productos.html');
+        location.replace('productos.html');
     }
     if (!id) {
         noExiste();
@@ -44,13 +44,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     poner('descripcion', producto.descripcion);
     campos('categoria-enlace').forEach(a => {
         a.textContent = categoria.nombre;
-        a.href = '/productos.html?categoria=' + encodeURIComponent(categoria.clave);
+        a.href = 'productos.html?categoria=' + encodeURIComponent(categoria.clave);
     });
     campos('imagen').forEach(img => {
-        img.src = '/img/productos/' + encodeURIComponent(producto.imagen);
+        img.src = 'img/productos/' + encodeURIComponent(producto.imagen);
         img.alt = producto.nombre;
     });
-    campos('editar').forEach(a => { a.href = '/admin-producto-form.html?id=' + producto.id; });
+    campos('editar').forEach(a => { a.href = 'admin-producto-form.html?id=' + producto.id; });
 
     const agotado = producto.existencias <= 0;
     const existencias = pagina.querySelector.bind(pagina);

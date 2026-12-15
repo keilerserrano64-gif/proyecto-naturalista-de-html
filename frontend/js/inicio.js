@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const grupo = nn.el('div', 'grupo');
             const titulo = nn.el('h3');
             const ver = nn.el('a', 'ver-categoria', 'Ver todos');
-            ver.href = '/productos.html?categoria=' + encodeURIComponent(categoria.clave);
+            ver.href = 'productos.html?categoria=' + encodeURIComponent(categoria.clave);
             titulo.append(nn.el('span', null, categoria.nombre), ' ', ver);
 
             const fila = nn.el('div', 'productos-grid');

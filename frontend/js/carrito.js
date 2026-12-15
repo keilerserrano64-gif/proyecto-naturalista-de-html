@@ -59,7 +59,7 @@ document.addEventListener('submit', async evento => {
         if (comprarAhora) {
             // Agrega y va a Finalizar compra (sin cuenta, primero pide entrar).
             if (resultado.ok || window.naturalnet.carrito.cantidadDe(productoId) > 0) {
-                location.href = '/compra.html';
+                location.href = 'compra.html';
                 return;
             }
             mostrarMensaje(resultado.mensaje, true);
