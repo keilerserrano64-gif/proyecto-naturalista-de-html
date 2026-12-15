@@ -104,7 +104,8 @@ válido, `403` sin el rol, `404` si no existe y `409` si choca con los datos (po
 | `POST /api/auth/login` | Todos | Devuelve el JWT |
 | `POST /api/auth/registro` | Todos | Crea una cuenta de cliente (`201`) |
 | `GET /api/auth/me` | Con token | Correo y roles del token |
-| `GET /api/cuenta`, `PUT /api/cuenta/clave` | Con token | Mis datos; cambiar la clave |
+| `GET /api/cuenta`, `PUT /api/cuenta/clave` | Con token | Mis datos (con la foto); cambiar la clave |
+| `PUT /api/cuenta/foto`, `DELETE /api/cuenta/foto` | Con token | Cambiar o quitar la foto de perfil (data URL de 256×256) |
 | `GET /api/productos?buscar=&categoria=` | Todos | Lista de productos (la usa la búsqueda en vivo) |
 | `GET /api/productos/{id}`, `/{id}/relacionados` | Todos | Un producto; otros de su categoría |
 | `POST /api/productos`, `PUT` y `DELETE /api/productos/{id}` | ADMIN | Crear (`201`), editar y borrar (`204`) |

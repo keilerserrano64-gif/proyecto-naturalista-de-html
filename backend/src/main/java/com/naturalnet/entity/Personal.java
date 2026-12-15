@@ -38,6 +38,10 @@ public class Personal {
     @Column(nullable = false, columnDefinition = "DATE NOT NULL DEFAULT (CURRENT_DATE)")
     private LocalDate fechaAlta;
 
+    /** Foto de perfil como data URL (data:image/jpeg;base64,...), ya reducida a 256×256 por la página. Null = sin foto. */
+    @Column(columnDefinition = "MEDIUMTEXT")
+    private String foto;
+
     protected Personal() {
     }
 
@@ -63,5 +67,13 @@ public class Personal {
 
     public LocalDate getFechaAlta() {
         return fechaAlta;
+    }
+
+    public String getFoto() {
+        return foto;
+    }
+
+    public void setFoto(String foto) {
+        this.foto = foto;
     }
 }

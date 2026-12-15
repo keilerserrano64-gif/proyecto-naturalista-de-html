@@ -3,6 +3,7 @@ package com.naturalnet.security;
 import com.naturalnet.config.SecurityConfig;
 import com.naturalnet.controller.AdminApiController;
 import com.naturalnet.controller.AuthController;
+import com.naturalnet.controller.CuentaApiController;
 import com.naturalnet.controller.ProductoApiController;
 import com.naturalnet.controller.VentaApiController;
 import com.naturalnet.dto.VentaResponse;
@@ -76,7 +77,7 @@ class SecurityFlowTest {
     @Configuration
     @EnableWebMvc
     @org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
-    @Import({SecurityConfig.class, SecurityProblemHandlers.class, AuthController.class, AuthService.class,
+    @Import({SecurityConfig.class, SecurityProblemHandlers.class, AuthController.class, CuentaApiController.class, AuthService.class,
             JwtService.class, ProductoApiController.class, VentaApiController.class, AdminApiController.class,
             GlobalExceptionHandler.class})
     static class Config {
@@ -185,6 +186,23 @@ class SecurityFlowTest {
                 .andExpect(status().isForbidden());
         mvc.perform(get("/api/ventas/mias").header("Authorization", admin)).andExpect(status().isForbidden());
         verifyNoInteractions(productos, ventas);
+    }
+
+    @Test
+    void laFotoDePerfilEsDeLaCuentaDelToken() throws Exception {
+        String foto = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
+        mvc.perform(put("/api/cuenta/foto").contentType("application/json").content("{\"foto\":\"" + foto + "\"}"))
+                .andExpect(status().isUnauthorized());
+        String cliente = login("ana@example.com");
+        mvc.perform(put("/api/cuenta/foto").header("Authorization", cliente).contentType("application/json")
+                        .content("{\"foto\":\"data:text/html;base64,PHNjcmlwdD4=\"}"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors.foto").isArray());
+        mvc.perform(put("/api/cuenta/foto").header("Authorization", cliente).contentType("application/json")
+                        .content("{\"foto\":\"" + foto + "\"}"))
+                .andExpect(status().isNoContent());
+        mvc.perform(delete("/api/cuenta/foto").header("Authorization", cliente)).andExpect(status().isNoContent());
+        verify(cuentas).cambiarFoto("ana@example.com", foto);
+        verify(cuentas).cambiarFoto("ana@example.com", null);
     }
 
     @Test

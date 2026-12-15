@@ -47,8 +47,15 @@
             <div class="header"></div>
 
             <div class="perfil">
-                <img src="img/iconos/perfil.jpeg" alt="Foto de perfil">
+                <!-- Al presionar la foto se elige otra imagen (js/opiniones.js la reduce y la guarda con la API) -->
+                <label class="perfil-foto" title="Cambiar foto de perfil">
+                    <img src="img/iconos/sin-foto.svg" alt="Foto de perfil" data-foto-perfil>
+                    <span class="perfil-camara" aria-hidden="true">📷</span>
+                    <input type="file" accept="image/jpeg,image/png,image/webp" data-elegir-foto hidden>
+                </label>
             </div>
+            <p class="perfil-foto-aviso" role="status" data-foto-aviso hidden></p>
+            <p class="perfil-foto-quitar" hidden><button type="button" data-quitar-foto>Quitar foto</button></p>
 
             <div class="info">
                 <h1 data-campo="nombre"></h1>

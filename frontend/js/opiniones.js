@@ -241,8 +241,108 @@
             }
             const campoNombre = document.querySelector('#opinar input[name="nombre"]');
             if (campoNombre && !campoNombre.value) campoNombre.value = cuenta.nombre;
+            ponerFoto(cuenta.foto);
         } catch (error) {
             // 401: comun.js ya manda a Entrar.
+        }
+    }
+
+    // ---------- Foto de perfil ----------
+
+    const SIN_FOTO = "img/iconos/sin-foto.svg";
+    const LADO_FOTO = 256;                       // la foto se guarda cuadrada de 256×256
+    const MAXIMO_ARCHIVO = 15 * 1024 * 1024;     // fotos del celular de hasta 15 MB
+
+    // Muestra la foto de la cuenta o la silueta gris si no tiene.
+    function ponerFoto(foto) {
+        const imagen = document.querySelector("[data-foto-perfil]");
+        if (imagen) imagen.src = foto || SIN_FOTO;
+        const quitar = document.querySelector(".perfil-foto-quitar");
+        if (quitar) quitar.hidden = !foto;
+    }
+
+    function avisoFoto(tipo, texto) {
+        const caja = document.querySelector("[data-foto-aviso]");
+        if (!caja) return;
+        caja.textContent = texto || "";
+        caja.classList.toggle("error", tipo === "error");
+        caja.hidden = !texto;
+    }
+
+    // Recorta la imagen al centro (cuadrada) y la reduce a 256×256 en JPG: pesa unos pocos KB.
+    function reducirFoto(archivo) {
+        return new Promise((resolver, rechazar) => {
+            const url = URL.createObjectURL(archivo);
+            const imagen = new Image();
+            imagen.onload = () => {
+                const lado = Math.min(imagen.naturalWidth, imagen.naturalHeight);
+                const lienzo = document.createElement("canvas");
+                lienzo.width = LADO_FOTO;
+                lienzo.height = LADO_FOTO;
+                const dibujo = lienzo.getContext("2d");
+                dibujo.fillStyle = "#ffffff";            // fondo blanco para PNG transparentes
+                dibujo.fillRect(0, 0, LADO_FOTO, LADO_FOTO);
+                dibujo.drawImage(imagen, (imagen.naturalWidth - lado) / 2, (imagen.naturalHeight - lado) / 2,
+                    lado, lado, 0, 0, LADO_FOTO, LADO_FOTO);
+                URL.revokeObjectURL(url);
+                resolver(lienzo.toDataURL("image/jpeg", 0.85));
+            };
+            imagen.onerror = () => {
+                URL.revokeObjectURL(url);
+                rechazar(new Error("No se pudo leer esa imagen. Prueba con otra foto JPG o PNG."));
+            };
+            imagen.src = url;
+        });
+    }
+
+    // Al presionar la foto se abre el selector de archivos (es un <label> con un <input type="file">).
+    function cambiarFotoConLaApi() {
+        const nn = window.naturalnet;
+        const entrada = document.querySelector("[data-elegir-foto]");
+        const marco = document.querySelector(".perfil-foto");
+        if (!entrada || !marco) return;
+
+        entrada.addEventListener("change", async () => {
+            const archivo = entrada.files && entrada.files[0];
+            entrada.value = "";                      // así se puede volver a elegir la misma foto
+            if (!archivo) return;
+            if (!/^image\/(jpeg|png|webp)$/.test(archivo.type)) {
+                avisoFoto("error", "Elige una imagen JPG, PNG o WebP.");
+                return;
+            }
+            if (archivo.size > MAXIMO_ARCHIVO) {
+                avisoFoto("error", "La imagen pesa más de 15 MB. Elige una más liviana.");
+                return;
+            }
+            marco.classList.add("cargando");
+            avisoFoto("exito", "Guardando tu foto...");
+            try {
+                const foto = await reducirFoto(archivo);
+                await nn.api("/api/cuenta/foto", { method: "PUT", body: { foto } });
+                ponerFoto(foto);
+                avisoFoto("exito", "Foto de perfil actualizada.");
+            } catch (error) {
+                const errores = error.problema && error.problema.errors;
+                if (error.status !== 401) avisoFoto("error", (errores && errores.foto && errores.foto[0]) || error.message);
+            } finally {
+                marco.classList.remove("cargando");
+            }
+        });
+
+        const quitar = document.querySelector("[data-quitar-foto]");
+        if (quitar) {
+            quitar.addEventListener("click", async () => {
+                quitar.disabled = true;
+                try {
+                    await nn.api("/api/cuenta/foto", { method: "DELETE" });
+                    ponerFoto(null);
+                    avisoFoto("exito", "Quitaste tu foto de perfil.");
+                } catch (error) {
+                    if (error.status !== 401) avisoFoto("error", error.message);
+                } finally {
+                    quitar.disabled = false;
+                }
+            });
         }
     }
 
@@ -312,6 +412,7 @@
         inicializarOpiniones();
         actualizarResumen();
         pintarPerfil();
+        cambiarFotoConLaApi();
         pintarOpiniones();
         publicarConLaApi();
     }

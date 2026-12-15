@@ -105,14 +105,36 @@ public class CuentaService implements UserDetailsService {
         }
         Cliente cliente = clienteRepository.save(new Cliente(form.getNombre().strip(), normalizar(form.getCorreo()),
                 cifrador.encode(form.getClave())));
-        return new CuentaResponse(cliente.getNombre(), cliente.getCorreo(), "CLIENTE", cliente.getFechaRegistro());
+        return new CuentaResponse(cliente.getNombre(), cliente.getCorreo(), "CLIENTE", cliente.getFechaRegistro(), null);
     }
 
     /** Los datos de la cuenta del token (el "sub" del JWT es el correo). */
     @Transactional
     public CuentaResponse datos(String correo) {
         Cuenta cuenta = loadUserByUsername(correo);
-        return new CuentaResponse(cuenta.getNombre(), cuenta.getCorreo(), cuenta.getTipo().name(), cuenta.getDesde());
+        String buscado = normalizar(correo);
+        String foto = personalRepository.findByCorreo(buscado).map(Personal::getFoto)
+                .or(() -> clienteRepository.findByCorreo(buscado).map(Cliente::getFoto))
+                .orElse(null);
+        return new CuentaResponse(cuenta.getNombre(), cuenta.getCorreo(), cuenta.getTipo().name(), cuenta.getDesde(), foto);
+    }
+
+    /**
+     * Cambia (o quita, con null) la foto de perfil de la cuenta del token.
+     *
+     * @throws UsernameNotFoundException si la cuenta ya no existe
+     */
+    @Transactional
+    public void cambiarFoto(String correo, String foto) {
+        String buscado = normalizar(correo);
+        Personal personal = personalRepository.findByCorreo(buscado).orElse(null);
+        if (personal != null) {
+            personal.setFoto(foto);
+            return;
+        }
+        Cliente cliente = clienteRepository.findByCorreo(buscado)
+                .orElseThrow(() -> new UsernameNotFoundException("No hay una cuenta con ese correo."));
+        cliente.setFoto(foto);
     }
 
     public List<PersonalResponse> listarPersonal() {

@@ -129,7 +129,8 @@ public class SecurityConfig {
                         // Cuenta
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me", "/api/cuenta").authenticated()
-                        .requestMatchers(HttpMethod.PUT, "/api/cuenta/clave").authenticated()
+                        .requestMatchers(HttpMethod.PUT, "/api/cuenta/clave", "/api/cuenta/foto").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, "/api/cuenta/foto").authenticated()
                         // Tienda pública: catálogo, opiniones y soporte
                         .requestMatchers(HttpMethod.GET, "/api/productos", "/api/productos/**", "/api/categorias", "/api/categorias/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/opiniones", "/api/opiniones/resumen").permitAll()

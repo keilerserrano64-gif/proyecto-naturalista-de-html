@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS personal (
     correo VARCHAR(120) NOT NULL,
     clave VARCHAR(100) NOT NULL,
     fecha_alta DATE NOT NULL DEFAULT (CURRENT_DATE),
+    foto MEDIUMTEXT NULL,            -- foto de perfil (data URL); NULL = silueta gris
     PRIMARY KEY (id),
     CONSTRAINT uq_personal_correo UNIQUE (correo)
 ) ENGINE=InnoDB;
@@ -65,6 +66,7 @@ CREATE TABLE IF NOT EXISTS cliente (
     correo VARCHAR(120) NOT NULL,
     clave VARCHAR(100) NOT NULL,
     fecha_registro DATE NOT NULL,
+    foto MEDIUMTEXT NULL,            -- foto de perfil (data URL); NULL = silueta gris
     PRIMARY KEY (id),
     CONSTRAINT uq_cliente_correo UNIQUE (correo)
 ) ENGINE=InnoDB;

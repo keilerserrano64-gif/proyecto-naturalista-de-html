@@ -32,6 +32,10 @@ public class Cliente {
     @Column(nullable = false)
     private LocalDate fechaRegistro;
 
+    /** Foto de perfil como data URL (data:image/jpeg;base64,...), ya reducida a 256×256 por la página. Null = sin foto. */
+    @Column(columnDefinition = "MEDIUMTEXT")
+    private String foto;
+
     protected Cliente() {
     }
 
@@ -68,5 +72,13 @@ public class Cliente {
 
     public LocalDate getFechaRegistro() {
         return fechaRegistro;
+    }
+
+    public String getFoto() {
+        return foto;
+    }
+
+    public void setFoto(String foto) {
+        this.foto = foto;
     }
 }
