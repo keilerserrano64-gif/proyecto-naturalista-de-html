@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | Naturalnet</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/carrito.css">
+    <script defer src="/js/comun.js"></script>
+    <script defer src="/js/menu.js"></script>
+    <script defer src="/js/carrito-pagina.js"></script>
+</head>
+<body data-acceso="tienda" data-pagina="carrito">
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+        <div class="navbar-acciones">
+            <a data-ver="sin-cuenta" hidden class="navbar-entrar" href="/login.html">Iniciar sesión</a>
+            <a data-ver="no-admin" hidden class="navbar-carrito" href="/carrito.html" title="Carrito">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+                <span class="sr-solo">Carrito</span>
+                <span class="carrito-numero vacio">0</span>
+            </a>
+            <button type="button" class="menu-boton" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-principal">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu-links" id="menu-principal">
+            <a href="/">Inicio</a>
+            <a href="/productos.html">Productos</a>
+            <a href="/sobre-nosotros.html">Autor</a>
+            <a href="/contacto.html">Soporte</a>
+            <a href="/da-tu-opinion.html">Tu perfil</a>
+            <a data-ver="cliente" hidden href="/compras.html">Mis compras</a>
+            <a data-ver="admin" hidden href="/admin.html">Admin</a>
+            <a data-ver="con-cuenta" hidden href="/ajustes.html">Ajustes</a>
+        </div>
+    </nav>
+
+    <main class="contenedor tienda">
+        <h1>Tu carrito</h1>
+        <div class="aviso exito" data-aviso="exito" hidden></div>
+        <div class="aviso error" data-aviso="error" hidden></div>
+
+        <div class="carrito-vacio" hidden>
+            <p>Tu carrito está vacío.</p>
+            <a class="boton" href="/productos.html">Ver productos</a>
+        </div>
+
+        <div class="carrito" hidden>
+            <ul class="carrito-lineas">
+            </ul>
+
+            <aside class="carrito-resumen">
+                <h2>Resumen</h2>
+                <p class="fila"><span data-campo="unidades">Productos (0)</span>
+                    <span data-campo="subtotal">$ 0</span></p>
+                <p class="fila"><span>Envío</span><span>Gratis</span></p>
+                <p class="fila total"><span>Total</span><strong data-campo="total">$ 0</strong></p>
+
+                <a class="boton boton-ancho" href="/compra.html" data-campo="pagar">Finalizar compra</a>
+                <p class="error" data-campo="faltan" hidden>Revisa los productos marcados para poder pagar.</p>
+                <p class="nota" data-ver="sin-cuenta" hidden>Para pagar necesitas
+                    <a href="/login.html">iniciar sesión</a> o <a href="/registro.html">crear una cuenta</a>.
+                    Tu carrito se guarda.</p>
+                <a class="seguir" href="/productos.html">← Seguir comprando</a>
+                <form action="/carrito/vaciar" method="post" data-accion="vaciar">
+                    <button type="submit" class="boton-texto">Vaciar carrito</button>
+                </form>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="pie">
+        <p>NATURALNET | TODOS ESTAMOS CONTIGO</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | Naturalnet</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script defer src="/js/comun.js"></script>
+    <script defer src="/js/menu.js"></script>
+    <script defer src="/js/admin.js"></script>
+</head>
+<body data-acceso="admin" data-pagina="admin">
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+        <div class="navbar-acciones">
+            <a data-ver="sin-cuenta" hidden class="navbar-entrar" href="/login.html">Iniciar sesión</a>
+            <a data-ver="no-admin" hidden class="navbar-carrito" href="/carrito.html" title="Carrito">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+                <span class="sr-solo">Carrito</span>
+                <span class="carrito-numero vacio">0</span>
+            </a>
+            <button type="button" class="menu-boton" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-principal">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu-links" id="menu-principal">
+            <a href="/">Inicio</a>
+            <a href="/productos.html">Productos</a>
+            <a href="/sobre-nosotros.html">Autor</a>
+            <a href="/contacto.html">Soporte</a>
+            <a href="/da-tu-opinion.html">Tu perfil</a>
+            <a data-ver="cliente" hidden href="/compras.html">Mis compras</a>
+            <a data-ver="admin" hidden href="/admin.html" class="activo">Admin</a>
+            <a data-ver="con-cuenta" hidden href="/ajustes.html">Ajustes</a>
+        </div>
+    </nav>
+
+    <main class="admin">
+        <h1>Administración</h1>
+        <p class="admin-ayuda">Elige qué quieres revisar o cambiar de la tienda.</p>
+
+        <div class="panel-admin">
+            <a class="panel-tarjeta" href="/admin-productos.html">
+                <span class="panel-icono" aria-hidden="true">🌿</span>
+                <span class="panel-titulo">Productos</span>
+                <span class="panel-numero" data-campo="productos">0</span>
+                <span class="panel-detalle" data-campo="productos-detalle">productos en 0 categorías</span>
+                <span class="panel-accion">Agregar, editar o borrar →</span>
+            </a>
+
+            <a class="panel-tarjeta" href="/admin-ventas.html">
+                <span class="panel-icono" aria-hidden="true">🛒</span>
+                <span class="panel-titulo">Ventas</span>
+                <span class="panel-numero" data-campo="ventas">0</span>
+                <span class="panel-detalle">
+                    <span data-campo="ventas-detalle">pedidos · $ 0 vendidos</span>
+                    <strong class="panel-nuevos" data-campo="ventas-pendientes" hidden></strong>
+                </span>
+                <span class="panel-accion">Ver pedidos y su estado →</span>
+            </a>
+
+            <a class="panel-tarjeta" href="/admin-mensajes.html">
+                <span class="panel-icono" aria-hidden="true">✉️</span>
+                <span class="panel-titulo">Mensajes de soporte</span>
+                <span class="panel-numero" data-campo="mensajes">0</span>
+                <span class="panel-detalle">
+                    <span data-campo="mensajes-detalle">mensajes recibidos</span>
+                    <strong class="panel-nuevos" data-campo="mensajes-nuevos" hidden></strong>
+                </span>
+                <span class="panel-accion">Marcar como leídos o borrar →</span>
+            </a>
+
+            <a class="panel-tarjeta" href="/admin-opiniones.html">
+                <span class="panel-icono" aria-hidden="true">⭐</span>
+                <span class="panel-titulo">Opiniones</span>
+                <span class="panel-numero" data-campo="opiniones">0</span>
+                <span class="panel-detalle" data-campo="opiniones-detalle">todavía no hay opiniones</span>
+                <span class="panel-accion">Revisar y borrar →</span>
+            </a>
+
+            <a class="panel-tarjeta" href="/admin-personal.html">
+                <span class="panel-icono" aria-hidden="true">👥</span>
+                <span class="panel-titulo">Personal</span>
+                <span class="panel-numero" data-campo="personal">0</span>
+                <span class="panel-detalle" data-campo="personal-detalle">administrador · 0 clientes registrados</span>
+                <span class="panel-accion">Ver administradores →</span>
+            </a>
+        </div>
+    </main>
+</body>
+</html>
