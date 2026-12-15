@@ -13,7 +13,8 @@ import java.util.List;
 
 /**
  * La persona que inició sesión: un administrador (tabla personal) o un cliente (tabla cliente).
- * Spring Security la guarda en la sesión; las plantillas la ven como ${usuario}.
+ * La usa el AuthenticationManager en el login (POST /api/auth/login); después de entrar,
+ * la API solo ve el JWT: el correo ("sub") y el rol ("roles").
  */
 public class Cuenta implements UserDetails {
 
@@ -67,7 +68,7 @@ public class Cuenta implements UserDetails {
         return desde;
     }
 
-    /** ROLE_ADMIN o ROLE_CLIENTE: así SeguridadConfig puede pedir hasRole("ADMIN"). */
+    /** ROLE_ADMIN o ROLE_CLIENTE: así SecurityConfig puede pedir hasRole("ADMIN") y JwtService pone el rol en el token. */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_" + tipo.name()));

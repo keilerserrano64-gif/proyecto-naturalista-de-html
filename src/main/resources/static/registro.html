@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | Naturalnet</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/cuenta.css">
+    <script defer src="/js/comun.js"></script>
+    <script defer src="/js/cuenta.js"></script>
+</head>
+<body data-acceso="entrada" data-pagina="registro">
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+    </nav>
+
+    <main class="cuenta">
+        <section class="cuenta-tarjeta">
+            <h1>Crear cuenta</h1>
+            <p class="cuenta-ayuda">Crea tu cuenta para entrar a la tienda, ver tu perfil y dejar tu opinión.</p>
+
+            <form class="formulario" action="/registro" method="post" novalidate>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" autocomplete="name" maxlength="80" required name="nombre" value="">
+                <span class="error" data-error="nombre" hidden></span>
+
+                <label for="correo">Correo:</label>
+                <input type="email" id="correo" autocomplete="email" maxlength="120" required name="correo" value="">
+                <span class="error" data-error="correo" hidden></span>
+
+                <label for="clave">Clave:</label>
+                <input type="password" id="clave" autocomplete="new-password"
+                       minlength="8" maxlength="72" required name="clave" value="">
+                <small>Mínimo 8 caracteres.</small>
+                <span class="error" data-error="clave" hidden></span>
+
+                <label for="repetir">Repite la clave:</label>
+                <input type="password" id="repetir" autocomplete="new-password" maxlength="72" required name="repetir" value="">
+                <span class="error" data-error="repetir" hidden></span>
+
+                <button type="submit" class="boton">Crear cuenta</button>
+            </form>
+
+            <p class="cuenta-enlace">¿Ya tienes cuenta? <a href="/login">Entrar</a></p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,5 +1,7 @@
 package com.naturalnet.service;
 
+import com.naturalnet.dto.OpinionResponse;
+import com.naturalnet.exception.ResourceNotFoundException;
 import com.naturalnet.dto.OpinionRequest;
 import com.naturalnet.entity.Opinion;
 import com.naturalnet.repository.OpinionRepository;
@@ -18,17 +20,20 @@ public class OpinionService {
     }
 
     @Transactional
-    public void guardar(OpinionRequest request) {
+    public OpinionResponse guardar(OpinionRequest request) {
         // Conversión DTO -> entidad; la fecha la pone la entidad al guardarse (@PrePersist).
-        repository.save(new Opinion(request.getNombre(), request.getEstrellas(), request.getComentario()));
+        Opinion opinion = new Opinion(request.getNombre().strip(), request.getEstrellas(), request.getComentario().strip());
+        return OpinionResponse.desde(repository.save(opinion));
     }
 
-    public List<Opinion> listar() {
-        return repository.findAllByOrderByFechaDescIdDesc();
+    public List<OpinionResponse> listar() {
+        return repository.findAllByOrderByFechaDescIdDesc().stream().map(OpinionResponse::desde).toList();
     }
 
+    @Transactional
     public void borrar(Long id) {
-        repository.deleteById(id);
+        repository.delete(repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Opinión no encontrada")));
     }
 
     public long cantidad() {

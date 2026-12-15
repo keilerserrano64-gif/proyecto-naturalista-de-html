@@ -39,13 +39,15 @@ class ProductoApiControllerTest {
     @Test
     void listaLosProductosEnJson() throws Exception {
         when(service.buscar("te", "tes")).thenReturn(List.of(
-                new ProductoResponse(21L, "Té Verde", "Antioxidante natural.", "21.png", "tes")));
+                new ProductoResponse(21L, "Té Verde", "Antioxidante natural.", "21.png", "tes", 12000, 25)));
 
         mvc.perform(get("/api/productos").param("buscar", "te").param("categoria", "tes"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value(21))
                 .andExpect(jsonPath("$[0].nombre").value("Té Verde"))
-                .andExpect(jsonPath("$[0].categoria").value("tes"));
+                .andExpect(jsonPath("$[0].categoria").value("tes"))
+                .andExpect(jsonPath("$[0].precio").value(12000))
+                .andExpect(jsonPath("$[0].existencias").value(25));
     }
 
     @Test

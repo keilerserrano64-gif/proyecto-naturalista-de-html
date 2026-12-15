@@ -37,6 +37,8 @@ class ProductoServiceCrudTest {
         request.setDescripcion("Antioxidante natural.");
         request.setImagen("21.png");
         request.setCategoriaId(categoriaId);
+        request.setPrecio(12000);
+        request.setExistencias(25);
         return request;
     }
 

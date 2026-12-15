@@ -13,7 +13,9 @@ public record ProductoResponse(
         @Schema(description = "Nombre del producto", example = "Té Verde") String nombre,
         @Schema(description = "Descripción corta") String descripcion,
         @Schema(description = "Archivo de la imagen en /img/productos", example = "21.png") String imagen,
-        @Schema(description = "Clave de la categoría", example = "tes") String categoria) {
+        @Schema(description = "Clave de la categoría", example = "tes") String categoria,
+        @Schema(description = "Precio en pesos colombianos", example = "12000") int precio,
+        @Schema(description = "Unidades disponibles; 0 = agotado", example = "25") int existencias) {
 
     public static ProductoResponse desde(Producto producto) {
         return new ProductoResponse(
@@ -21,6 +23,8 @@ public record ProductoResponse(
                 producto.getNombre(),
                 producto.getDescripcion(),
                 producto.getImagen(),
-                producto.getCategoria().getClave());
+                producto.getCategoria().getClave(),
+                producto.getPrecio(),
+                producto.getExistencias());
     }
 }

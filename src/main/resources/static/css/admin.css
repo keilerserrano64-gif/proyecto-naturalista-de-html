@@ -1,6 +1,6 @@
 /* =========================================================
    Administración: estilos comunes
-   Los cargan admin-productos, admin-producto-form, admin-mensajes y admin-opiniones.
+   Los cargan admin-productos, admin-producto-form, admin-mensajes, admin-opiniones y admin-ventas.
    ========================================================= */
 
 .admin {
@@ -268,4 +268,106 @@
     color: var(--verde);
     font-weight: 600;
     font-size: 15px;
+}
+
+/* ---------- Precio y existencias (productos) ---------- */
+.admin-precio,
+.admin-existencias {
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.admin-existencias.agotado {
+    color: var(--error);
+}
+
+/* Precio y existencias lado a lado en el formulario */
+.admin-form-fila {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 6px 18px;
+    margin-top: 12px;
+}
+
+.admin-form-fila > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-form-fila label {
+    margin-top: 0;
+}
+
+/* ---------- Ventas ---------- */
+.ventas-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin-bottom: 8px;
+    color: var(--texto-suave);
+}
+
+.ventas-resumen strong {
+    color: var(--verde-oscuro);
+    font-size: 20px;
+}
+
+.venta-productos {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+}
+
+.venta-total {
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.venta-entrega {
+    min-width: 12rem;
+}
+
+.admin-tabla small {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.venta-estado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.venta-estado select {
+    padding: 7px 10px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-chico);
+    background-color: var(--superficie);
+    font-family: var(--fuente-texto);
+    font-size: 14px;
+}
+
+.venta-cancelada td {
+    color: var(--texto-suave);
+}
+
+.ventas-nota {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+/* Etiqueta de estado (también en Mis compras, carrito.css la repite) */
+.estado {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.estado-cancelada {
+    background-color: var(--error-fondo);
+    color: var(--error);
 }

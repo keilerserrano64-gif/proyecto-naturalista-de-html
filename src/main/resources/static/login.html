@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Naturalnet</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/cuenta.css">
+    <script defer src="/js/comun.js"></script>
+    <script defer src="/js/cuenta.js"></script>
+</head>
+<body data-acceso="entrada" data-pagina="login">
+    <nav class="navbar" aria-label="Menú principal">
+        <div class="logo">Naturalnet</div>
+    </nav>
+
+    <main class="cuenta">
+        <section class="cuenta-tarjeta">
+            <h1>Bienvenido a Naturalnet</h1>
+            <p class="cuenta-ayuda">Entra con tu correo y tu clave para ver la tienda.</p>
+
+            <p class="aviso exito" role="status" data-aviso="exito" hidden></p>
+            <p class="aviso error" role="alert" data-aviso="error" hidden></p>
+
+            <form class="formulario" action="/login" method="post">
+                <label for="correo">Correo:</label>
+                <input type="email" id="correo" name="correo" autocomplete="username"
+                       maxlength="120" required autofocus>
+
+                <label for="clave">Clave:</label>
+                <input type="password" id="clave" name="clave" autocomplete="current-password" maxlength="72" required>
+
+                <button type="submit" class="boton">Entrar</button>
+            </form>
+
+            <p class="cuenta-nota">Tu sesión queda abierta en este navegador durante 15 minutos; después vuelves a entrar.</p>
+
+            <div class="cuenta-separador" aria-hidden="true"><span>o</span></div>
+            <a class="boton boton-secundario boton-invitado" href="/invitado">Entrar como invitado</a>
+            <p class="cuenta-nota">Como invitado puedes ver la tienda y sus productos. Para Tu perfil y opinar necesitas una cuenta.</p>
+
+            <p class="cuenta-enlace">¿No tienes cuenta? <a href="/registro">Crear cuenta</a></p>
+        </section>
+    </main>
+</body>
+</html>

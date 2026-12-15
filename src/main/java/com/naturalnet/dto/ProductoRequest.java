@@ -1,6 +1,8 @@
 package com.naturalnet.dto;
 
 import com.naturalnet.entity.Producto;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -30,6 +32,17 @@ public class ProductoRequest {
     @Positive(message = "Elige una categoría.")
     private Long categoriaId;
 
+    /** En pesos, sin puntos ni decimales: 25000 */
+    @NotNull(message = "Escribe el precio.")
+    @Min(value = 100, message = "El precio debe ser de al menos $ 100.")
+    @Max(value = 10_000_000, message = "El precio debe ser de máximo $ 10.000.000.")
+    private Integer precio;
+
+    @NotNull(message = "Escribe cuántas unidades hay.")
+    @Min(value = 0, message = "Las existencias no pueden ser negativas.")
+    @Max(value = 100_000, message = "Las existencias deben ser de máximo 100.000.")
+    private Integer existencias;
+
     public ProductoRequest() {
     }
 
@@ -40,6 +53,8 @@ public class ProductoRequest {
         request.setDescripcion(producto.getDescripcion());
         request.setImagen(producto.getImagen());
         request.setCategoriaId(producto.getCategoria().getId());
+        request.setPrecio(producto.getPrecio());
+        request.setExistencias(producto.getExistencias());
         return request;
     }
 
@@ -73,5 +88,21 @@ public class ProductoRequest {
 
     public void setCategoriaId(Long categoriaId) {
         this.categoriaId = categoriaId;
+    }
+
+    public Integer getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(Integer precio) {
+        this.precio = precio;
+    }
+
+    public Integer getExistencias() {
+        return existencias;
+    }
+
+    public void setExistencias(Integer existencias) {
+        this.existencias = existencias;
     }
 }

@@ -207,7 +207,6 @@
     }
 
     // Pide a Java el promedio y la cantidad (/api/opiniones/resumen) y los pone en pantalla.
-    // Si falla, se queda lo que ya escribió el servidor en el HTML.
     async function actualizarResumen() {
         const promedio = document.querySelector("[data-promedio]");
         const cantidad = document.querySelector("[data-cantidad]");
@@ -228,9 +227,95 @@
         }
     }
 
+    // ---------- Tu perfil con la API (el token lo pone comun.js) ----------
+
+    // Nombre y tipo de cuenta (GET /api/cuenta); el nombre también llena el formulario.
+    async function pintarPerfil() {
+        const nn = window.naturalnet;
+        try {
+            const cuenta = await nn.api("/api/cuenta");
+            const nombre = document.querySelector('[data-campo="nombre"]');
+            const tipo = document.querySelector('[data-campo="tipo"]');
+            if (nombre) nombre.textContent = cuenta.nombre;
+            if (tipo) {
+                tipo.textContent = (cuenta.tipo === "ADMIN" ? "Administrador" : "Cliente")
+                    + " de Naturalnet • Miembro desde " + String(cuenta.desde).slice(0, 4);
+            }
+            const campoNombre = document.querySelector('#opinar input[name="nombre"]');
+            if (campoNombre && !campoNombre.value) campoNombre.value = cuenta.nombre;
+        } catch (error) {
+            // 401: comun.js ya manda a Entrar.
+        }
+    }
+
+    // Lista de opiniones (GET /api/opiniones).
+    async function pintarOpiniones() {
+        const nn = window.naturalnet;
+        const lista = document.querySelector(".lista-opiniones");
+        if (!lista) return;
+        try {
+            const opiniones = await nn.api("/api/opiniones", { publico: true });
+            lista.replaceChildren();
+            if (opiniones.length === 0) {
+                lista.append(nn.el("p", null, "Todavía no hay opiniones. ¡Sé el primero en opinar!"));
+            }
+            for (const o of opiniones) {
+                const articulo = nn.el("article", "opinion");
+                const cabecera = nn.el("div", "opinion-cabecera");
+                const estrellas = nn.el("span", "estrellas", "★".repeat(o.estrellas));
+                estrellas.title = o.estrellas + " de 5";
+                estrellas.setAttribute("aria-label", o.estrellas + " de 5 estrellas");
+                cabecera.append(nn.el("strong", null, o.nombre), estrellas);
+                articulo.append(cabecera, nn.el("p", null, o.comentario), nn.el("small", null, nn.fecha(o.fecha)));
+                lista.append(articulo);
+            }
+        } catch (error) {
+            // Sin conexión: se queda vacía.
+        }
+    }
+
+    // Publicar: POST /api/opiniones con el token. opiniones.js ya revisó estrellas y comentario.
+    function publicarConLaApi() {
+        const nn = window.naturalnet;
+        const form = document.querySelector("#opinar form");
+        if (!form) return;
+        // Se escucha en document para correr después de la revisión de arriba (que escucha en el form).
+        document.addEventListener("submit", async (evento) => {
+            if (evento.target !== form || evento.defaultPrevented) return;
+            evento.preventDefault();
+            const boton = form.querySelector('button[type="submit"]');
+            boton.disabled = true;
+            nn.limpiarErrores(form);
+            const marcada = form.querySelector('input[name="estrellas"]:checked');
+            try {
+                await nn.api("/api/opiniones", {
+                    method: "POST",
+                    body: {
+                        nombre: form.elements.nombre.value,
+                        estrellas: marcada ? Number(marcada.value) : null,
+                        comentario: form.elements.comentario.value
+                    }
+                });
+                nn.avisar("exito", "Gracias por tu opinión");
+                history.replaceState(null, "", "/opiniones#opinar");
+                location.reload();
+            } catch (error) {
+                boton.disabled = false;
+                if (error.status !== 401 && !nn.mostrarErrores(form, error.problema)) {
+                    const caja = form.querySelector("[data-error-opinion]");
+                    if (caja) caja.textContent = error.message;
+                }
+            }
+        });
+    }
+
     function iniciar() {
+        if (!window.naturalnet || !window.naturalnet.puedeVer) return;
         inicializarOpiniones();
         actualizarResumen();
+        pintarPerfil();
+        pintarOpiniones();
+        publicarConLaApi();
     }
 
     if (document.readyState === "loading") {

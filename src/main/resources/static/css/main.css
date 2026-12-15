@@ -91,6 +91,67 @@
     background-color: var(--verde-oscuro);
 }
 
+/* Carrito del menú, con el número de unidades. No lo ve el personal. */
+.navbar-carrito {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background-color: var(--superficie);
+    color: var(--verde-oscuro);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar-carrito:hover {
+    background-color: var(--verde-claro);
+    border-color: var(--verde);
+}
+
+.navbar-carrito svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.carrito-numero {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background-color: var(--miel);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 21px;
+    text-align: center;
+}
+
+.carrito-numero.vacio {
+    display: none;
+}
+
+/* carrito.js la pone al agregar un producto */
+.carrito-numero.salta {
+    animation: carrito-salta 0.35s ease;
+}
+
+@keyframes carrito-salta {
+    50% {
+        transform: scale(1.35);
+    }
+}
+
 /* Botón de tres líneas (☰). Al presionarlo, menu.js pone la clase menu-abierto en .navbar
    y se despliegan las opciones. Abierto, las tres líneas se vuelven una X. */
 .menu-boton {
@@ -302,6 +363,12 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
+/* Lo que la página todavía no debe mostrar (avisos vacíos, enlaces según la cuenta...).
+   El JavaScript le quita el atributo hidden cuando toca mostrarlo. */
+[hidden] {
+    display: none !important;
+}
+
 /* Texto rojo debajo de un campo con error */
 .error {
     color: var(--error);
@@ -400,5 +467,10 @@ footer p::before,
         width: 42px;
         height: 42px;
         padding: 0 10px;
+    }
+
+    .navbar-carrito {
+        width: 42px;
+        height: 42px;
     }
 }

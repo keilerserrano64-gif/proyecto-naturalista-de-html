@@ -35,15 +35,26 @@ public class Producto {
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
+    /** Precio en pesos colombianos, sin decimales: 25000 = $ 25.000 */
+    @Column(nullable = false)
+    private int precio;
+
+    /** Unidades que quedan en bodega. Con 0 el producto sale como "Agotado". */
+    @Column(nullable = false)
+    private int existencias;
+
     protected Producto() {
         // Constructor para JPA.
     }
 
-    public Producto(String nombre, String descripcion, String imagen, Categoria categoria) {
+    public Producto(String nombre, String descripcion, String imagen, Categoria categoria,
+                    int precio, int existencias) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.imagen = imagen;
         this.categoria = categoria;
+        this.precio = precio;
+        this.existencias = existencias;
     }
 
     public Long getId() {
@@ -80,5 +91,38 @@ public class Producto {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+
+    public int getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(int precio) {
+        this.precio = precio;
+    }
+
+    public int getExistencias() {
+        return existencias;
+    }
+
+    public void setExistencias(int existencias) {
+        this.existencias = existencias;
+    }
+
+    public boolean isAgotado() {
+        return existencias <= 0;
+    }
+
+    /** Resta lo que se vendió. Quien llama ya revisó que alcanza. */
+    public void descontar(int cantidad) {
+        if (cantidad > existencias) {
+            throw new IllegalArgumentException("No hay suficientes existencias de " + nombre);
+        }
+        existencias -= cantidad;
+    }
+
+    /** Devuelve a la bodega las unidades de una venta cancelada. */
+    public void devolver(int cantidad) {
+        existencias += cantidad;
     }
 }

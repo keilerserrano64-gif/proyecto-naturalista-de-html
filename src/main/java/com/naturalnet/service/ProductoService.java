@@ -1,7 +1,6 @@
 package com.naturalnet.service;
 
 import com.naturalnet.dto.CategoriaResponse;
-import com.naturalnet.dto.GrupoProductos;
 import com.naturalnet.dto.ProductoRequest;
 import com.naturalnet.dto.ProductoResponse;
 import com.naturalnet.entity.Categoria;
@@ -60,30 +59,6 @@ public class ProductoService {
         return resultado;
     }
 
-    /** Agrupa los productos por categoría, en el orden de las categorías. Omite las que quedan vacías. */
-    public List<GrupoProductos> agrupar(List<Producto> productos) {
-        List<GrupoProductos> grupos = new ArrayList<>();
-        for (Categoria categoria : categorias()) {
-            List<Producto> deEsta = productos.stream()
-                    .filter(p -> p.getCategoria().getId().equals(categoria.getId()))
-                    .toList();
-            if (!deEsta.isEmpty()) {
-                grupos.add(new GrupoProductos(categoria, deEsta));
-            }
-        }
-        return grupos;
-    }
-
-    /** Los primeros productos de cada categoría, para la página de inicio. */
-    public List<GrupoProductos> destacados(int porCategoria) {
-        List<GrupoProductos> grupos = new ArrayList<>();
-        for (GrupoProductos grupo : agrupar(listar(null, null))) {
-            List<Producto> primeros = grupo.getProductos().stream().limit(porCategoria).toList();
-            grupos.add(new GrupoProductos(grupo.getCategoria(), primeros));
-        }
-        return grupos;
-    }
-
     /** Texto que va arriba de los resultados: "Se encontraron 12 productos para «miel»." */
     public String resumen(int cantidad, String buscar, String categoria) {
         String texto = buscar == null ? "" : buscar.trim();
@@ -104,9 +79,15 @@ public class ProductoService {
         return resumen + ".";
     }
 
-    /** Todos los productos, ordenados por categoría, para la administración. */
-    public List<Producto> todosPorCategoria() {
-        return productoRepository.findAll(Sort.by("categoria.id", "id"));
+    /** Otros productos de la misma categoría, para "También te puede interesar" (producto.html). */
+    public List<ProductoResponse> relacionados(Long id, int cantidad) {
+        Producto producto = buscarEntidad(id);
+        return productoRepository.findByCategoriaClave(producto.getCategoria().getClave()).stream()
+                .filter(otro -> !otro.getId().equals(producto.getId()))
+                .sorted(Comparator.comparing(Producto::getId))
+                .limit(cantidad)
+                .map(ProductoResponse::desde)
+                .toList();
     }
 
     /** Cuántos productos hay en la tienda (para el panel de administración). */
@@ -131,17 +112,12 @@ public class ProductoService {
 
     // ---------- Administración: crear, editar y borrar con ProductoRequest ----------
 
-    /** Los datos actuales del producto para llenar el formulario de "Editar producto". */
-    public ProductoRequest paraEditar(Long id) {
-        return ProductoRequest.desde(buscarEntidad(id));
-    }
-
     @Transactional // Una transacción de escritura abarca toda la operación.
     public ProductoResponse crear(ProductoRequest request) {
         Categoria categoria = buscarCategoria(request.getCategoriaId());
         // Conversión DTO -> entidad. El id es null: MySQL lo genera.
         Producto producto = new Producto(request.getNombre().trim(), request.getDescripcion().trim(),
-                request.getImagen().trim(), categoria);
+                request.getImagen().trim(), categoria, request.getPrecio(), request.getExistencias());
         return ProductoResponse.desde(productoRepository.save(producto));
     }
 
@@ -154,6 +130,8 @@ public class ProductoService {
         producto.setDescripcion(request.getDescripcion().trim());
         producto.setImagen(request.getImagen().trim());
         producto.setCategoria(categoria);
+        producto.setPrecio(request.getPrecio());
+        producto.setExistencias(request.getExistencias());
         // La entidad ya está administrada: Hibernate guarda los cambios al terminar la transacción.
         return ProductoResponse.desde(producto);
     }
@@ -171,11 +149,6 @@ public class ProductoService {
     private Categoria buscarCategoria(Long id) {
         return categoriaRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Categoría no encontrada"));
-    }
-
-    /** true si hay una categoría con ese id (para avisar en el formulario antes de guardar). */
-    public boolean existeCategoriaId(Long id) {
-        return id != null && categoriaRepository.existsById(id);
     }
 
     public List<Categoria> categorias() {

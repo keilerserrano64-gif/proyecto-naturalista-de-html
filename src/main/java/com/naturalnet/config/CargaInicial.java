@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,8 +25,11 @@ import java.util.Map;
  * Llena la base de datos la primera vez que arranca el proyecto.
  *
  * Si la tabla producto está vacía, crea las 3 categorías y guarda los productos
- * de datos/productos.txt. Si ya hay productos, no hace nada.
- * Así nadie tiene que llenar la base a mano.
+ * de datos/productos.txt. Así nadie tiene que llenar la base a mano.
+ *
+ * Si ya hay productos pero alguno tiene precio 0 (una base creada antes de que existieran
+ * las ventas: MySQL le puso 0 a la columna nueva), le pone el precio de productos.txt
+ * y unas existencias iniciales.
  */
 @Component
 public class CargaInicial implements CommandLineRunner {
@@ -33,6 +37,16 @@ public class CargaInicial implements CommandLineRunner {
     private static final Logger log = LoggerFactory.getLogger(CargaInicial.class);
 
     private static final String ARCHIVO = "datos/productos.txt";
+
+    /** Unidades con las que empieza cada producto. */
+    static final int EXISTENCIAS_INICIALES = 25;
+
+    /** Precio para un producto que no está en productos.txt (lo agregó alguien a mano). */
+    static final int PRECIO_SI_NO_ESTA = 20000;
+
+    /** Una línea de productos.txt. */
+    record LineaProducto(String categoria, String nombre, String imagen, int precio, String descripcion) {
+    }
 
     private final CategoriaRepository categoriaRepository;
     private final ProductoRepository productoRepository;
@@ -45,16 +59,56 @@ public class CargaInicial implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws IOException {
+        List<LineaProducto> lineas = leerArchivo();
         if (productoRepository.count() > 0) {
+            completarPrecios(lineas);
             return;
         }
 
         Map<String, Categoria> categorias = crearCategorias();
-        List<Producto> productos = leerProductos(categorias);
+        List<Producto> productos = new ArrayList<>();
+        for (LineaProducto linea : lineas) {
+            Categoria categoria = categorias.get(linea.categoria());
+            if (categoria == null) {
+                log.warn("{}: la categoría \"{}\" no existe, se salta {}.", ARCHIVO, linea.categoria(), linea.nombre());
+                continue;
+            }
+            productos.add(new Producto(linea.nombre(), linea.descripcion(), linea.imagen(), categoria,
+                    linea.precio(), EXISTENCIAS_INICIALES));
+        }
         productoRepository.saveAll(productos);
 
         log.info("Carga inicial: {} categorías y {} productos guardados en la base de datos.",
                 categorias.size(), productos.size());
+    }
+
+    /**
+     * Productos que quedaron con precio 0: se busca su precio en productos.txt (por nombre o, si no, por imagen)
+     * y se les ponen existencias iniciales. Los demás no se tocan.
+     */
+    private void completarPrecios(List<LineaProducto> lineas) {
+        Map<String, Integer> porImagen = new HashMap<>();
+        Map<String, Integer> porNombre = new HashMap<>();
+        for (LineaProducto linea : lineas) {
+            porImagen.put(linea.imagen(), linea.precio());
+            porNombre.put(linea.nombre(), linea.precio());
+        }
+
+        int completados = 0;
+        for (Producto producto : productoRepository.findAll()) {
+            if (producto.getPrecio() > 0) {
+                continue;
+            }
+            Integer precio = porNombre.getOrDefault(producto.getNombre(), porImagen.get(producto.getImagen()));
+            producto.setPrecio(precio != null ? precio : PRECIO_SI_NO_ESTA);
+            if (producto.getExistencias() == 0) {
+                producto.setExistencias(EXISTENCIAS_INICIALES);
+            }
+            completados++;
+        }
+        if (completados > 0) {
+            log.info("Se pusieron precio y existencias a {} productos que no tenían.", completados);
+        }
     }
 
     /** Crea las 3 categorías, o usa las que ya existan con esa clave. */
@@ -75,11 +129,11 @@ public class CargaInicial implements CommandLineRunner {
     }
 
     /**
-     * Lee productos.txt línea por línea. Cada línea es: categoria|nombre|imagen|descripcion
+     * Lee productos.txt línea por línea. Cada línea es: categoria|nombre|imagen|precio|descripcion
      * Las líneas vacías y las que empiezan con # se saltan.
      */
-    private List<Producto> leerProductos(Map<String, Categoria> categorias) throws IOException {
-        List<Producto> productos = new ArrayList<>();
+    private List<LineaProducto> leerArchivo() throws IOException {
+        List<LineaProducto> lineas = new ArrayList<>();
         ClassPathResource archivo = new ClassPathResource(ARCHIVO);
 
         try (BufferedReader lector = new BufferedReader(
@@ -88,26 +142,27 @@ public class CargaInicial implements CommandLineRunner {
             int numero = 0;
             while ((linea = lector.readLine()) != null) {
                 numero++;
-                linea = linea.replace("﻿", "").trim();
+                linea = linea.replace("\uFEFF", "").trim();
                 if (linea.isEmpty() || linea.startsWith("#")) {
                     continue;
                 }
 
-                String[] partes = linea.split("\\|", 4);
-                if (partes.length < 4) {
+                String[] partes = linea.split("\\|", 5);
+                if (partes.length < 5) {
                     log.warn("{} línea {}: faltan datos, se salta.", ARCHIVO, numero);
                     continue;
                 }
-
-                Categoria categoria = categorias.get(partes[0].trim());
-                if (categoria == null) {
-                    log.warn("{} línea {}: la categoría \"{}\" no existe, se salta.", ARCHIVO, numero, partes[0]);
+                int precio;
+                try {
+                    precio = Integer.parseInt(partes[3].trim());
+                } catch (NumberFormatException e) {
+                    log.warn("{} línea {}: el precio \"{}\" no es un número, se salta.", ARCHIVO, numero, partes[3]);
                     continue;
                 }
-
-                productos.add(new Producto(partes[1].trim(), partes[3].trim(), partes[2].trim(), categoria));
+                lineas.add(new LineaProducto(partes[0].trim(), partes[1].trim(), partes[2].trim(),
+                        precio, partes[4].trim()));
             }
         }
-        return productos;
+        return lineas;
     }
 }

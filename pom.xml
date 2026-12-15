@@ -24,16 +24,10 @@
     </properties>
 
     <dependencies>
-        <!-- Páginas web y API (controladores) -->
+        <!-- API REST (controladores) y páginas HTML de static/ -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
-        </dependency>
-
-        <!-- Plantillas HTML (th:each, th:field, ...) -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
 
         <!-- Base de datos con entidades y repositorios -->
@@ -48,10 +42,14 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
-        <!-- Inicio de sesión: admin (tabla personal) y clientes (tabla cliente), claves cifradas -->
+        <!-- Seguridad: login que emite un JWT y verificación del token Bearer (sesión 08 del curso) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
         </dependency>
 
         <!-- Documentación de la API (OpenAPI) y Swagger UI en /swagger-ui.html -->

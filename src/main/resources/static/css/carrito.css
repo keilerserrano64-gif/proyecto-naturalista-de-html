@@ -1,0 +1,351 @@
+/* =========================================================
+   Tienda: carrito, finalizar compra y Mis compras
+   ========================================================= */
+
+.tienda {
+    padding-top: 36px;
+}
+
+.tienda h1 {
+    font-size: clamp(28px, 3vw, 36px);
+    margin-bottom: 16px;
+}
+
+.seguir {
+    display: inline-block;
+    margin: 4px 0 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.seguir:hover {
+    text-decoration: underline;
+}
+
+/* Botón que parece enlace: "Quitar", "Vaciar carrito", "Cancelar pedido" */
+.boton-texto {
+    padding: 4px 0;
+    border: none;
+    background: none;
+    color: var(--texto-suave);
+    font-family: var(--fuente-texto);
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.boton-texto:hover,
+.boton-texto.peligro {
+    color: var(--error);
+}
+
+.boton-chico {
+    padding: 7px 14px;
+    font-size: 14px;
+}
+
+.boton-ancho {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.carrito-vacio {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--texto-suave);
+    background-color: var(--superficie);
+    border: 1px dashed var(--borde);
+    border-radius: var(--radio);
+}
+
+.carrito-vacio p {
+    margin-bottom: 16px;
+    font-size: 17px;
+}
+
+/* Lista de productos a la izquierda, resumen a la derecha */
+.carrito {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 28px;
+}
+
+.carrito-lineas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.carrito-linea {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto auto;
+    grid-template-areas:
+        "imagen producto subtotal quitar"
+        "imagen cantidad cantidad cantidad";
+    align-items: center;
+    gap: 8px 18px;
+    padding: 16px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.carrito-linea.sin-unidades {
+    border-color: rgba(179, 38, 30, 0.5);
+}
+
+.carrito-linea img {
+    grid-area: imagen;
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: var(--radio-chico);
+}
+
+.carrito-producto {
+    grid-area: producto;
+    display: flex;
+    flex-direction: column;
+}
+
+.carrito-producto h2 {
+    font-size: 19px;
+}
+
+.precio-unidad {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.carrito-cantidad {
+    grid-area: cantidad;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.carrito-cantidad input {
+    width: 76px;
+    padding: 7px 10px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-chico);
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+}
+
+.carrito-subtotal {
+    grid-area: subtotal;
+    font-size: 18px;
+    color: var(--verde-oscuro);
+    white-space: nowrap;
+}
+
+.carrito-quitar {
+    grid-area: quitar;
+}
+
+/* Resumen y total */
+.carrito-resumen {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.carrito-resumen h2 {
+    font-size: 22px;
+}
+
+.fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--texto-suave);
+}
+
+.fila.total {
+    padding-top: 10px;
+    border-top: 1px solid var(--borde);
+    color: var(--texto);
+    font-size: 18px;
+}
+
+.fila.total strong {
+    color: var(--verde-oscuro);
+    font-size: 22px;
+}
+
+.nota {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.resumen-lineas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+}
+
+.resumen-lineas li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Finalizar compra */
+.compra-form {
+    max-width: none;
+    padding: 28px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.compra-form .aviso {
+    margin-top: 0;
+}
+
+.metodos-pago {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    border: none;
+}
+
+.metodos-pago legend {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.formulario .metodo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-chico);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.formulario .metodo:has(input:checked) {
+    border-color: var(--verde);
+    background-color: var(--verde-claro);
+}
+
+.metodo input {
+    accent-color: var(--verde);
+}
+
+/* Mis compras */
+.pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 720px;
+    margin-bottom: 18px;
+    padding: 22px 24px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.pedido-nuevo {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(47, 107, 69, 0.18), var(--sombra);
+}
+
+.pedido-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+}
+
+.pedido-encabezado h2 {
+    font-size: 21px;
+}
+
+.pedido-encabezado time {
+    margin-left: auto;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.pedido-datos {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.pedido form {
+    align-self: flex-start;
+}
+
+/* Etiqueta de estado del pedido */
+.estado {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.estado-pendiente {
+    background-color: #fbf1d9;
+    color: #8a6512;
+}
+
+.estado-enviada {
+    background-color: #e3ecf7;
+    color: #24507f;
+}
+
+.estado-entregada {
+    background-color: var(--exito-fondo);
+    color: var(--verde-oscuro);
+}
+
+.estado-cancelada {
+    background-color: var(--error-fondo);
+    color: var(--error);
+}
+
+/* Celular: el resumen va debajo de la lista */
+@media (max-width: 800px) {
+    .carrito {
+        grid-template-columns: 1fr;
+    }
+
+    .carrito-resumen {
+        position: static;
+    }
+
+    .carrito-linea {
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "imagen producto subtotal"
+            "cantidad cantidad quitar";
+    }
+
+    .carrito-linea img {
+        width: 64px;
+        height: 64px;
+    }
+}

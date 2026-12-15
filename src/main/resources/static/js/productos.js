@@ -1,27 +1,36 @@
-// Búsqueda en vivo del catálogo (productos.html).
-// Al escribir o cambiar la categoría, espera 300 ms, pide /api/productos y redibuja
-// las tarjetas sin recargar la página. Si JavaScript falla, el formulario normal sigue funcionando.
-document.addEventListener('DOMContentLoaded', () => {
+// Catálogo (productos.html).
+// Al abrir la página pide /api/categorias y /api/productos (con ?buscar= y ?categoria= de la dirección).
+// Al escribir o cambiar la categoría, espera 300 ms, vuelve a pedir /api/productos y redibuja
+// las tarjetas sin recargar la página.
+document.addEventListener('DOMContentLoaded', async () => {
+    const nn = window.naturalnet;
     const formulario = document.getElementById('buscador');
     const resultados = document.getElementById('resultados');
     const resumen = document.getElementById('resumen');
-    if (!formulario || !resultados || !resumen) {
+    if (!nn || !nn.puedeVer || !formulario || !resultados || !resumen) {
         return;
     }
 
     const campoBuscar = formulario.elements.buscar;
     const campoCategoria = formulario.elements.categoria;
-    const urlApi = resultados.dataset.api || '/api/productos';
-    const carpetaImagenes = resultados.dataset.img || '/img/productos/';
-    const urlCatalogo = formulario.getAttribute('action') || '/productos';
+    const urlCatalogo = '/productos';
 
-    // Las categorías salen del <select>, en el mismo orden: clave -> nombre visible.
-    const categorias = [];
-    for (const opcion of campoCategoria.options) {
-        if (opcion.value) {
-            categorias.push({ clave: opcion.value, nombre: opcion.textContent.trim() });
-        }
+    // Las categorías llenan el <select>, en orden: clave -> nombre visible.
+    let categorias = [];
+    try {
+        categorias = await nn.api('/api/categorias', { publico: true });
+    } catch (error) {
+        categorias = [];
     }
+    const parametrosIniciales = new URLSearchParams(location.search);
+    for (const categoria of categorias) {
+        const opcion = nn.el('option', null, categoria.nombre);
+        opcion.value = categoria.clave;
+        campoCategoria.append(opcion);
+    }
+    campoBuscar.value = parametrosIniciales.get('buscar') || '';
+    const elegida = parametrosIniciales.get('categoria') || '';
+    campoCategoria.value = categorias.some(c => c.clave === elegida) ? elegida : '';
 
     let espera = null;
     let ultimaPeticion = 0;
@@ -40,13 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const numero = ++ultimaPeticion;
         try {
-            const respuesta = await fetch(urlApi + '?' + parametros.toString(), {
-                headers: { 'Accept': 'application/json' }
-            });
-            if (!respuesta.ok) {
-                return; // Se queda lo que había; el botón Buscar sigue funcionando.
-            }
-            const productos = await respuesta.json();
+            const productos = await nn.api('/api/productos?' + parametros.toString(), { publico: true });
             if (numero !== ultimaPeticion) {
                 return; // Llegó tarde: ya hay una búsqueda más nueva.
             }
@@ -63,11 +66,8 @@ document.addEventListener('DOMContentLoaded', () => {
         resultados.replaceChildren();
 
         if (productos.length === 0) {
-            const aviso = document.createElement('p');
-            aviso.className = 'sin-resultados';
-            aviso.textContent = 'No encontramos productos con esa búsqueda. '
-                + 'Prueba con otra palabra, por ejemplo «té» o «vitamina».';
-            resultados.append(aviso);
+            resultados.append(nn.el('p', 'sin-resultados', 'No encontramos productos con esa búsqueda. '
+                + 'Prueba con otra palabra, por ejemplo «té» o «vitamina».'));
             return;
         }
 
@@ -75,45 +75,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const deEsta = productos.filter(p => p.categoria === categoria.clave);
             if (deEsta.length === 0) continue;
 
-            const grupo = document.createElement('section');
-            grupo.className = 'grupo';
+            const grupo = nn.el('section', 'grupo');
+            const titulo = nn.el('h2');
+            titulo.append(nn.el('span', null, categoria.nombre), ' ',
+                nn.el('span', 'contador', '(' + deEsta.length + ')'));
 
-            const titulo = document.createElement('h2');
-            const nombre = document.createElement('span');
-            nombre.textContent = categoria.nombre;
-            const contador = document.createElement('span');
-            contador.className = 'contador';
-            contador.textContent = '(' + deEsta.length + ')';
-            titulo.append(nombre, ' ', contador);
-
-            const fila = document.createElement('div');
-            fila.className = 'productos-grid';
+            const fila = nn.el('div', 'productos-grid');
             for (const producto of deEsta) {
-                fila.append(tarjeta(producto));
+                fila.append(nn.tarjetaProducto(producto));
             }
 
             grupo.append(titulo, fila, document.createElement('hr'));
             resultados.append(grupo);
         }
-    }
-
-    function tarjeta(producto) {
-        const articulo = document.createElement('article');
-        articulo.className = 'producto';
-
-        const imagen = document.createElement('img');
-        imagen.src = carpetaImagenes + encodeURIComponent(producto.imagen);
-        imagen.alt = producto.nombre;
-        imagen.loading = 'lazy';
-
-        const nombre = document.createElement('h3');
-        nombre.textContent = producto.nombre;
-
-        const descripcion = document.createElement('p');
-        descripcion.textContent = producto.descripcion;
-
-        articulo.append(imagen, nombre, descripcion);
-        return articulo;
     }
 
     // El mismo texto que arma ProductoService.resumen en Java.
@@ -129,14 +103,11 @@ document.addEventListener('DOMContentLoaded', () => {
             frase += '.';
         }
 
-        const span = document.createElement('span');
-        span.textContent = frase;
-        resumen.replaceChildren(span);
+        resumen.replaceChildren(nn.el('span', null, frase));
 
         if (texto || categoria) {
-            const enlace = document.createElement('a');
+            const enlace = nn.el('a', null, 'Ver todos');
             enlace.href = urlCatalogo;
-            enlace.textContent = 'Ver todos';
             enlace.addEventListener('click', evento => {
                 evento.preventDefault();
                 campoBuscar.value = '';
@@ -147,9 +118,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    formulario.addEventListener('submit', evento => {
+        evento.preventDefault();
+        clearTimeout(espera);
+        buscar();
+    });
     campoBuscar.addEventListener('input', programarBusqueda);
     campoCategoria.addEventListener('change', () => {
         clearTimeout(espera);
         buscar();
     });
+
+    buscar();
 });

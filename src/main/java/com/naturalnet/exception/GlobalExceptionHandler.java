@@ -7,14 +7,15 @@ import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ProblemDetail;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
@@ -29,11 +30,9 @@ import java.util.UUID;
 /**
  * Convierte los errores de la API (/api/...) en respuestas ProblemDetail (application/problem+json),
  * sin mostrar detalles internos como SQL o nombres de clases.
- * <p>
- * Solo se aplica a los @RestController: las páginas (Thymeleaf) siguen mostrando sus avisos
- * y su página de error normal.
+ * Los 401/403 de los filtros de seguridad los responde SecurityProblemHandlers con el mismo formato.
  */
-@RestControllerAdvice(annotations = RestController.class)
+@RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
@@ -41,6 +40,32 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail noEncontrado(ResourceNotFoundException exception) {
         return problema(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
+
+    @ExceptionHandler(BusinessConflictException.class)
+    public ProblemDetail conflicto(BusinessConflictException exception) {
+        return problema(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    /** Un campo que no pasó una regla del servicio: mismo formato que los errores de @Valid. */
+    @ExceptionHandler(CampoInvalidoException.class)
+    public ProblemDetail campoInvalido(CampoInvalidoException exception) {
+        return new ValidationProblemDetail(problema(HttpStatus.BAD_REQUEST, "Revisa los campos indicados en errors."),
+                Map.of(exception.getCampo(), List.of(exception.getMessage())));
+    }
+
+    // BadCredentialsException hereda de AuthenticationException y llega aquí desde el login.
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ProblemDetail> autenticacion(AuthenticationException exception) {
+        // Mensaje idéntico para correo desconocido y clave incorrecta.
+        return ResponseEntity.status(401).header("WWW-Authenticate", "Bearer")
+                .body(problema(HttpStatus.UNAUTHORIZED, "Correo o clave incorrectos."));
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail integridad(DataIntegrityViolationException exception) {
+        // La FK sigue protegiendo los datos si hay escrituras concurrentes.
+        return problema(HttpStatus.CONFLICT, "La operación entra en conflicto con datos relacionados.");
     }
 
     // La clase base ya atrapa esta excepción (cuando falla un @Valid con @RequestBody);
@@ -106,6 +131,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail body = ProblemDetail.forStatusAndDetail(status, detalle);
         body.setTitle(switch (status.value()) {
             case 400 -> "Petición inválida";
+            case 401 -> "Autenticación requerida";
             case 404 -> "Recurso no encontrado";
             case 409 -> "Conflicto";
             case 500 -> "Error interno";

@@ -128,6 +128,88 @@
     overflow: hidden;
 }
 
+/* Precio, "Quedan 3" / "Agotado" y el botón "Agregar al carrito", abajo de cada tarjeta */
+.producto-compra {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: auto 18px 0;
+    padding-top: 4px;
+}
+
+.precio {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+}
+
+.quedan {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--miel);
+}
+
+.agotado {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--error);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Sin botón (agotado o personal), la tarjeta igual deja aire abajo */
+.producto > .producto-compra:last-child {
+    margin-bottom: 20px;
+}
+
+.form-agregar {
+    margin: 12px 18px 18px;
+}
+
+.boton-agregar {
+    width: 100%;
+}
+
+.boton-agregar:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Mensaje flotante de carrito.js: "Té Verde se agregó al carrito. Ver carrito" */
+#mensaje-carrito {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 20;
+    max-width: min(520px, calc(100% - 32px));
+    padding: 14px 20px;
+    border-radius: var(--radio-chico);
+    background-color: var(--verde-oscuro);
+    color: #ffffff;
+    box-shadow: var(--sombra-alta);
+    font-size: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#mensaje-carrito.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+#mensaje-carrito.error {
+    background-color: var(--error);
+}
+
+#mensaje-carrito a {
+    color: #ffffff;
+    font-weight: 700;
+}
+
 /* ---------- Destacados del inicio ---------- */
 /* Son 3 por categoría: que ocupen todo el ancho, sin dejar un hueco */
 .destacados .productos-grid {
@@ -159,4 +241,165 @@
 
 .ver-categoria:hover {
     text-decoration: underline;
+}
+
+/* ---------- La imagen y el nombre de cada tarjeta llevan a la página del producto ---------- */
+.producto-enlace {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.producto-enlace:hover h3 {
+    color: var(--verde);
+    text-decoration: underline;
+}
+
+a.ver-detalle {
+    margin: 12px 18px 18px;
+    width: auto;
+}
+
+/* ---------- Página de un producto (/productos/21) ---------- */
+.migas {
+    margin: 28px 0 18px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.migas a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.migas a:hover {
+    text-decoration: underline;
+}
+
+.detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+    padding: clamp(18px, 3vw, 32px);
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.detalle-imagen {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radio);
+    background-color: var(--superficie-suave);
+}
+
+.detalle-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detalle-info h1 {
+    font-size: clamp(28px, 3.4vw, 40px);
+}
+
+.detalle-precio {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+}
+
+.detalle-existencias {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.detalle-existencias.disponible {
+    color: var(--verde);
+}
+
+.detalle-existencias.quedan {
+    color: var(--miel);
+}
+
+.detalle-existencias.agotado {
+    color: var(--error);
+}
+
+.detalle-descripcion {
+    color: var(--texto-suave);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.detalle-compra {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--borde);
+}
+
+.detalle-compra label {
+    font-weight: 600;
+}
+
+.detalle-compra input[type="number"] {
+    width: 110px;
+    padding: 10px 14px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-chico);
+    font-family: var(--fuente-texto);
+    font-size: 16px;
+}
+
+.detalle-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.detalle-botones .boton {
+    flex: 1 1 180px;
+    width: auto;
+    padding: 13px 22px;
+}
+
+.detalle-compra small {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.detalle-personal {
+    max-width: none;
+    background-color: var(--superficie-suave);
+    border: 1px solid var(--borde);
+}
+
+.detalle-personal a {
+    display: inline-block;
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.detalle .seguir {
+    margin-top: 6px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.relacionados {
+    margin-top: 48px;
+}
+
+@media (max-width: 800px) {
+    .detalle {
+        grid-template-columns: 1fr;
+    }
 }

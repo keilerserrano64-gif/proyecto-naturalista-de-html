@@ -16,8 +16,12 @@ CREATE TABLE IF NOT EXISTS producto (
     descripcion VARCHAR(500) NOT NULL,
     imagen VARCHAR(100) NOT NULL,
     categoria_id BIGINT NOT NULL,
+    precio INT NOT NULL,              -- en pesos, sin decimales: 25000 = $ 25.000
+    existencias INT NOT NULL,         -- unidades en bodega; 0 = agotado
     PRIMARY KEY (id),
-    CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (id)
+    CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (id),
+    CONSTRAINT chk_producto_precio CHECK (precio >= 0),
+    CONSTRAINT chk_producto_existencias CHECK (existencias >= 0)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS mensaje_contacto (
@@ -65,11 +69,32 @@ CREATE TABLE IF NOT EXISTS cliente (
     CONSTRAINT uq_cliente_correo UNIQUE (correo)
 ) ENGINE=InnoDB;
 
--- Sesiones abiertas ("seguir conectado"): la usa Spring Security y la llena solo.
-CREATE TABLE IF NOT EXISTS persistent_logins (
-    username VARCHAR(120) NOT NULL,
-    series VARCHAR(64) NOT NULL,
-    token VARCHAR(64) NOT NULL,
-    last_used TIMESTAMP NOT NULL,
-    PRIMARY KEY (series)
+-- Ventas: un pedido por compra. El carrito no va aquí: vive en el navegador (localStorage) hasta pagar.
+CREATE TABLE IF NOT EXISTS venta (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    cliente_id BIGINT NOT NULL,
+    fecha DATETIME NOT NULL,
+    estado VARCHAR(20) NOT NULL,      -- PENDIENTE, ENVIADA, ENTREGADA o CANCELADA
+    metodo_pago VARCHAR(20) NOT NULL, -- CONTRA_ENTREGA o TRANSFERENCIA
+    direccion VARCHAR(150) NOT NULL,
+    telefono VARCHAR(20) NOT NULL,
+    total INT NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT fk_venta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (id)
+) ENGINE=InnoDB;
+
+-- Productos de cada venta. Nombre, imagen y precio se copian al comprar:
+-- si luego el producto cambia de precio o se borra, el pedido no cambia (producto_id queda NULL).
+CREATE TABLE IF NOT EXISTS detalle_venta (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    venta_id BIGINT NOT NULL,
+    producto_id BIGINT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    imagen VARCHAR(100) NOT NULL,
+    precio_unitario INT NOT NULL,
+    cantidad INT NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT fk_detalle_venta FOREIGN KEY (venta_id) REFERENCES venta (id),
+    CONSTRAINT fk_detalle_producto FOREIGN KEY (producto_id) REFERENCES producto (id) ON DELETE SET NULL,
+    CONSTRAINT chk_detalle_cantidad CHECK (cantidad > 0)
 ) ENGINE=InnoDB;

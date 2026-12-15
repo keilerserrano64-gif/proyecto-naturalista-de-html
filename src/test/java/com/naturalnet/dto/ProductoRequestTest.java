@@ -37,6 +37,8 @@ class ProductoRequestTest {
         request.setDescripcion("Antioxidante natural.");
         request.setImagen("21.png");
         request.setCategoriaId(2L);
+        request.setPrecio(12000);
+        request.setExistencias(25);
         return request;
     }
 
@@ -75,5 +77,21 @@ class ProductoRequestTest {
         assertEquals(Set.of("categoriaId"), camposConError(request));
         request.setCategoriaId(0L);
         assertEquals(Set.of("categoriaId"), camposConError(request));
+    }
+
+    @Test
+    void rechazaPrecioMuyBajoYExistenciasNegativas() {
+        ProductoRequest request = valido();
+        request.setPrecio(50);
+        request.setExistencias(-1);
+        assertEquals(Set.of("precio", "existencias"), camposConError(request));
+    }
+
+    @Test
+    void sinPrecioNiExistenciasNoEsValido() {
+        ProductoRequest request = valido();
+        request.setPrecio(null);
+        request.setExistencias(null);
+        assertEquals(Set.of("precio", "existencias"), camposConError(request));
     }
 }

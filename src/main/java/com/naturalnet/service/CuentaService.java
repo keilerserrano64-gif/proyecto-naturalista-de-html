@@ -2,7 +2,10 @@ package com.naturalnet.service;
 
 import com.naturalnet.entity.Cliente;
 import com.naturalnet.security.Cuenta;
+import com.naturalnet.dto.CuentaResponse;
+import com.naturalnet.dto.PersonalResponse;
 import com.naturalnet.dto.RegistroRequest;
+import com.naturalnet.exception.CampoInvalidoException;
 import com.naturalnet.entity.Personal;
 import com.naturalnet.repository.ClienteRepository;
 import com.naturalnet.repository.PersonalRepository;
@@ -11,7 +14,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.validation.BindingResult;
 
 import java.util.List;
 import java.util.Locale;
@@ -41,7 +43,7 @@ public class CuentaService implements UserDetailsService {
         return correo == null ? "" : correo.strip().toLowerCase(Locale.ROOT);
     }
 
-    /** Lo llama Spring Security al iniciar sesión y al volver a abrir el navegador. */
+    /** Lo llama el AuthenticationManager en POST /api/auth/login para revisar el correo y la clave. */
     @Override
     @Transactional
     public Cuenta loadUserByUsername(String correo) throws UsernameNotFoundException {
@@ -88,47 +90,67 @@ public class CuentaService implements UserDetailsService {
     }
 
     /**
-     * Revisa lo que @Valid no puede: que las dos claves coincidan y que el correo no esté usado
-     * (ni por un cliente ni por el personal). Los errores quedan en el formulario.
+     * Crea la cuenta de un cliente. Revisa lo que @Valid no puede: que las dos claves coincidan
+     * y que el correo no esté usado (ni por un cliente ni por el personal).
+     *
+     * @throws CampoInvalidoException con el campo y el mensaje para mostrar en la página
      */
-    public void validarNueva(RegistroRequest form, BindingResult errores) {
-        if (form.getClave() != null && !form.getClave().equals(form.getRepetir())) {
-            errores.rejectValue("repetir", "repetir", "Las claves no coinciden.");
+    @Transactional
+    public CuentaResponse registrarCliente(RegistroRequest form) {
+        if (!form.getClave().equals(form.getRepetir())) {
+            throw new CampoInvalidoException("repetir", "Las claves no coinciden.");
         }
-        if (!errores.hasFieldErrors("correo") && correoEnUso(form.getCorreo())) {
-            errores.rejectValue("correo", "correo", "Ya hay una cuenta con ese correo.");
+        if (correoEnUso(form.getCorreo())) {
+            throw new CampoInvalidoException("correo", "Ya hay una cuenta con ese correo.");
         }
-    }
-
-    public void registrarCliente(RegistroRequest form) {
-        clienteRepository.save(new Cliente(form.getNombre(), normalizar(form.getCorreo()),
+        Cliente cliente = clienteRepository.save(new Cliente(form.getNombre().strip(), normalizar(form.getCorreo()),
                 cifrador.encode(form.getClave())));
+        return new CuentaResponse(cliente.getNombre(), cliente.getCorreo(), "CLIENTE", cliente.getFechaRegistro());
     }
 
-    public List<Personal> listarPersonal() {
-        return personalRepository.findAllByOrderByNombreAsc();
+    /** Los datos de la cuenta del token (el "sub" del JWT es el correo). */
+    @Transactional
+    public CuentaResponse datos(String correo) {
+        Cuenta cuenta = loadUserByUsername(correo);
+        return new CuentaResponse(cuenta.getNombre(), cuenta.getCorreo(), cuenta.getTipo().name(), cuenta.getDesde());
+    }
+
+    public List<PersonalResponse> listarPersonal() {
+        return personalRepository.findAllByOrderByNombreAsc().stream().map(PersonalResponse::desde).toList();
+    }
+
+    public long cantidadPersonal() {
+        return personalRepository.count();
     }
 
     public long cantidadClientes() {
         return clienteRepository.count();
     }
 
-    /** Cambia la clave si la actual es correcta. */
+    /**
+     * Cambia la clave de la cuenta del token si la actual es correcta.
+     *
+     * @throws CampoInvalidoException si las claves nuevas no coinciden o la actual no es correcta
+     */
     @Transactional
-    public boolean cambiarClave(Cuenta cuenta, String actual, String nueva) {
-        if (cuenta.isAdmin()) {
-            Personal p = personalRepository.findById(cuenta.getId()).orElse(null);
-            if (p == null || !cifrador.matches(actual, p.getClave())) {
-                return false;
-            }
-            p.setClave(cifrador.encode(nueva));
-        } else {
-            Cliente c = clienteRepository.findById(cuenta.getId()).orElse(null);
-            if (c == null || !cifrador.matches(actual, c.getClave())) {
-                return false;
-            }
-            c.setClave(cifrador.encode(nueva));
+    public void cambiarClave(String correo, String actual, String nueva, String repetir) {
+        if (!nueva.equals(repetir)) {
+            throw new CampoInvalidoException("repetir", "Las claves no coinciden.");
         }
-        return true;
+        String buscado = normalizar(correo);
+        Personal personal = personalRepository.findByCorreo(buscado).orElse(null);
+        if (personal != null) {
+            if (!cifrador.matches(actual, personal.getClave())) {
+                throw new CampoInvalidoException("actual", "La clave actual no es correcta.");
+            }
+            personal.setClave(cifrador.encode(nueva));
+            return;
+        }
+        Cliente cliente = clienteRepository.findByCorreo(buscado)
+                .orElseThrow(() -> new UsernameNotFoundException("No hay una cuenta con ese correo."));
+        if (!cifrador.matches(actual, cliente.getClave())) {
+            throw new CampoInvalidoException("actual", "La clave actual no es correcta.");
+        }
+        cliente.setClave(cifrador.encode(nueva));
     }
 }
