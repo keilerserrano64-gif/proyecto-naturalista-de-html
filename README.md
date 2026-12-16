@@ -228,6 +228,14 @@ postman/                         Colección de pruebas para Postman
 Las pruebas se corren con `mvn test` dentro de `backend/` (no necesitan MySQL). `SecurityFlowTest`
 prueba el login, el token (vencido, alterado o de otro emisor), los `401`/`403` por rol y CORS, como en el curso.
 
+
+## diagramas 
+
+<img width="942" height="556" alt="image" src="https://github.com/user-attachments/assets/937caf05-41c4-428f-9eb6-0ae1f2ede2bd" />
+<img width="1065" height="725" alt="image" src="https://github.com/user-attachments/assets/b71f20d7-c3fd-42a5-b11f-caea7d3d3180" />
+
+
+
 ## Equipo
 
 | Persona | Parte |
